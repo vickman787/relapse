@@ -23,3 +23,7 @@ Gate 3 adds:
   (https://api.fortytwo.network/v1), for writing checks and plain
   explanations. DeepSeek V4.1 Flash was tried first and returned
   empty replies; see docs/DECISIONS.md.
+
+Gate 5 adds fonts, hosted in web/static/fonts with their licences:
+Montserrat, Inter and JetBrains Mono, all under the SIL Open Font
+License 1.1.

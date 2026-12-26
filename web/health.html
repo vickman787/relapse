@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relapse health</title></head>
+<body style="font-family:system-ui;background:#FFF5EA;color:#1D1145;padding:24px">
+<h1>Health</h1>
+<ul>
+<li>Site: working, you are reading it.</li>
+<li>Worker: off. Live tests are off right now. Saved results are shown.</li>
+<li id="osv">OSV: checking...</li>
+</ul>
+<p><a href="index.html">Back to Relapse</a></p>
+<script>
+fetch('https://api.osv.dev/v1/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({package:{name:'requests',ecosystem:'PyPI'}})})
+.then(r=>{document.getElementById('osv').textContent='OSV: '+(r.ok?'working.':'not reachable.')})
+.catch(()=>{document.getElementById('osv').textContent='OSV: not reachable.'});
+</script>
+</body></html>

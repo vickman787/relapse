@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relapse. Old holes come back. Catch them first.</title>
+<meta name="description" content="Relapse finds security holes a project already fixed, and proves whether one has opened again.">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Montserrat;src:url(static/fonts/Montserrat.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Inter;src:url(static/fonts/Inter.ttf);font-weight:400 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(static/fonts/JetBrainsMono.ttf);font-weight:400 800;font-display:swap}
+:root{--violet:#1D1145;--cream:#FFF5EA;--red:#FF4B2B;--quiet-cream:#5E5284;--quiet-violet:#D9CFF2;--quiet-violet2:#B8AADF;--outline:#8C80B3}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--violet);line-height:1.55}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;line-height:1.08;margin:0 0 .5em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.hero{background:var(--violet);color:var(--cream);padding:34px 0 72px}
+.hero .logo{width:210px;max-width:60vw}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:12ch;margin-top:56px}
+.hero p.lead{color:var(--quiet-violet);font-size:1.2rem;max-width:56ch}
+.check{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.check input{flex:1 1 320px;padding:16px 18px;border-radius:14px;border:2px solid var(--outline);font:inherit;background:var(--cream);color:var(--violet)}
+.btn{display:inline-block;background:var(--red);color:var(--violet);font-weight:800;border:0;border-radius:14px;padding:16px 24px;font:inherit;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid var(--outline)}
+.hero .small{color:var(--quiet-violet2);font-size:.95rem}
+section{padding:64px 0}
+.kicker{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:var(--quiet-cream)}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0}
+.brick{border-radius:16px;padding:18px;min-height:118px;text-align:left;font:inherit;cursor:pointer;border:0}
+.brick.closed{background:var(--violet);color:var(--cream)}
+.brick.open{background:var(--red);color:var(--violet);transform:rotate(-2.5deg) translateY(6px)}
+.brick.untested{background:transparent;color:var(--quiet-cream);border:2px dashed var(--outline)}
+.brick b{font-family:Montserrat,sans-serif;display:block;font-size:1.05rem}
+.brick span{font-size:.9rem}
+.counts{display:flex;gap:22px;flex-wrap:wrap;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:22px 0;background:#fff8;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #1d114522}
+code,pre{font-family:"JetBrains Mono",monospace}
+pre{background:var(--violet);color:var(--cream);padding:20px;border-radius:16px;overflow-x:auto}
+pre .gone{color:var(--red);text-decoration:line-through}
+pre .back{color:#9fe8b1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.step{background:var(--violet);color:var(--cream);border-radius:16px;padding:20px}
+.step b{font-family:Montserrat,sans-serif}
+.step p{color:var(--quiet-violet);margin:.4em 0 0}
+.card{background:#fff8;border:1px solid #1d114522;border-radius:18px;padding:24px}
+.quiet{color:var(--quiet-cream)}
+footer{background:var(--violet);color:var(--quiet-violet);padding:36px 0}
+footer .logo{width:160px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.brick.open{transform:none}}
+@media (max-width:480px){section{padding:44px 0}.check .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="static/logo-light.svg" alt="Relapse">
+    <h1>Old holes come back. Catch them first.</h1>
+    <p class="lead">Your AI coding agent may be reopening holes you already closed. Relapse finds security holes a project already fixed, and proves whether one has opened again. AI writes the check. Plain code decides.</p>
+    <form class="check" id="check-form">
+      <label class="sr" for="project" style="position:absolute;left:-9999px">GitHub link or PyPI package name</label>
+      <input id="project" name="project" placeholder="https://github.com/owner/repo or a PyPI package name" autocomplete="off">
+      <button class="btn" type="submit">Check my project</button>
+      <a class="btn ghost" href="#demo">See a full example</a>
+    </form>
+    <p class="small" id="check-result" role="status"></p>
+    <p class="small">Live tests are off right now. You can run Relapse on your own computer. <code>python scripts/demo_verify.py</code></p>
+  </div>
+</header>
+
+<main>
+<section id="demo">
+  <div class="wrap">
+    <p class="kicker">Demo project</p>
+    <h2>1 old hole is open again.</h2>
+    <p class="quiet">relapse-demo is a tiny file server written for this demo. Version 1.5 fixed a hole where a file name could lead outside the public folder. In 2.3 the check is gone. We removed this line on purpose for the demo. A coding agent was asked to tidy 2.2 five times and kept the check 5 out of 5 times.</p>
+    <div class="counts" aria-label="Counts">
+      <span>0 closed</span><span>1 open again</span><span>0 not tested</span>
+    </div>
+    <div class="wall">
+      <button class="brick open" aria-label="Open again: file name outside the public folder" onclick="document.getElementById('what').scrollIntoView()">
+        <b>Open again</b><span>File name outside the public folder. Fixed in 1.5, back in 2.3.</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="what" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">What happened</p>
+    <h2>One line disappeared. The hole came back.</h2>
+    <div class="steps">
+      <div class="step"><b>1. Ask for a file</b><p>Someone asks the server for a file by name.</p></div>
+      <div class="step"><b>2. Step outside</b><p>The name leads outside the public folder, to a file that was never meant to be served.</p></div>
+      <div class="step"><b>3. Read it</b><p>Without the check, the server could hand that file over.</p></div>
+    </div>
+    <table>
+      <thead><tr><th>Version</th><th>What it did</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>1.4</td><td>Open. The file was served.</td><td>The hole, before the fix.</td></tr>
+        <tr><td>1.5</td><td>Closed. The name was refused.</td><td>The fix.</td></tr>
+        <tr><td>2.2</td><td>Closed. The name was refused.</td><td>New features, still safe.</td></tr>
+        <tr><td>2.3</td><td>Open. The file was served.</td><td>The hole is back.</td></tr>
+        <tr><td>2.3 with the line back</td><td>Closed. The name was refused.</td><td>The fix still works.</td></tr>
+      </tbody>
+    </table>
+    <p class="quiet">Explained by AI from the public record. The readings above are from the sealed container, not from AI.</p>
+  </div>
+</section>
+
+<section id="fix" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">The fix</p>
+    <h2>Put the line back.</h2>
+    <p class="quiet">The tracer found the change that removed it: the 2.3 commit. With the line restored in a copy, the check says closed.</p>
+<pre><code>def serve(name):
+    path = os.path.join(PUBLIC, name)
+<span class="gone">-   check_inside(PUBLIC, path)</span>
+<span class="back">+   check_inside(PUBLIC, path)</span>
+    return _read(path)</code></pre>
+    <p>
+      <a class="btn" href="static/fix.patch" download>Get the patch</a>
+      <a class="btn" href="#block" style="background:var(--violet);color:var(--cream)">Block this on GitHub</a>
+    </p>
+    <div class="card" id="block">
+      <h3>Block this on GitHub</h3>
+      <p class="quiet">Add the Relapse check to your repo, then make it a required status check in your branch rules. GitHub blocks the merge only if you make it required. Setup steps come with the check in Gate 6.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Real holes, real proof</p>
+    <h2>AI proposes. Plain code decides.</h2>
+    <p class="quiet">From the study list of 20 old holes, picked before any AI call: 9 checks judged so far, 2 accepted, 7 rejected. A check is trusted only if it says open on the last bad version, closed on the fixed version, normal use works, and the same answer comes back three times each, inside a sealed container with no internet.</p>
+    <div class="wall">
+      <div class="brick closed"><b>Closed</b><span>flask GHSA-68rp-wp8r-4726. Open on 3.1.2, closed on 3.1.3.</span></div>
+      <div class="brick closed"><b>Closed</b><span>requests GHSA-gc5v-m9x4-r6x2. Open on 2.32.5, closed on 2.33.0.</span></div>
+      <div class="brick untested"><b>Not tested yet</b><span>11 of the 20 study holes still wait for a check.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="static/logo-light.svg" alt="Relapse">
+    <p>Old holes stay closed.</p>
+    <p>Data source: results files from sealed-container runs on 26 December 2026, and OSV for old holes. Demo: <a href="https://github.com/vickman787/relapse-demo">relapse-demo</a>. <a href="health.html">Health</a></p>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('check-form');
+const out = document.getElementById('check-result');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const value = document.getElementById('project').value.trim();
+  const github = value.match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/?$/);
+  const pypi = value.match(/^[A-Za-z0-9][A-Za-z0-9._-]*$/);
+  if (!github && !pypi) {
+    out.textContent = 'Give a GitHub link like https://github.com/owner/repo, or a PyPI package name. Nothing else is accepted.';
+    return;
+  }
+  if (github) {
+    out.textContent = 'Live tests are off right now, so saved proofs only. See the full example below, or run Relapse on your own computer.';
+    return;
+  }
+  out.textContent = 'Looking up old holes on OSV...';
+  try {
+    const reply = await fetch('https://api.osv.dev/v1/query', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({package: {name: value, ecosystem: 'PyPI'}})
+    });
+    if (!reply.ok) throw new Error('OSV said no');
+    const data = await reply.json();
+    const holes = (data.vulns || []).filter(h => !h.withdrawn);
+    out.textContent = holes.length
+      ? value + ' has ' + holes.length + ' old holes on OSV. Live tests are off right now, so each one is not tested yet unless a saved proof exists.'
+      : 'No holes found for ' + value + ' on OSV. It may not be a Python package.';
+  } catch (error) {
+    out.textContent = 'OSV is not reachable right now. Try again in a minute.';
+  }
+});
+</script>
+</body>
+</html>
