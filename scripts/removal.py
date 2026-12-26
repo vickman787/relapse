@@ -64,6 +64,8 @@ def newest_version(package):
 
 
 def run_one(kind, package, hole, bad, fixed, check_file, tmp):
+    tmp = Path(tmp) / f"{kind}-{hole}"
+    tmp.mkdir(parents=True, exist_ok=True)
     entry = {
         "kind": kind, "package": package, "hole": hole,
         "bad": bad, "fixed": fixed, "check_file": check_file,
