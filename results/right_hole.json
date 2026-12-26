@@ -1,0 +1,156 @@
+{
+ "study": [
+  {
+   "package": "urllib3",
+   "hole": "GHSA-vxq7-64xx-v4gw",
+   "ok": true,
+   "note": "open again with fix removed",
+   "state": "open",
+   "control": true,
+   "saw": "The response with the very long size line was read to the end.",
+   "fix_files": [
+    "changelog/GHSA-vxq7-64xx-v4gw.bugfix.rst",
+    "src/urllib3/response.py",
+    "test/test_response.py",
+    "test/with_dummyserver/test_socketlevel.py"
+   ],
+   "reverted": [
+    "urllib3/response.py"
+   ]
+  },
+  {
+   "package": "urllib3",
+   "hole": "GHSA-qccp-gfcp-xxvc",
+   "ok": false,
+   "note": "right hole not confirmed",
+   "fix_files": null,
+   "others_same_version": [
+    "GHSA-mf9v-mfxr-j63j"
+   ]
+  },
+  {
+   "package": "flask",
+   "hole": "GHSA-68rp-wp8r-4726",
+   "ok": true,
+   "note": "open again with fix removed",
+   "state": "open",
+   "control": true,
+   "saw": "Checking for a key in the session did not add the Vary: Cookie header.",
+   "fix_files": [
+    "CHANGES.rst",
+    "src/flask/app.py",
+    "src/flask/ctx.py",
+    "src/flask/sessions.py",
+    "src/flask/templating.py",
+    "tests/test_basic.py"
+   ],
+   "reverted": [
+    "flask/app.py",
+    "flask/ctx.py",
+    "flask/sessions.py",
+    "flask/templating.py"
+   ]
+  },
+  {
+   "package": "requests",
+   "hole": "GHSA-gc5v-m9x4-r6x2",
+   "ok": true,
+   "note": "open again with fix removed",
+   "state": "open",
+   "control": true,
+   "saw": "The same temporary file name was used both times.",
+   "fix_files": [
+    "src/requests/utils.py"
+   ],
+   "reverted": [
+    "requests/utils.py"
+   ]
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-g6x2-hccm-hh4m",
+   "ok": true,
+   "note": "open again with fix removed",
+   "state": "open",
+   "control": true,
+   "saw": "A file name ending with a colon was accepted.",
+   "fix_files": [
+    "CHANGES.rst",
+    "src/werkzeug/security.py"
+   ],
+   "reverted": [
+    "werkzeug/security.py"
+   ]
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-29vq-49wr-vm6x",
+   "ok": true,
+   "note": "open again with fix removed",
+   "state": "open",
+   "control": true,
+   "saw": "A path with a special Windows name was accepted.",
+   "fix_files": [
+    "CHANGES.rst",
+    "src/werkzeug/security.py",
+    "tests/test_security.py"
+   ],
+   "reverted": [
+    "werkzeug/security.py"
+   ]
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-87hc-h4r5-73f7",
+   "ok": true,
+   "note": "open again with fix removed",
+   "state": "open",
+   "control": true,
+   "saw": "A file name that looks like a Windows device was accepted.",
+   "fix_files": [
+    "CHANGES.rst",
+    "src/werkzeug/security.py",
+    "tests/test_security.py"
+   ],
+   "reverted": [
+    "werkzeug/security.py"
+   ]
+  },
+  {
+   "package": "sqlparse",
+   "hole": "GHSA-xmww-55xg-h3vc",
+   "ok": true,
+   "note": "open again with fix removed",
+   "state": "open",
+   "control": true,
+   "saw": "The dollar sign was written as-is, so PHP would read it as a variable.",
+   "fix_files": [
+    "CHANGELOG",
+    "sqlparse/filters/output.py",
+    "tests/test_format.py"
+   ],
+   "reverted": [
+    "sqlparse/filters/output.py"
+   ]
+  }
+ ],
+ "f9vj_case": {
+  "package": "werkzeug",
+  "hole": "GHSA-f9vj-2wh5-fj8j",
+  "ok": false,
+  "note": "Closed even with this hole's fix removed. You tested a different hole.",
+  "state": "closed",
+  "control": true,
+  "saw": "A form field that grew past the limit in small pieces was stopped.",
+  "fix_files": [
+   "CHANGES.rst",
+   "src/werkzeug/security.py",
+   "tests/test_security.py"
+  ],
+  "reverted": [
+   "werkzeug/security.py"
+  ]
+ },
+ "study_passed": 7,
+ "study_total": 8
+}
