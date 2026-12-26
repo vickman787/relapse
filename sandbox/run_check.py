@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import sys
+import traceback
 
 
 def main(path):
@@ -15,7 +16,15 @@ def main(path):
         elif result["state"] not in ("open", "closed"):
             result = {"state": "cannot_test", "saw": "The check gave no clear answer."}
     except Exception as error:
-        result = {"state": "cannot_test", "saw": f"{type(error).__name__}: {error}"}
+        frames = traceback.extract_tb(error.__traceback__)
+        where = ""
+        if frames:
+            last = frames[-1]
+            where = f" at {last.filename.rsplit('/', 1)[-1]}:{last.lineno}"
+        result = {
+            "state": "cannot_test",
+            "saw": f"{type(error).__name__}: {error}{where}",
+        }
     print(json.dumps({"state": result["state"], "saw": str(result["saw"])[:300]}))
 
 

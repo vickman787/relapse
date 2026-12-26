@@ -37,6 +37,13 @@
       "rejection_given": null,
       "cannot_check": null,
       "check_file": "checks/ai/jinja2_ghsa_cpwx_vrp4_4pq7.py"
+    },
+    {
+      "try": 2,
+      "at": "2026-12-26T09:24:58.416260+00:00",
+      "rejection_given": "check said cannot_test on 3.1.5 and 3.1.6, wanted open then closed. Error both times: AttributeError: 'NoneType' object has no attribute 'loader'. Normal use did not work, so the result means nothing.",
+      "cannot_check": null,
+      "check_file": "checks/ai/jinja2_ghsa_cpwx_vrp4_4pq7.py"
     }
   ]
 }
