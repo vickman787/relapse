@@ -85,23 +85,29 @@ def run_one(kind, package, hole, bad, fixed, check_file, tmp):
         entry["reason"] = str(error)
         return entry
     entry["pins"] = pins
-    added = fix_lines(package, bad, fixed)
+    # Delete the fix: put back the bad version of every file the fix
+    # changed, inside a copy of the newest package. Deleting single
+    # added lines breaks syntax, because a release diff is more than
+    # the fix. Reverting the changed files is the honest removal.
+    with tempfile.TemporaryDirectory(prefix="relapse-removal-files-") as diff_tmp:
+        before = _wheel_files(package, bad, diff_tmp)
+        after = _wheel_files(package, fixed, diff_tmp)
     removed = 0
-    for name, lines in added.items():
+    reverted = []
+    for name in sorted(set(before) & set(after)):
+        if before[name] == after[name]:
+            continue
         target = pkg / name
         if not target.exists():
             continue
-        kept = []
-        for line in target.read_text("utf-8", "replace").splitlines():
-            if line.strip() in lines:
-                removed += 1
-                continue
-            kept.append(line)
-        target.write_text("\n".join(kept) + "\n")
+        target.write_text(before[name])
+        reverted.append(name)
+        removed += 1
+    entry["files_reverted_to_bad"] = reverted
     entry["fix_lines_removed"] = removed
     if removed == 0:
         entry["result"] = "cannot_test"
-        entry["reason"] = "fix lines not found in newest version, nothing deleted"
+        entry["reason"] = "changed files not found in newest version, nothing deleted"
         return entry
     reading, _timed_out = run_in_container(ROOT / check_file, pkg)
     entry["state"] = reading.state
