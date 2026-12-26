@@ -93,7 +93,7 @@ The tidy test was one model (Qwen) on one 43-line file, given one prompt.
 It does not prove that agents never remove checks. In the demo, we removed
 the line by hand and label it that way everywhere.
 
-AI call records are in `results/ai_calls.jsonl`. The `cost_usd` field in old
+AI call records are in `results/ai_calls.jsonl`. Batch 2 calls ran in CI and were not saved there, so they are not included. The `cost_usd` field in old
 records is an estimate from guessed prices, not a bill. No dollar total is
 published.
 
@@ -198,7 +198,6 @@ python -m unittest discover -s tests
 - `web/` the live site, saved results only
 - `action/` the GitHub action
 
-right-hole test, use it on GitHub, safety, limits, credits, tests, layout.
 
 ## Credits
 

@@ -48,5 +48,9 @@
  "loop_batch1": {
   "accepted": 0,
   "total": 3
+ },
+ "loop_batch2": {
+  "accepted": 3,
+  "total": 6
  }
 }

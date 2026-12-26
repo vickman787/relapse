@@ -34,6 +34,7 @@ def main():
         numbers["right_hole"]=None
     numbers["tidy"]={"removed":0,"total":5}
     numbers["loop_batch1"]={"accepted":0,"total":3}
+    numbers["loop_batch2"]={"accepted":3,"total":6}
     (ROOT/"results"/"numbers.json").write_text(json.dumps(numbers,indent=1))
     print(json.dumps(numbers,indent=1))
 if __name__=="__main__":
