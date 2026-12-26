@@ -164,6 +164,7 @@ def main():
         and report["loop_check"]["pass"]
     )
     out = ROOT / "results" / "verify.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + "\n")
     print(f"Gate 1: {passed}/{len(readings)} readings, internet blocked={report['internet_check']['pass']}, "
           f"loop stopped={report['loop_check']['pass']}, overall={'PASS' if report['pass'] else 'FAIL'}")
