@@ -16,6 +16,13 @@
       "rejection_given": "reply had no check() function",
       "cannot_check": "reply had no check() function",
       "check_file": null
+    },
+    {
+      "try": 3,
+      "at": "2026-12-26T13:25:15.139992+00:00",
+      "rejection_given": "reply had no check() function, return only the check code",
+      "cannot_check": null,
+      "check_file": "checks/ai/idna_ghsa_jjg7_2v4v_x38h.py"
     }
   ]
 }

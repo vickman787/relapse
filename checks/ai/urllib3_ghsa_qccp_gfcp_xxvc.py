@@ -1,53 +1,61 @@
-```python
-"""GHSA-qccp-gfcp-xxvc / CVE-2026-44431. Closed when a cookie is not carried on to
-another origin by a low-level redirect made through a proxy.
-
-Both servers run inside the sealed container, on loopback only.
-"""
-
-
 def check():
+    import socket
     import threading
     from http.server import BaseHTTPRequestHandler, HTTPServer
-
     from urllib3 import ProxyManager
 
-    ports = {}
-    seen = []
+    seen = {}
 
-    class Proxy(BaseHTTPRequestHandler):
-        protocol_version = "HTTP/1.1"
-
+    class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            home = f"http://127.0.0.1:{ports['home']}/"
-            if self.path.startswith(home + "start"):
-                code, body = 200, b"ok"
-            elif self.path.startswith(home):
-                code, body = 302, b""
+            if self.path.endswith("/first"):
+                self.send_response(302)
+                self.send_header("Location", f"http://127.0.0.1:{self.server.other_port}/second")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+            elif self.path.endswith("/second"):
+                seen["second"] = dict(self.headers)
+                self.send_response(200)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
             else:
-                seen.append(self.headers.get("Cookie"))
-                code, body = 200, b"ok"
-            self.send_response(code)
-            if code == 302:
-                self.send_header("Location", f"http://127.0.0.1:{ports['other']}/")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+                seen["plain"] = dict(self.headers)
+                self.send_response(200)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
 
         def log_message(self, *args):
             pass
 
-    first = HTTPServer(("127.0.0.1", 0), Proxy)
-    second = HTTPServer(("127.0.0.1", 0), Proxy)
-    ports["home"], ports["other"] = first.server_port, second.server_port
-    for server in (first, second):
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
 
-    home = f"http://127.0.0.1:{ports['home']}/"
-    pool = ProxyManager(home).connection_from_url(home)
-    plain = pool.urlopen("GET", home + "start", headers={"Cookie": "dummy=1"})
-    control = plain.status == 200 and plain.data == b"ok"
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.bind(("127.0.0.1", 0))
+    other_port = s.getsockname()[1]
+    s.close()
+    server.other_port = other_port
 
-    pool.urlopen("GET", home, headers={"Cookie": "dummy=1"}, assert_same_host=False)
+    pm = ProxyManager(f"http://127.0.0.1:{server.server_port}")
+    r = pm.request("GET", f"http://127.0.0.1:{server.server_port}/plain", headers={"Authorization": "dummy"})
+    control = r.status == 200 and "plain" in seen
+    seen.clear()
 
-    if any(value is not
+    try:
+        pool = pm.connection_from_url(f"http://127.0.0.1:{server.server_port}/first")
+        pool.urlopen(
+            "GET",
+            f"http://127.0.0.1:{server.server_port}/first",
+            headers={"Authorization": "dummy", "Cookie": "dummy=1"},
+            redirect=True,
+            assert_same_host=False,
+        )
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    if "second" in seen:
+        headers = seen["second"]
+        if any(k.lower() in ("authorization", "cookie", "proxy-authorization") for k in headers):
+            return {"control": control, "state": "open", "saw": "The sensitive headers were sent to the other origin."}
+    return {"control": control, "state": "closed", "saw": "The sensitive headers were not sent to the other origin."}

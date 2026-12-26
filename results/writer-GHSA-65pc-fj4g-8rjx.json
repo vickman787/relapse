@@ -16,6 +16,13 @@
       "rejection_given": "check said closed on 3.14, wanted open",
       "cannot_check": "reply had no check() function",
       "check_file": null
+    },
+    {
+      "try": 3,
+      "at": "2026-12-26T13:22:07.257673+00:00",
+      "rejection_given": "check said closed on 3.14, wanted open; last reply had no check() function, return only the check code",
+      "cannot_check": null,
+      "check_file": "checks/ai/idna_ghsa_65pc_fj4g_8rjx.py"
     }
   ]
 }

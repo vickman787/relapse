@@ -1,67 +1,61 @@
-"""GHSA-vxq7-64xx-v4gw / CVE-2026-97689. Closed when a chunk-size line that never
-ends is refused instead of being buffered without limit."""
+"""GHSA-vxq7-64xx-v4gw / CVE-2026-97689.
+
+Closed when a streaming read refuses a response whose chunk-size line is
+far longer than any real one. The server below only talks on loopback and
+sends plain dummy bytes.
+"""
 
 
 def check():
-    import socket
+    import http.client
     import threading
-    import time
+    from http.server import BaseHTTPRequestHandler, HTTPServer
 
     import urllib3
+    from urllib3.exceptions import HTTPError
 
-    def answer(conn):
-        with conn:
-            head = b""
-            while b"\r\n\r\n" not in head:
-                piece = conn.recv(4096)
-                if not piece:
-                    return
-                head += piece
-            if b" /ok " in head:
-                conn.sendall(
-                    b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n"
-                    b"5\r\nhello\r\n0\r\n\r\n"
-                )
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Transfer-Encoding", "chunked")
+            self.end_headers()
+            if self.path == "/long":
+                # A chunk-size line of 100000 characters, all dummy zeros.
+                self.wfile.write(b"0" * 99999 + b"1\r\n")
+                self.wfile.write(b"x\r\n")
             else:
-                conn.sendall(
-                    b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n"
-                    + b"a" * 70000
-                )
-                time.sleep(15)
+                self.wfile.write(b"3\r\nabc\r\n")
+            self.wfile.write(b"0\r\n\r\n")
+            self.wfile.flush()
 
-    def serve(sock):
-        while True:
-            try:
-                conn, _ = sock.accept()
-            except OSError:
-                return
-            threading.Thread(target=answer, args=(conn,), daemon=True).start()
+        def log_message(self, *args):
+            pass
 
-    server = socket.socket()
-    server.bind(("127.0.0.1", 0))
-    server.listen(5)
-    threading.Thread(target=serve, args=(server,), daemon=True).start()
-    base = f"http://127.0.0.1:{server.getsockname()[1]}"
-
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
     pool = urllib3.PoolManager()
-    control = pool.request("GET", base + "/ok", preload_content=False).read() == b"hello"
 
+    # Normal, harmless streaming use.
+    plain = pool.request("GET", base + "/ok", preload_content=False)
+    control = b"".join(plain.stream(2)) == b"abc"
+    plain.close()
+
+    # The probe: same kind of response, but with an oversized size line.
     try:
-        pool.request("GET", base + "/long", preload_content=False, timeout=3.0).read(1)
-    except TimeoutError:
-        return {
-            "control": control,
-            "state": "open",
-            "saw": "The client kept waiting for the rest of a very long size line.",
-        }
-    except Exception:
+        odd = pool.request("GET", base + "/long", preload_content=False)
+        body = b"".join(odd.stream())
+        odd.close()
+    except (HTTPError, http.client.HTTPException, ValueError):
         return {
             "control": control,
             "state": "closed",
-            "saw": "A size line longer than the limit was refused right away.",
+            "saw": "The response with the very long size line was refused.",
         }
     return {
         "control": control,
         "state": "open",
-        "saw": "A very long size line was accepted.",
+        "saw": "The response with the very long size line was read to the end.",
     }

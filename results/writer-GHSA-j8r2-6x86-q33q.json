@@ -16,6 +16,13 @@
       "rejection_given": "reply had no check() function",
       "cannot_check": null,
       "check_file": "checks/ai/requests_ghsa_j8r2_6x86_q33q.py"
+    },
+    {
+      "try": 3,
+      "at": "2026-12-26T13:23:37.335841+00:00",
+      "rejection_given": "check names a host that is not local: user; never name a host, use 127.0.0.1",
+      "cannot_check": null,
+      "check_file": "checks/ai/requests_ghsa_j8r2_6x86_q33q.py"
     }
   ]
 }

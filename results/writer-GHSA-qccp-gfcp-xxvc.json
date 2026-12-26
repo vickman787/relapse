@@ -16,6 +16,13 @@
       "rejection_given": "check does not parse: invalid syntax",
       "cannot_check": "reply had no check() function",
       "check_file": null
+    },
+    {
+      "try": 3,
+      "at": "2026-12-26T13:22:51.272699+00:00",
+      "rejection_given": "check does not parse: invalid syntax; last reply had no check() function, return only the check code",
+      "cannot_check": null,
+      "check_file": "checks/ai/urllib3_ghsa_qccp_gfcp_xxvc.py"
     }
   ]
 }
