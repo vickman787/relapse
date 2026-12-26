@@ -20,3 +20,21 @@ none of them yet: HTTP is urllib, data shapes are dataclasses, and tests
 run on unittest, which pytest can also run. The one real dependency is
 packaging, for version comparison. Fewer parts, same rules. Tools get
 added when a gate needs them, and listed in CREDITS.md when they are.
+
+## 2026-12-26: Writer model is Qwen4-35B on FortyTwo
+
+The first writer calls used DeepSeek V4.1 Flash. Both replies were
+empty: the model spent the whole output limit thinking (1,200 then
+4,000 tokens) and returned no check. Both calls are in
+results/ai_calls.jsonl. The default model is now qwen/qwen4-35b-a3b,
+also on FortyTwo, which answered a test prompt normally. No other
+provider is used anywhere in this project.
+
+Qwen also returned an empty first reply for the same reason. Turning
+thinking off in the request (`enable_thinking: false`) fixed it: a
+test prompt then answered in 50 output tokens. That setting is in
+relapse/ai.py, with the reason beside it.
+
+That setting did not hold on the full writer prompt. The FortyTwo
+docs name the real control: `reasoning_effort`, where `none` turns
+reasoning off and the default is `medium`. Relapse sends `low`.

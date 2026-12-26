@@ -114,6 +114,10 @@ def write_check(package, hole, pair, rejection=None, try_number=1, transport=Non
             f"reason: {rejection}\nWrite a better check."
         )
     reply = ai.call(
-        f"writer:{hole.id}", prompt, try_number=try_number, transport=transport
+        f"writer:{hole.id}",
+        prompt,
+        try_number=try_number,
+        max_tokens=4000,
+        transport=transport,
     )
     return parse_reply(reply)

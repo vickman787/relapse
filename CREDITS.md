@@ -16,3 +16,10 @@ Gate 2 adds:
 - `packaging` (Apache-2.0 or BSD-2-Clause), for comparing versions.
 - Hole records from OSV and release lists from PyPI, read over their
   public APIs. HTTP uses the Python standard library.
+
+Gate 3 adds:
+
+- AI model `qwen/qwen4-35b-a3b` through FortyTwo
+  (https://api.fortytwo.network/v1), for writing checks and plain
+  explanations. DeepSeek V4.1 Flash was tried first and returned
+  empty replies; see docs/DECISIONS.md.

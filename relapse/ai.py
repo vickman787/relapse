@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BASE_URL = "https://api.fortytwo.network/v1"
-DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214"
+DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
 # Careful price guess for the spend cap, in dollars per million
 # tokens. Real FortyTwo prices for this model family were lower.
 # The cap uses the guess, so it stops early, never late.
@@ -97,6 +97,13 @@ def call(job, prompt, try_number=1, max_tokens=1200, transport=None):
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": max_tokens,
         "temperature": 0.2,
+        # FortyTwo models reason before answering, and that reasoning
+        # counts against the output limit. At the default level, and
+        # at low, the writer spent 4,000 tokens thinking and returned
+        # no check (2026-12-26, in results/ai_calls.jsonl). None turns
+        # reasoning off. The check is small, and the judge, not the
+        # model, decides whether it is right.
+        "reasoning_effort": "none",
     }
     started = time.monotonic()
     outcome = "ok"
@@ -132,6 +139,8 @@ def call(job, prompt, try_number=1, max_tokens=1200, transport=None):
         raise
 
     text = reply["choices"][0]["message"]["content"]
+    if not text:
+        outcome = "error: empty reply, output limit reached while thinking"
     usage = reply.get("usage") or {}
     tokens_in = int(usage.get("prompt_tokens") or 0)
     tokens_out = int(usage.get("completion_tokens") or 0)
@@ -149,5 +158,6 @@ def call(job, prompt, try_number=1, max_tokens=1200, transport=None):
         }
     )
     cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_text(json.dumps({"text": text}) + "\n")
-    return text
+    if text:
+        cache.write_text(json.dumps({"text": text}) + "\n")
+    return text or ""

@@ -1,0 +1,42 @@
+{
+  "package": "jinja2",
+  "hole": "GHSA-cpwx-vrp4-4pq7",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T09:15:25.937422+00:00",
+      "rejection_given": null,
+      "cannot_check": "reply had no check() function",
+      "check_file": null
+    },
+    {
+      "try": 1,
+      "at": "2026-12-26T09:16:03.662884+00:00",
+      "rejection_given": null,
+      "cannot_check": "reply had no check() function",
+      "check_file": null
+    },
+    {
+      "try": 1,
+      "at": "2026-12-26T09:16:42.206358+00:00",
+      "rejection_given": null,
+      "cannot_check": "reply had no check() function",
+      "check_file": null
+    },
+    {
+      "try": 1,
+      "at": "2026-12-26T09:20:40.090924+00:00",
+      "rejection_given": null,
+      "cannot_check": "reply had no check() function",
+      "check_file": null
+    },
+    {
+      "try": 1,
+      "at": "2026-12-26T09:20:55.583182+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/jinja2_ghsa_cpwx_vrp4_4pq7.py"
+    }
+  ]
+}
