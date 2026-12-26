@@ -63,7 +63,7 @@ def newest_version(package):
     return normal[-1][1] if normal else None
 
 
-def run_one(kind, package, hole, bad, fixed, check_file, tmp):
+def run_one(kind, package, hole, bad, fixed, check_file, tmp, target=None):
     tmp = Path(tmp) / f"{kind}-{hole}"
     tmp.mkdir(parents=True, exist_ok=True)
     entry = {
@@ -72,7 +72,7 @@ def run_one(kind, package, hole, bad, fixed, check_file, tmp):
         "label": "We removed the fix on purpose in our own copy. "
                  "The public package is not affected.",
     }
-    newest = newest_version(package)
+    newest = target or newest_version(package)
     entry["newest"] = newest
     if not newest:
         entry["result"] = "cannot_test"
@@ -132,6 +132,17 @@ def main():
         for package, hole, bad, fixed, check in HAND:
             entries.append(run_one("hand", package, hole, bad, fixed, check, tmp))
             print("hand", package, hole, entries[-1]["result"])
+        # Reviewer versions: the same hand checks, fix deleted from a
+        # copy of these fixed versions too, counted separately.
+        for package, hole, bad, fixed, check, target in [
+            ("jinja2", "GHSA-h5c8-rqwp-cp95", "3.1.2", "3.1.3", HAND[0][4], "3.1.6"),
+            ("jinja2", "GHSA-h75v-3vvj-5mfj", "3.1.3", "3.1.4", HAND[1][4], "3.1.6"),
+            ("flask", "GHSA-m2qf-hxjv-5gpq", "2.3.1", "2.3.2", HAND[2][4], "3.1.0"),
+            ("urllib3", "GHSA-v845-jxx5-vc9f", "1.26.16", "1.26.17", HAND[3][4], "2.5.0"),
+        ]:
+            e = run_one("hand_reviewer", package, hole, bad, fixed, check, tmp, target)
+            entries.append(e)
+            print("hand_reviewer", package, hole, target, e["result"])
         for judge_file in sorted((ROOT / "results").glob("judge-*.json")):
             judged = json.loads(judge_file.read_text())
             if not judged.get("accepted"):
@@ -150,6 +161,7 @@ def main():
                  "The public package is not affected.",
         "hand_written": [e for e in entries if e["kind"] == "hand"],
         "ai_written": [e for e in entries if e["kind"] == "ai"],
+        "hand_reviewer_versions": [e for e in entries if e["kind"] == "hand_reviewer"],
     }
     (ROOT / "results" / "removal.json").write_text(json.dumps(out, indent=1))
     print("Wrote results/removal.json")

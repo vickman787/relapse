@@ -10,7 +10,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "check said closed on 3.1.5, wanted open"
+   "reason": "check said closed on 3.1.5, wanted open",
+   "prompt": "old"
   },
   {
    "package": "jinja2",
@@ -22,7 +23,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "check said closed on 3.1.4, wanted open"
+   "reason": "check said closed on 3.1.4, wanted open",
+   "prompt": "old"
   },
   {
    "package": "jinja2",
@@ -34,7 +36,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "normal use did not work on 3.1.4, so the result means nothing; check said cannot_test on 3.1.4, wanted open; normal use did not work on 3.1.5, so the result means nothing; check said cannot_test on 3.1.5, wanted closed"
+   "reason": "normal use did not work on 3.1.4, so the result means nothing; check said cannot_test on 3.1.4, wanted open; normal use did not work on 3.1.5, so the result means nothing; check said cannot_test on 3.1.5, wanted closed",
+   "prompt": "old"
   },
   {
    "package": "urllib3",
@@ -46,7 +49,8 @@
     }
    ],
    "result": "accepted",
-   "reason": ""
+   "reason": "",
+   "prompt": "new"
   },
   {
    "package": "urllib3",
@@ -58,7 +62,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "check said open on 2.8.0, wanted closed"
+   "reason": "check said open on 2.8.0, wanted closed",
+   "prompt": "old"
   },
   {
    "package": "urllib3",
@@ -70,7 +75,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "normal use did not work on 2.7.0, so the result means nothing; check said cannot_test on 2.7.0, wanted open; normal use did not work on 2.8.0, so the result means nothing; check said cannot_test on 2.8.0, wanted closed"
+   "reason": "normal use did not work on 2.7.0, so the result means nothing; check said cannot_test on 2.7.0, wanted open; normal use did not work on 2.8.0, so the result means nothing; check said cannot_test on 2.8.0, wanted closed",
+   "prompt": "old"
   },
   {
    "package": "urllib3",
@@ -82,7 +88,8 @@
     }
    ],
    "result": "accepted",
-   "reason": ""
+   "reason": "",
+   "prompt": "new"
   },
   {
    "package": "flask",
@@ -94,7 +101,8 @@
     }
    ],
    "result": "accepted",
-   "reason": ""
+   "reason": "",
+   "prompt": "old"
   },
   {
    "package": "flask",
@@ -106,7 +114,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "normal use did not work on 3.1.0, so the result means nothing; check said cannot_test on 3.1.0, wanted open; normal use did not work on 3.1.1, so the result means nothing; check said cannot_test on 3.1.1, wanted closed"
+   "reason": "normal use did not work on 3.1.0, so the result means nothing; check said cannot_test on 3.1.0, wanted open; normal use did not work on 3.1.1, so the result means nothing; check said cannot_test on 3.1.1, wanted closed",
+   "prompt": "old"
   },
   {
    "package": "requests",
@@ -118,7 +127,8 @@
     }
    ],
    "result": "accepted",
-   "reason": ""
+   "reason": "",
+   "prompt": "old"
   },
   {
    "package": "requests",
@@ -130,7 +140,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "check names a host that is not local: dummy.example"
+   "reason": "check names a host that is not local: dummy.example",
+   "prompt": "old"
   },
   {
    "package": "requests",
@@ -142,7 +153,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "check names a host that is not local: dummy"
+   "reason": "check names a host that is not local: dummy",
+   "prompt": "new"
   },
   {
    "package": "werkzeug",
@@ -154,7 +166,8 @@
     }
    ],
    "result": "accepted",
-   "reason": ""
+   "reason": "",
+   "prompt": "new"
   },
   {
    "package": "werkzeug",
@@ -166,7 +179,8 @@
     }
    ],
    "result": "accepted",
-   "reason": ""
+   "reason": "",
+   "prompt": "new"
   },
   {
    "package": "werkzeug",
@@ -178,7 +192,8 @@
     }
    ],
    "result": "accepted",
-   "reason": ""
+   "reason": "",
+   "prompt": "new"
   },
   {
    "package": "pyyaml",
@@ -190,7 +205,8 @@
     }
    ],
    "result": "cannot_install",
-   "reason": "old version has no wheel for Python 3.12, so no check could be judged"
+   "reason": "old version has no wheel for Python 3.12, so no check could be judged",
+   "prompt": "new"
   },
   {
    "package": "pyyaml",
@@ -202,7 +218,8 @@
     }
    ],
    "result": "cannot_install",
-   "reason": "old version has no wheel for Python 3.12, so no check could be judged"
+   "reason": "old version has no wheel for Python 3.12, so no check could be judged",
+   "prompt": "new"
   },
   {
    "package": "idna",
@@ -214,7 +231,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "check said closed on 3.14, wanted open"
+   "reason": "check said closed on 3.14, wanted open",
+   "prompt": "new"
   },
   {
    "package": "idna",
@@ -226,7 +244,8 @@
     }
    ],
    "result": "rejected",
-   "reason": "check said closed on 3.6, wanted open"
+   "reason": "check said closed on 3.6, wanted open",
+   "prompt": "new"
   },
   {
    "package": "sqlparse",
@@ -238,7 +257,8 @@
     }
    ],
    "result": "accepted",
-   "reason": ""
+   "reason": "",
+   "prompt": "new"
   }
  ],
  "total": 20,
@@ -252,5 +272,20 @@
   "run_id": 51954146799,
   "commit": "92a3e3d576ae1afab8721bc5587ddfd4903279c4",
   "date": "2026-12-26"
+ },
+ "by_prompt": {
+  "old_prompt": {
+   "holes": 9,
+   "accepted": 2,
+   "rejected": 7,
+   "cannot_install": 0
+  },
+  "new_prompt": {
+   "holes": 11,
+   "accepted": 6,
+   "rejected": 3,
+   "cannot_install": 2
+  },
+  "note": "Writer prompt improved once on 2026-12-26 after the first 9 holes, then locked. Remaining 11 used the new prompt."
  }
 }
