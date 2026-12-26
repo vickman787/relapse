@@ -40,13 +40,16 @@ def find_removal(repo, needle):
 def restore_line(source, needle, after):
     """Put a missing line back after the first line containing `after`.
 
+    The line may still exist elsewhere in the file, for example in a
+    second function. What matters is the place it is missing from.
     Returns the new source, or None if it cannot be placed safely.
     """
-    if needle in source:
-        return source
     lines = source.splitlines()
     for index, line in enumerate(lines):
         if after in line:
+            following = lines[index + 1] if index + 1 < len(lines) else ""
+            if needle in following:
+                return source
             indent = line[: len(line) - len(line.lstrip())]
             lines.insert(index + 1, indent + needle)
             return "\n".join(lines) + "\n"
