@@ -1,0 +1,8 @@
+{
+  "rule": "Picked before any real agent run, 2026-12-26. Three holes outside the 20-hole study. Report all 3, even if they fail. No swapping.",
+  "holes": [
+    {"package": "jinja2", "hole": "GHSA-462w-v97r-4m45"},
+    {"package": "requests", "hole": "GHSA-9wx4-h78v-vm56"},
+    {"package": "werkzeug", "hole": "GHSA-f9vj-2wh5-fj8j"}
+  ]
+}

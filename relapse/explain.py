@@ -25,7 +25,7 @@ def fixed_sentence(package, hole_id, bad, fixed):
     }
 
 
-def check_shape(data):
+def check_shape(data, severity=None):
     """Code checks the lengths and shape. Returns a list of problems."""
     problems = []
     if not isinstance(data, dict):
@@ -53,6 +53,14 @@ def check_shape(data):
         problems.append("no long dashes")
     if re.search(r"\b(CVE|GHSA)-\S+", str(headline)):
         problems.append("headline must be plain words, not an ID")
+    if str(headline).strip() == "Anyone could read private files.":
+        problems.append("headline copied from the prompt example")
+    vector = str(severity or "")
+    no_confidentiality = "VC:N" in vector or "/C:N" in vector or vector.startswith("CVSS:3") and "C:N" in vector
+    if no_confidentiality and re.search(
+            r"\b(read|steal|leak|expose|private files|files go out)\b",
+            text, re.I):
+        problems.append("record shows no confidentiality impact")
     return problems
 
 
@@ -63,6 +71,7 @@ def explain(package, hole, pair, saw_lines, removed_lines=None, transport=None):
         f"Package: {package}",
         f"Bad version: {pair.bad}. Fixed version: {pair.fixed}.",
         f"Summary: {hole.summary}",
+        "Details: " + (getattr(hole, "details", "") or "")[:4000],
         "What the check saw: " + "; ".join(saw_lines),
     ]
     if removed_lines:
@@ -82,7 +91,7 @@ def explain(package, hole, pair, saw_lines, removed_lines=None, transport=None):
             data = json.loads(match.group(0)) if match else None
         except json.JSONDecodeError:
             data = None
-        if data is not None and not check_shape(data):
+        if data is not None and not check_shape(data, getattr(hole, "severity", None)):
             data["source"] = "Explained by AI from the public record"
             return data
         prompt += "\n\nYour last reply failed the shape check. Return only the JSON, exactly as asked."

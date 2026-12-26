@@ -117,7 +117,7 @@ class ExplainerTests(unittest.TestCase):
         hole, pair = self.hole_pair()
         good = json.dumps(
             {
-                "headline": "Anyone could read private files.",
+                "headline": "A visitor could reach a protected page.",
                 "what_could_happen": "A visitor could ask for a file outside the public folder and get it.",
                 "way_in": [
                     {"title": "A visitor asks", "text": "They ask for a private file by name."},
