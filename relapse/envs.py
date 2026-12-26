@@ -27,7 +27,7 @@ def build_env(package, version, work):
             sys.executable, "-m", "pip", "download", "--only-binary=:all:",
             "-d", str(wheels), f"{package}=={version}",
         ],
-        capture_output=True, text=True,
+        capture_output=True, text=True, timeout=120,
     )
     files = sorted(wheels.glob("*.whl"))
     if done.returncode != 0 or not files:

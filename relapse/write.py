@@ -24,7 +24,7 @@ def _wheel_files(package, version, work):
             sys.executable, "-m", "pip", "download", "--only-binary=:all:",
             "--no-deps", "-d", str(folder), f"{package}=={version}",
         ],
-        check=True, capture_output=True, text=True,
+        check=True, capture_output=True, text=True, timeout=120,
     )
     wheels = sorted(folder.glob("*.whl"))
     if len(wheels) != 1:

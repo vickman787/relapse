@@ -15,13 +15,16 @@ for f in (ROOT/"results").glob("judge-*.json"):
 names=json.loads((ROOT/"web"/"names.json").read_text())
 hand={"GHSA-h5c8-rqwp-cp95","GHSA-h75v-3vvj-5mfj","GHSA-m2qf-hxjv-5gpq","GHSA-v845-jxx5-vc9f"}
 walls={}
-for package in ("urllib3","flask","jinja2"):
+packages=sorted({j["package"] for j in
+    [json.loads(f.read_text()) for f in (ROOT/"results").glob("judge-*.json")]})
+order=sorted(packages,key=lambda pkg:-sum(1 for h in collect_holes(pkg) if h.id in accepted or h.id in hand))
+for package in order:
     bricks=[]
     for hole in collect_holes(package):
         state="not tested"
         if hole.id in accepted or hole.id in hand: state="closed"
         elif hole.id in tried: state="tried, no trusted check"
-        bricks.append({"hole":hole.id,"name":names.get(hole.id,hole.id),
+        bricks.append({"hole":hole.id,"name":names.get(hole.id," ".join((hole.summary or hole.id).split()[:5])),
                        "summary":hole.summary,"state":state,
                        "severity":hole.severity,
                        "check":"ai" if hole.id in accepted else ("hand" if hole.id in hand else None)})

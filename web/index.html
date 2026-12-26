@@ -167,10 +167,12 @@ document.getElementById('check-form').addEventListener('submit',async e=>{
   if(gh&&!pkg){out.textContent='No saved results for that repo. Live tests are off right now. We show saved results.';return;}
   out.textContent='Looking up old holes on OSV...';
   try{
+    const pypi=await fetch('https://pypi.org/pypi/'+pkg+'/json');
+    if(!pypi.ok){out.textContent='We could not find that package.';return;}
     const reply=await fetch('https://api.osv.dev/v1/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({package:{name:pkg,ecosystem:'PyPI'}})});
     const data=await reply.json();
     const holes=(data.vulns||[]).filter(h=>!h.withdrawn);
-    if(!holes.length){out.textContent='No old holes found for '+pkg+'. It may not be a real Python package. Check the spelling.';return;}
+    if(!holes.length){out.textContent='No past holes on record. This does not mean it is safe.';return;}
     const bricks=holes.map(h=>({hole:h.id,name:(h.summary||h.id).split(' ').slice(0,5).join(' '),summary:h.summary||'',state:'not tested',check:null}));
     const walls=document.getElementById('walls');
     walls.prepend(wallEl(pkg,bricks));

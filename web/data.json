@@ -208,6 +208,128 @@
     "check": null
    }
   ],
+  "werkzeug": [
+   {
+    "hole": "CVE-2022-29361",
+    "name": "CVE-2022-29361",
+    "summary": "",
+    "state": "not tested",
+    "severity": null,
+    "check": null
+   },
+   {
+    "hole": "GHSA-29vq-49wr-vm6x",
+    "name": "Werkzeug safe_join() allows Windows special",
+    "summary": " Werkzeug safe_join() allows Windows special device names",
+    "state": "closed",
+    "severity": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+    "check": "ai"
+   },
+   {
+    "hole": "GHSA-2g68-c3qc-8985",
+    "name": "Werkzeug debugger vulnerable to remote",
+    "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-3p3h-qghp-hvh2",
+    "name": "Open Redirect in werkzeug",
+    "summary": "Open Redirect in werkzeug",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-87hc-h4r5-73f7",
+    "name": "Werkzeug safe_join() allows Windows special",
+    "summary": " Werkzeug safe_join() allows Windows special device names with compound extensions",
+    "state": "closed",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+    "check": "ai"
+   },
+   {
+    "hole": "GHSA-f9vj-2wh5-fj8j",
+    "name": "Werkzeug safe_join not safe on",
+    "summary": "Werkzeug safe_join not safe on Windows",
+    "state": "not tested",
+    "severity": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-g6x2-hccm-hh4m",
+    "name": "Werkzeug safe_join() allows Windows special",
+    "summary": "Werkzeug safe_join() allows Windows special device names",
+    "state": "closed",
+    "severity": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+    "check": "ai"
+   },
+   {
+    "hole": "GHSA-gq9m-qvpx-68hc",
+    "name": "Pallets Werkzeug Insufficient Entropy",
+    "summary": "Pallets Werkzeug Insufficient Entropy",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-h2fp-xgx6-xh6f",
+    "name": "Pallets Werkzeug cross-site scripting vulnerability",
+    "summary": "Pallets Werkzeug cross-site scripting vulnerability",
+    "state": "not tested",
+    "severity": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-hgf8-39gv-g3f2",
+    "name": "Werkzeug safe_join() allows Windows special",
+    "summary": "Werkzeug safe_join() allows Windows special device names",
+    "state": "not tested",
+    "severity": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-hrfv-mqp8-q5rw",
+    "name": "Werkzeug DoS: High resource usage",
+    "summary": "Werkzeug DoS: High resource usage when parsing multipart/form-data containing a large part with CR/LF character at the beginning",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-j544-7q9p-6xp8",
+    "name": "Pallets Werkzeug vulnerable to Path",
+    "summary": "Pallets Werkzeug vulnerable to Path Traversal",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-px8h-6qxv-m22q",
+    "name": "Incorrect parsing of nameless cookies",
+    "summary": "Incorrect parsing of nameless cookies leads to __Host- cookies bypass",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:A/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-q34m-jh98-gwm2",
+    "name": "Werkzeug possible resource exhaustion when",
+    "summary": "Werkzeug possible resource exhaustion when parsing file data in forms",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-xg9f-g7g7-2323",
+    "name": "High resource usage when parsing",
+    "summary": "High resource usage when parsing multipart form data with many fields",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "check": null
+   }
+  ],
   "flask": [
    {
     "hole": "GHSA-4grg-w6v8-c28g",
@@ -329,6 +451,172 @@
     "summary": "Jinja has a sandbox breakout through indirect reference to format method",
     "state": "tried, no trusted check",
     "severity": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "check": null
+   }
+  ],
+  "requests": [
+   {
+    "hole": "GHSA-652x-xj99-gmcc",
+    "name": "Exposure of Sensitive Information to",
+    "summary": "Exposure of Sensitive Information to an Unauthorized Actor in Requests",
+    "state": "not tested",
+    "severity": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-9hjg-9r4m-mvj7",
+    "name": "Requests vulnerable to .netrc credentials",
+    "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+    "state": "tried, no trusted check",
+    "severity": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-9wx4-h78v-vm56",
+    "name": "Requests `Session` object does not",
+    "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-cfj3-7x9c-4p3h",
+    "name": "Exposure of Sensitive Information to",
+    "summary": "Exposure of Sensitive Information to an Unauthorized Actor in Requests",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-gc5v-m9x4-r6x2",
+    "name": "Requests has Insecure Temp File",
+    "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+    "state": "closed",
+    "severity": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+    "check": "ai"
+   },
+   {
+    "hole": "GHSA-j8r2-6x86-q33q",
+    "name": "Unintended leak of Proxy-Authorization header",
+    "summary": "Unintended leak of Proxy-Authorization header in requests",
+    "state": "tried, no trusted check",
+    "severity": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-pg2w-x9wp-vw92",
+    "name": "Python Requests Session Fixation",
+    "summary": "Python Requests Session Fixation",
+    "state": "not tested",
+    "severity": "MODERATE",
+    "check": null
+   },
+   {
+    "hole": "GHSA-x84v-xcm2-53pg",
+    "name": "Insufficiently Protected Credentials in Requests",
+    "summary": "Insufficiently Protected Credentials in Requests",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "check": null
+   }
+  ],
+  "sqlparse": [
+   {
+    "hole": "GHSA-27jp-wm6q-gp25",
+    "name": "sqlparse: formatting list of tuples",
+    "summary": "sqlparse: formatting list of tuples leads to denial of service",
+    "state": "not tested",
+    "severity": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-2m57-hf25-phgg",
+    "name": "sqlparse parsing heavily nested list",
+    "summary": "sqlparse parsing heavily nested list leads to Denial of Service",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-3496-9g83-7v6x",
+    "name": "sqlparse: Generated Python and PHP",
+    "summary": "sqlparse: Generated Python and PHP snippets allow SQL string breakout through unescaped backslashes",
+    "state": "not tested",
+    "severity": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:L",
+    "check": null
+   },
+   {
+    "hole": "GHSA-cfqr-cjx5-5jcm",
+    "name": "sqlparse: Reindentation of tuple lists",
+    "summary": "sqlparse: Reindentation of tuple lists causes near-cap quadratic CPU consumption",
+    "state": "not tested",
+    "severity": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-f2ff-p2ww-7p4p",
+    "name": "sqlparse: Quadratic O(n\u00b2) DoS in",
+    "summary": "sqlparse: Quadratic O(n\u00b2) DoS in group_comments",
+    "state": "not tested",
+    "severity": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-p5w8-wqhj-9hhf",
+    "name": "StripComments filter contains a regular",
+    "summary": "StripComments filter contains a regular expression that is vulnerable to ReDOS (Regular Expression Denial of Service)",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-prg7-hcfm-mfcr",
+    "name": "sqlparse: Inefficient Regex Handling of",
+    "summary": "sqlparse: Inefficient Regex Handling of Dollar-Quoted SQL Literals Leads to ReDoS (Denial of Service)",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-pwgv-4x5q-6m9f",
+    "name": "sqlparse: TokenList.__init__ materializes O(subtree) value",
+    "summary": "sqlparse: TokenList.__init__ materializes O(subtree) value per group, causing CPU DoS before depth/token caps trigger",
+    "state": "not tested",
+    "severity": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-rrm6-wvj7-cwh2",
+    "name": "sqlparse contains a regular expression",
+    "summary": "sqlparse contains a regular expression that is vulnerable to Regular Expression Denial of Service",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-xmww-55xg-h3vc",
+    "name": "sqlparse: Generated PHP snippets allow",
+    "summary": "sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
+    "state": "closed",
+    "severity": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:L",
+    "check": "ai"
+   }
+  ],
+  "idna": [
+   {
+    "hole": "GHSA-65pc-fj4g-8rjx",
+    "name": "Internationalized Domain Names in Applications",
+    "summary": "Internationalized Domain Names in Applications (IDNA): Specially crafted inputs to idna.encode() can bypass CVE-2024-3651 fix",
+    "state": "tried, no trusted check",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+    "check": null
+   },
+   {
+    "hole": "GHSA-jjg7-2v4v-x38h",
+    "name": "Internationalized Domain Names in Applications",
+    "summary": "Internationalized Domain Names in Applications (IDNA) vulnerable to denial of service from specially crafted inputs to idna.encode",
+    "state": "tried, no trusted check",
+    "severity": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
     "check": null
    }
   ]
