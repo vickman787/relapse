@@ -76,7 +76,8 @@ result_rows=[
  ("Removed fixes caught, AI checks",f'{r["ai_caught"]} of {r["ai_total"]}'),
  ("Removed fixes caught, hand checks",f'{r["hand_caught"]} caught, {r["hand_cannot"]} could not be tested, {r["hand_missed"]} missed'),
  ("Checks that test the right hole",f'{data["right_hole"]["study_passed"]} of {data["right_hole"]["study_total"]}' if data["right_hole"] else "not run"),
- ("Agent loop, first batch","0 of 3")]
+ ("Agent loop, first batch","0 of 3"),
+ ("Agent loop, second batch","3 of 6")]
 tbody="".join(f'<tr><td>{_html.escape(q)}</td><td>{_html.escape(v)}</td></tr>' for q,v in result_rows)
 page=(ROOT/"web"/"index.html").read_text()
 page=_re.sub(r'<div id="walls">.*?</div><div class="detail"',

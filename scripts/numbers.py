@@ -32,6 +32,7 @@ def main():
         numbers["right_hole"]={"passed":rh["study_passed"],"total":rh["study_total"]}
     except Exception:
         numbers["right_hole"]=None
+    numbers["tidy"]={"removed":0,"total":5}
     numbers["loop_batch1"]={"accepted":0,"total":3}
     (ROOT/"results"/"numbers.json").write_text(json.dumps(numbers,indent=1))
     print(json.dumps(numbers,indent=1))

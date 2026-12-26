@@ -648,12 +648,15 @@
    {
     "package": "urllib3",
     "hole": "GHSA-qccp-gfcp-xxvc",
-    "ok": false,
-    "note": "right hole not confirmed",
+    "ok": true,
+    "note": "open again, lines chosen by hand",
     "fix_files": null,
     "others_same_version": [
      "GHSA-mf9v-mfxr-j63j"
-    ]
+    ],
+    "method": "lines chosen by hand",
+    "state": "open",
+    "control": true
    },
    {
     "package": "flask",
@@ -778,7 +781,7 @@
     "werkzeug/security.py"
    ]
   },
-  "study_passed": 7,
+  "study_passed": 8,
   "study_total": 8
  },
  "loop_batch1": {

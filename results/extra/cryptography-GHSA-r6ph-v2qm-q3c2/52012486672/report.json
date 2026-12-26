@@ -1,0 +1,28 @@
+{
+ "package": "cryptography",
+ "hole": "GHSA-r6ph-v2qm-q3c2",
+ "tries": [
+  {
+   "try": 1,
+   "accepted": false,
+   "reasons": [
+    "writer failed: reply had no check() function"
+   ]
+  },
+  {
+   "try": 2,
+   "accepted": false,
+   "reasons": [
+    "Closed even with this hole's fix removed. You tested a different hole."
+   ]
+  },
+  {
+   "try": 3,
+   "accepted": false,
+   "reasons": [
+    "writer failed: reply had no check() function"
+   ]
+  }
+ ],
+ "accepted": false
+}

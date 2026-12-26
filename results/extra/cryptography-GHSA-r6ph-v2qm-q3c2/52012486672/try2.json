@@ -1,0 +1,7 @@
+{
+ "try": 2,
+ "accepted": false,
+ "reasons": [
+  "Closed even with this hole's fix removed. You tested a different hole."
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "try": 1,
+ "accepted": false,
+ "reasons": [
+  "normal use did not work on 6.6: ImportError: cannot import name 'RemoveSlashHandler' from 'tornado.web' (/pkg/tornado/web.py) at run_check.py:13 > check.py:16",
+  "check said cannot_test on 6.6, wanted open",
+  "normal use did not work on 6.6.1: ImportError: cannot import name 'RemoveSlashHandler' from 'tornado.web' (/pkg/tornado/web.py) at run_check.py:13 > check.py:16",
+  "check said cannot_test on 6.6.1, wanted closed"
+ ]
+}

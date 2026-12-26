@@ -41,6 +41,10 @@
   "passed": 8,
   "total": 8
  },
+ "tidy": {
+  "removed": 0,
+  "total": 5
+ },
  "loop_batch1": {
   "accepted": 0,
   "total": 3

@@ -15,3 +15,9 @@
 True result: 0 of 3 accepted. Files from earlier runs were mixed into
 the same folders before run folders existed; that is recorded here,
 not hidden.
+
+Batch 2, each once: 52012486672 cryptography r6ph rejected,
+52013177810 cryptography 6vqw rejected, 52013980650 pillow 22hg
+rejected, 52014754807 pillow 24rc accepted try 2,
+52015594755 tornado 5cjw accepted try 2,
+52016432828 tornado pcg2 accepted try 1. Batch 2: 3 of 6.

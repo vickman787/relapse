@@ -80,7 +80,7 @@ footer .logo{width:150px;margin:0}
 form memory limit fixed in the same release. Plain code caught it by
 removing only that hole's fix. <a href="https://github.com/vickman787/relapse/blob/main/results/extra/werkzeug-GHSA-f9vj-2wh5-fj8j/report.json">Read the f9vj record</a>.</p></section>
 <section class="in"><h2>Results</h2><table id="results">
-<thead><tr><th>Question</th><th>Result</th></tr></thead><tbody><tr><td>Checks written by AI and accepted</td><td>8 of 20</td></tr><tr><td>With the first prompt</td><td>2 of 9</td></tr><tr><td>With the improved prompt</td><td>6 of 11</td></tr><tr><td>Removed fixes caught, AI checks</td><td>6 of 8</td></tr><tr><td>Removed fixes caught, hand checks</td><td>4 caught, 0 could not be tested, 0 missed</td></tr><tr><td>Checks that test the right hole</td><td>7 of 8</td></tr><tr><td>Agent loop, first batch</td><td>0 of 3</td></tr></tbody></table></section>
+<thead><tr><th>Question</th><th>Result</th></tr></thead><tbody><tr><td>Checks written by AI and accepted</td><td>8 of 20</td></tr><tr><td>With the first prompt</td><td>2 of 9</td></tr><tr><td>With the improved prompt</td><td>6 of 11</td></tr><tr><td>Removed fixes caught, AI checks</td><td>6 of 8</td></tr><tr><td>Removed fixes caught, hand checks</td><td>4 caught, 0 could not be tested, 0 missed</td></tr><tr><td>Checks that test the right hole</td><td>8 of 8</td></tr><tr><td>Agent loop, first batch</td><td>0 of 3</td></tr><tr><td>Agent loop, second batch</td><td>3 of 6</td></tr></tbody></table></section>
 <section class="in"><h2>How it works</h2><div class="steps">
 <div class="step"><b>1. Find old holes</b><p>Relapse reads the public record of holes a project already fixed.</p></div>
 <div class="step"><b>2. AI writes a check</b><p>A small, safe check that asks: is the protection there or missing?</p></div>
@@ -143,7 +143,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
     ['Removed fixes caught, AI checks',r.ai_caught+' of '+r.ai_total,'results/removal.json'],
     ['Removed fixes caught, hand checks',r.hand_caught+' caught, '+(r.hand_total-r.hand_caught)+' could not be tested','results/removal.json'],
     ['Checks that test the right hole',(d.right_hole?d.right_hole.study_passed+' of '+d.right_hole.study_total:'not run'),'results/right_hole.json'],
-    ['Agent loop, first batch','0 of 3','results/extra']];
+    ['Agent loop, first batch','0 of 3','results/extra'],['Agent loop, second batch','3 of 6','results/extra']];
   const tbody=document.querySelector('#results tbody');
   for(const [q,v,file] of rows){
     const tr=document.createElement('tr');
@@ -152,7 +152,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
     const a=tr.querySelector('a'); a.textContent=v; a.title=file; a.href='#results';
     tbody.appendChild(tr);
   }
-  document.getElementById('explainer').textContent=d.explainer+' Written from the saved readings, not by AI.';
+  document.getElementById('explainer').textContent=d.explainer;
 });
 const known={'pallets/jinja':'jinja2','pallets/flask':'flask','urllib3/urllib3':'urllib3'};
 document.getElementById('check-form').addEventListener('submit',async e=>{

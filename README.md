@@ -16,6 +16,13 @@ protection and merging is blocked.
 [Pull request #4](https://github.com/vickman787/relapse-demo/pull/4) is harmless
 and passes. Both are left open for judges.
 
+![urllib3 wall on the live site](docs/urllib3-wall.jpg)
+
+![Pull request #3 blocked by Relapse](docs/pr3-blocked.jpg)
+
+
+Contents: [Problem](#the-problem) · [What it does](#what-it-does) · [Try it](#try-it) · [Results](#results) · [How it works](#how-it-works) · [Right-hole test](#the-right-hole-test) · [Use it on GitHub](#use-it-on-github) · [Safety](#safety) · [Tests](#tests) · [Project layout](#project-layout) · [Credits](#credits)
+
 ## The problem
 
 A security fix is often one or two lines. Months later, someone tidies the code
@@ -75,6 +82,7 @@ Every number is in [results/numbers.json](results/numbers.json), rebuilt by
 | Coding agent removed the check while tidying | 0 of 5 | [tidy_test](results/tidy_test) |
 | Checks that test the right hole | 8 of 8: 7 automatic, 1 lines chosen by hand | [right_hole.json](results/right_hole.json) |
 | Agent loop, first batch | 0 of 3 | [extra](results/extra) |
+| Agent loop, second batch | 3 of 6 | [extra](results/extra) |
 
 **What went wrong:** 10 checks were rejected, mostly because normal use broke
 or the check said closed on the bad version. 2 old pyyaml versions have no
@@ -121,17 +129,15 @@ version and runs the check again. It must say open.
 | Study checks | 8 of 8 test the right hole: 7 confirmed automatically, 1 with lines chosen by hand |
 | Loop check f9vj | Rejected: closed even with this hole's fix removed |
 | Agent loop, first batch | 0 of 3 accepted |
+| Agent loop, second batch | 3 of 6 accepted |
 
-Loop example: try 1 for werkzeug GHSA-f9vj gave no check, Windows-only.
-Try 2 passed bad and fixed, then the right-hole test rejected it:
-"Closed even with this hole's fix removed. You tested a different hole."
-The check is in [results/extra](results/extra/werkzeug-GHSA-f9vj-2wh5-fj8j/try2.py).
+Loop example, batch 2: tornado GHSA-5cjw try 1 broke normal use
+(ImportError: RemoveSlashHandler), that exact reason went back to the
+writer, try 2 passed judge and right-hole test. Accepted checks test:
+pillow BMP delta memory, tornado triple-slash redirect, tornado folded
+header refusal.
 
 In 6 of the 12 removal tests we put back a whole old file, not only the fix lines.
-
-![urllib3 wall on the live site](docs/urllib3-wall.jpg)
-
-![Pull request #3 blocked by Relapse](docs/pr3-blocked.jpg)
 
 ## Use it on GitHub
 
@@ -140,20 +146,23 @@ Save holes and checks in `.relapse/` on your main branch. Add this workflow:
 ```yaml
 name: Relapse
 on: pull_request
+permissions:
+  contents: read
 jobs:
   relapse:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.event.pull_request.base.sha }}", path: base, persist-credentials: false}
       - uses: actions/checkout@v4
         with: {path: change, persist-credentials: false}
-      - uses: vickman787/relapse/action@main
+      - uses: vickman787/relapse/action@ab8424ad2fc2223fa46fead866e87d60362678bd
         with: {base: base, change: change}
 ```
 
-Then Settings, Branches, add a branch rule for main, require the
-`relapse` status check. GitHub blocks the merge only if you make it
+Then Settings, Rules, Rulesets, New branch ruleset, Active, default
+branch, Require status checks to pass, add `relapse`. GitHub blocks the merge only if you make it
 required. See [relapse-demo](https://github.com/vickman787/relapse-demo).
 
 Today the action only works when the code sits in the repo root and needs
@@ -174,12 +183,6 @@ change could print a fake "closed". See [SAFETY.md](docs/SAFETY.md).
 - Live tests on the website are off. The site shows saved results.
 - The action needs code in the repo root, with no extra packages.
 
-## Credits
-
-See [CREDITS.md](CREDITS.md). Apache-2.0.
-
-
-
 ## Tests
 
 ```bash
@@ -195,5 +198,11 @@ python -m unittest discover -s tests
 - `web/` the live site, saved results only
 - `action/` the GitHub action
 
-Contents: problem, what it does, try it, results, how it works,
 right-hole test, use it on GitHub, safety, limits, credits, tests, layout.
+
+## Credits
+
+See [CREDITS.md](CREDITS.md). Apache-2.0.
+
+
+

@@ -1,0 +1,31 @@
+{
+ "package": "pillow",
+ "hole": "GHSA-22hg-r758-rrw9",
+ "tries": [
+  {
+   "try": 1,
+   "accepted": false,
+   "reasons": [
+    "writer failed: reply had no check() function"
+   ]
+  },
+  {
+   "try": 2,
+   "accepted": false,
+   "reasons": [
+    "normal use did not work on 12.3.0: KeyError: 'control' at run_check.py:14",
+    "check said cannot_test on 12.3.0, wanted open",
+    "normal use did not work on 13.0.0: KeyError: 'control' at run_check.py:14",
+    "check said cannot_test on 13.0.0, wanted closed"
+   ]
+  },
+  {
+   "try": 3,
+   "accepted": false,
+   "reasons": [
+    "check does not parse: invalid syntax"
+   ]
+  }
+ ],
+ "accepted": false
+}

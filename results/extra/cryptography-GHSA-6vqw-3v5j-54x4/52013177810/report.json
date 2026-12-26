@@ -1,0 +1,31 @@
+{
+ "package": "cryptography",
+ "hole": "GHSA-6vqw-3v5j-54x4",
+ "tries": [
+  {
+   "try": 1,
+   "accepted": false,
+   "reasons": [
+    "writer failed: reply had no check() function"
+   ]
+  },
+  {
+   "try": 2,
+   "accepted": false,
+   "reasons": [
+    "check imports subprocess"
+   ]
+  },
+  {
+   "try": 3,
+   "accepted": false,
+   "reasons": [
+    "normal use did not work on 42.0.3: AttributeError: module 'cryptography.hazmat.primitives.serialization.pkcs12' has no attribute 'PrivateFormat' at run_check.py:13 > check.py:33",
+    "check said cannot_test on 42.0.3, wanted open",
+    "normal use did not work on 42.0.4: AttributeError: module 'cryptography.hazmat.primitives.serialization.pkcs12' has no attribute 'PrivateFormat' at run_check.py:13 > check.py:33",
+    "check said cannot_test on 42.0.4, wanted closed"
+   ]
+  }
+ ],
+ "accepted": false
+}

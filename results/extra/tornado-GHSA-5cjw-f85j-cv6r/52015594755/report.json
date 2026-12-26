@@ -1,0 +1,22 @@
+{
+ "package": "tornado",
+ "hole": "GHSA-5cjw-f85j-cv6r",
+ "tries": [
+  {
+   "try": 1,
+   "accepted": false,
+   "reasons": [
+    "normal use did not work on 6.6: ImportError: cannot import name 'RemoveSlashHandler' from 'tornado.web' (/pkg/tornado/web.py) at run_check.py:13 > check.py:16",
+    "check said cannot_test on 6.6, wanted open",
+    "normal use did not work on 6.6.1: ImportError: cannot import name 'RemoveSlashHandler' from 'tornado.web' (/pkg/tornado/web.py) at run_check.py:13 > check.py:16",
+    "check said cannot_test on 6.6.1, wanted closed"
+   ]
+  },
+  {
+   "try": 2,
+   "accepted": true,
+   "reasons": []
+  }
+ ],
+ "accepted": true
+}
