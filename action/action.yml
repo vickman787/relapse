@@ -1,0 +1,11 @@
+name: Relapse
+description: Fail if a pull request reopens a hole this project already fixed.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Run Relapse check
+      shell: bash
+      run: python "${{ github.action_path }}/../scripts/gate6_check.py"
