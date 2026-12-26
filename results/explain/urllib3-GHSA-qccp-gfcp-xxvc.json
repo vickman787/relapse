@@ -1,0 +1,19 @@
+{
+ "headline": "Private headers could leak to the wrong server.",
+ "what_could_happen": "When urllib3 followed a redirect to a different address, it could send sensitive headers like authentication tokens to that new address, which should not have received them.",
+ "way_in": [
+  {
+   "title": "A request starts at one address",
+   "text": "A user or program sends a request to a server, and the request includes private headers such as credentials or tokens meant only for that server."
+  },
+  {
+   "title": "A redirect points somewhere else",
+   "text": "The server responds with a redirect to a different origin. The library could follow that redirect without stripping the sensitive headers that were attached to the original request."
+  },
+  {
+   "title": "Private headers go out",
+   "text": "The sensitive headers, which should have stayed with the original server, could be sent along to the new destination, exposing them to a party that was never meant to see them."
+  }
+ ],
+ "source": "Explained by AI from the public record"
+}

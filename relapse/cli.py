@@ -16,6 +16,8 @@ COMMANDS = {
     "demo": ("scripts/demo_verify.py", "Prove the demo comeback and the restored line"),
     "removal": ("scripts/removal.py", "Delete the fix from a copy of the newest package, run the check"),
     "tidy": ("scripts/tidy_test.py", "Ask a coding agent to tidy the demo, 5 fresh runs"),
+    "numbers": ("scripts/numbers.py", "Rebuild results/numbers.json from results"),
+    "new": ("scripts/write_check.py", "Ask AI to write a check: relapse new PACKAGE HOLE"),
 }
 
 

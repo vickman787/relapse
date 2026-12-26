@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-26T15:45:28.367383+00:00",
+ "ran_at": "2026-12-26T17:23:06.383414+00:00",
  "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
  "hand_written": [
   {
@@ -29,6 +29,7 @@
     "jinja2/utils.py"
    ],
    "fix_lines_removed": 11,
+   "method": "whole old file",
    "state": "open",
    "saw": "A key with a space was accepted.",
    "control_ok": true,
@@ -51,6 +52,7 @@
     "jinja2/filters.py"
    ],
    "fix_lines_removed": 13,
+   "method": "fix lines deleted",
    "state": "open",
    "saw": "A key with an equals sign was accepted.",
    "control_ok": true,
@@ -78,6 +80,7 @@
     "flask/sessions.py"
    ],
    "fix_lines_removed": 4,
+   "method": "fix lines deleted",
    "state": "open",
    "saw": "The reply did not tell caches to keep visitors apart.",
    "control_ok": true,
@@ -95,15 +98,15 @@
    "pins": [
     "urllib3==2.8.1"
    ],
+   "method": "lines chosen by hand",
    "files_reverted_to_bad": [
-    "urllib3/_version.py",
     "urllib3/util/retry.py"
    ],
-   "fix_lines_removed": 2,
-   "state": "cannot_test",
-   "saw": "ModuleNotFoundError: No module named 'urllib3.packages' at _base_connection.py:5 > __init__.py:7 > retry.py:20",
-   "control_ok": false,
-   "result": "cannot_test"
+   "fix_lines_removed": 1,
+   "state": "open",
+   "saw": "The cookie was passed to the second host.",
+   "control_ok": true,
+   "result": "caught"
   }
  ],
  "ai_written": [
@@ -125,6 +128,7 @@
     "werkzeug/security.py"
    ],
    "fix_lines_removed": 2,
+   "method": "whole old file",
    "state": "open",
    "saw": "A path with a special Windows name was accepted.",
    "control_ok": true,
@@ -152,6 +156,7 @@
     "flask/app.py"
    ],
    "fix_lines_removed": 2,
+   "method": "fix lines deleted",
    "state": "cannot_test",
    "saw": "Normal use did not work, so the result means nothing.",
    "control_ok": false,
@@ -174,6 +179,7 @@
     "werkzeug/security.py"
    ],
    "fix_lines_removed": 10,
+   "method": "fix lines deleted",
    "state": "open",
    "saw": "A file name that looks like a Windows device was accepted.",
    "control_ok": true,
@@ -223,6 +229,7 @@
     "werkzeug/wsgi.py"
    ],
    "fix_lines_removed": 28,
+   "method": "whole old file",
    "state": "open",
    "saw": "A file name ending with a colon was accepted.",
    "control_ok": true,
@@ -259,6 +266,7 @@
     "requests/utils.py"
    ],
    "fix_lines_removed": 12,
+   "method": "whole old file",
    "state": "open",
    "saw": "The same temporary file name was used both times.",
    "control_ok": true,
@@ -284,6 +292,7 @@
     "urllib3/util/retry.py"
    ],
    "fix_lines_removed": 22,
+   "method": "fix lines deleted",
    "state": "cannot_test",
    "saw": "ImportError: cannot import name '_TYPE_BODY' from 'urllib3._base_connection' (/pkg/urllib3/_base_connection.py) at run_check.py:13 > check.py:5 > __init__.py:15",
    "control_ok": false,
@@ -317,6 +326,7 @@
     "urllib3/util/url.py"
    ],
    "fix_lines_removed": 13,
+   "method": "whole old file",
    "state": "open",
    "saw": "The response with the very long size line was read to the end.",
    "control_ok": true,
@@ -344,6 +354,7 @@
     "sqlparse/utils.py"
    ],
    "fix_lines_removed": 7,
+   "method": "whole old file",
    "state": "open",
    "saw": "The dollar sign was written as-is, so PHP would read it as a variable.",
    "control_ok": true,
@@ -378,6 +389,7 @@
     "jinja2/utils.py"
    ],
    "fix_lines_removed": 11,
+   "method": "whole old file",
    "state": "open",
    "saw": "A key with a space was accepted.",
    "control_ok": true,
@@ -400,6 +412,7 @@
     "jinja2/filters.py"
    ],
    "fix_lines_removed": 13,
+   "method": "fix lines deleted",
    "state": "open",
    "saw": "A key with an equals sign was accepted.",
    "control_ok": true,
@@ -427,6 +440,7 @@
     "flask/sessions.py"
    ],
    "fix_lines_removed": 4,
+   "method": "fix lines deleted",
    "state": "open",
    "saw": "The reply did not tell caches to keep visitors apart.",
    "control_ok": true,
@@ -444,15 +458,15 @@
    "pins": [
     "urllib3==2.5.0"
    ],
+   "method": "lines chosen by hand",
    "files_reverted_to_bad": [
-    "urllib3/_version.py",
     "urllib3/util/retry.py"
    ],
-   "fix_lines_removed": 2,
-   "state": "cannot_test",
-   "saw": "ModuleNotFoundError: No module named 'urllib3.packages' at _base_connection.py:5 > __init__.py:7 > retry.py:20",
-   "control_ok": false,
-   "result": "cannot_test"
+   "fix_lines_removed": 1,
+   "state": "open",
+   "saw": "The cookie was passed to the second host.",
+   "control_ok": true,
+   "result": "caught"
   }
  ]
 }

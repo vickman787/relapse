@@ -39,11 +39,10 @@ data={"study":{k:study[k] for k in ("total","accepted","rejected","cannot_instal
             "hand_cannot":sum(e["result"]=="cannot_test" for e in removal["hand_written"]),
             "hand_missed":sum(e["result"]=="missed" for e in removal["hand_written"])},
  "walls":walls,
- "explainer":"The demo file server had one old hole. Version 1.5 closed it. "
-   "In version 2.3 the check that kept files inside the public folder was gone, "
-   "and the sealed container read the hole as open again. We removed this line "
-   "on purpose for the demo. An AI agent asked to tidy the file kept the check "
-   "5 of 5 times."}
+ "explainer":(lambda d: d["headline"]+" "+d["what_could_happen"]+" "
+   "We removed this line on purpose for the demo. An AI agent asked to tidy "
+   "the file kept the check 5 of 5 times. Explained by AI from the public record.")(
+   json.loads((ROOT/"results"/"explain"/"demo.json").read_text()))}
 (ROOT/"web"/"data.json").write_text(json.dumps(data,indent=1))
 print({k:len(v) for k,v in walls.items()}, data["study"]["accepted"], data["removal"])
 
@@ -64,7 +63,7 @@ def _wall_html(pkg,bricks):
         rows.append(f'<div class="row">{cells}</div>')
     return (f'<div id="wall-{pkg}"><h3>{pkg}: {closed} closed, {tried} tried without a '
             f'trusted check, {rest} not tested</h3>{"".join(rows)}</div>')
-walls_html="".join(_wall_html(p,b) for p,b in walls.items())
+walls_html="".join(_wall_html(p,walls[p]) for p in ("urllib3","flask","jinja2") if p in walls)
 s,r=data["study"],data["removal"]
 whole=sum(1 for e in removal["ai_written"]+removal["hand_written"]
           if len(e.get("files_reverted_to_bad") or [])>1)
@@ -79,7 +78,7 @@ page=(ROOT/"web"/"index.html").read_text()
 page=_re.sub(r'<div id="walls">.*?</div><div class="detail"',
              '<div id="walls">'+walls_html+'</div><div class="detail"',page,flags=_re.S)
 page=_re.sub(r'<tbody>.*?</tbody>','<tbody>'+tbody+'</tbody>',page,flags=_re.S)
-page=page.replace("git clone https://github.com/vickman787/relapse\ncd relapse\n",
-                  "# The main repo is not public yet.\n")
+page=page.replace("# The main repo is not public yet.\n",
+                  "git clone https://github.com/vickman787/relapse\ncd relapse\n")
 (ROOT/"web"/"index.html").write_text(page)
 print("static walls",len(walls_html),"whole-file",whole)

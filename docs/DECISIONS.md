@@ -59,3 +59,9 @@ normal use broke 3, non-local host 1. Four lesson lines added to
 relapse/prompts/writer.md. Holes tried before this used the old
 prompt; the remaining 11 study holes use the new one. Locked after
 this change.
+
+## 2026-12-26: Commands
+
+`relapse verify`, `check`, `demo`, `removal`, `tidy`, `numbers` and
+`new PACKAGE HOLE` are built. `study` and `fix` are not built and do
+not appear in help.

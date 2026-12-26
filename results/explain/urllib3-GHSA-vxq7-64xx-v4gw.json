@@ -1,0 +1,19 @@
+{
+ "headline": "A server could keep a connection open too long.",
+ "what_could_happen": "A server could send a response with a very large size claim, and the client could keep reading it to the end instead of stopping early. This could cause the client to spend too much time or memory on one response.",
+ "way_in": [
+  {
+   "title": "A server sends a huge size claim",
+   "text": "A server could send back a response that says its content is very large."
+  },
+  {
+   "title": "No early stop",
+   "text": "The client could keep reading that response all the way to the end instead of cutting it short."
+  },
+  {
+   "title": "Resources wasted",
+   "text": "The client could use up extra time and memory waiting for data that may never come."
+  }
+ ],
+ "source": "Explained by AI from the public record"
+}

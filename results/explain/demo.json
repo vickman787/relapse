@@ -1,0 +1,19 @@
+{
+ "headline": "Anyone could read private files.",
+ "what_could_happen": "A visitor could ask for a file that lived outside the public folder, and the server could hand it over anyway, exposing private data.",
+ "way_in": [
+  {
+   "title": "A visitor asks",
+   "text": "Someone could request a file whose name pointed outside the public folder."
+  },
+  {
+   "title": "No check",
+   "text": "A step that should have confirmed the file was inside the public folder was missing, so nothing stopped the request."
+  },
+  {
+   "title": "Files go out",
+   "text": "The server could then send back the file, even though it was not meant to be shared."
+  }
+ ],
+ "source": "Explained by AI from the public record"
+}

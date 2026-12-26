@@ -1,0 +1,19 @@
+{
+ "headline": "Shared caches could serve one user's session to another.",
+ "what_could_happen": "A shared cache could store a response meant for one person and then give that same response to a different person, because the server did not tell the cache that the answer depended on the visitor's session cookie.",
+ "way_in": [
+  {
+   "title": "A visitor asks",
+   "text": "Someone visits a page that checks whether they are logged in by looking at a key in their session."
+  },
+  {
+   "title": "No Vary header",
+   "text": "The server did not include a Vary: Cookie header in the response, so a shared cache had no reason to keep separate copies for different visitors."
+  },
+  {
+   "title": "Wrong response served",
+   "text": "The cache could then hand the same stored response to a different visitor, who might see content that belonged to someone else's session."
+  }
+ ],
+ "source": "Explained by AI from the public record"
+}

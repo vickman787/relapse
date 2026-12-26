@@ -1,0 +1,19 @@
+{
+ "headline": "A dollar sign in code could be read as a live variable.",
+ "what_could_happen": "A dollar sign that should have been plain text could instead be treated as a live variable by the server, which could expose internal data that was not meant to be shown.",
+ "way_in": [
+  {
+   "title": "A visitor asks",
+   "text": "Someone sends input that contains a dollar sign to a page built with the sqlparse package."
+  },
+  {
+   "title": "No check",
+   "text": "The dollar sign was left as-is instead of being escaped, so the server treated it as the start of a variable name."
+  },
+  {
+   "title": "Files go out",
+   "text": "The server could then reveal the value of that variable, which could include private information the visitor should not see."
+  }
+ ],
+ "source": "Explained by AI from the public record"
+}

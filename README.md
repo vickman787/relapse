@@ -1,0 +1,133 @@
+<p align="center">
+  <img src="web/static/logo.svg" alt="Relapse" width="320">
+</p>
+
+<p align="center"><b>Old security holes come back. Relapse proves it before you ship.</b></p>
+
+<p align="center">
+  <a href="https://relapse.verdiktlabs.site">Live site</a> ·
+  <a href="docs/ARCHITECTURE.md">How it is built</a> ·
+  <a href="docs/SAFETY.md">Safety</a>
+</p>
+
+**See it block a real change:**
+[Pull request #3](https://github.com/vickman787/relapse-demo/pull/3) removes the
+protection and merging is blocked.
+[Pull request #4](https://github.com/vickman787/relapse-demo/pull/4) is harmless
+and passes. Both are left open for judges.
+
+## The problem
+
+A security fix is often one or two lines. Months later, someone tidies the code
+and removes them. The app still works. The tests still pass. The hole is open again.
+
+Most tools compare version numbers. A new version looks safe, even if the fix is gone.
+
+Relapse runs the code and checks.
+
+## What it does
+
+1. **Finds** the security holes a Python project has already fixed, from OSV.
+2. **Writes** a small, safe check for each one, using AI.
+3. **Tests the check itself.** It must say "open" on the old bad version and
+   "closed" on the fixed one, three times each, in a sealed container.
+   If not, it is thrown away.
+4. **Runs** the check on newer code and on pull requests.
+5. **Explains** what a hacker could do, in plain words.
+6. **Suggests** the missing lines, and can block the change on GitHub.
+
+> AI writes the check. Plain code decides the answer.
+
+## Try it
+
+**In your browser:** open https://relapse.verdiktlabs.site. No sign-in.
+
+**On your computer:** you need Python 3.12 and Docker.
+
+```bash
+git clone https://github.com/vickman787/relapse
+cd relapse
+pip install -e .
+relapse verify
+relapse demo
+relapse numbers
+```
+
+`relapse verify` needs no AI key. To write a new check with AI, set
+`AI_API_KEY` and run `relapse new PACKAGE HOLE_ID`.
+
+## Results
+
+We chose 20 old holes before we started, and we report all of them.
+Every number is in [results/numbers.json](results/numbers.json), rebuilt by
+`relapse numbers`.
+
+| Question | Result | Source |
+|---|---|---|
+| AI-written checks accepted by the judge | 8 of 20 | [study.json](results/study.json) |
+| With the first prompt | 2 of 9 | [study.json](results/study.json) |
+| With the improved prompt | 6 of 11 | [study.json](results/study.json) |
+| Unused versions matching the public record | 13 of 13 (8 open, 5 closed) | [unused.json](results/unused.json) |
+| Removed fixes caught, AI checks | 6 caught, 2 could not be tested, 0 missed, of 8 | [removal.json](results/removal.json) |
+| Removed fixes caught, hand checks | 4 caught, 0 could not be tested, 0 missed, of 4 | [removal.json](results/removal.json) |
+| Coding agent removed the check while tidying | 0 of 5 | [tidy_test](results/tidy_test) |
+
+**What went wrong:** 10 checks were rejected, mostly because normal use broke
+or the check said closed on the bad version. 2 old pyyaml versions have no
+wheel for Python 3.12 and could not be installed. Rejections are reported,
+not hidden.
+
+The tidy test was one model (Qwen) on one 43-line file, given one prompt.
+It does not prove that agents never remove checks. In the demo, we removed
+the line by hand and label it that way everywhere.
+
+AI call records are in `results/ai_calls.jsonl`. The `cost_usd` field in old
+records is an estimate from guessed prices, not a bill. No dollar total is
+published.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Old holes from OSV] --> B[AI writes a check]
+  B --> C{Judge: open on bad,<br/>closed on fixed?}
+  C -- no, 3 tries --> B
+  C -- yes --> D[Sealed container]
+  D --> E[Newer versions<br/>and your changes]
+  E --> F[Plain words, fix, block]
+```
+
+- **The judge is plain code.** The AI cannot mark its own work.
+- **Each check has a control.** Normal use must work, so a crash never counts as "closed".
+- **Branches are read separately.** A fix in 1.26.17 says nothing about 2.0.5.
+
+Read more in [ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Use it on GitHub
+
+Save holes and checks in `.relapse/` on your main branch, add the Relapse
+action to a `pull_request` workflow, then make `relapse` a required status
+check. GitHub blocks the merge only if you make it required.
+See [relapse-demo](https://github.com/vickman787/relapse-demo).
+
+Today the action only works when the code sits in the repo root and needs
+no other packages.
+
+## Safety
+
+Checks run only in a sealed container: no network, read-only code, dropped
+capabilities, time limit. Pull request code is never run on the runner.
+Relapse is for accidents, not attackers: the check and the pull request
+code run in the same Python process inside the container, so a hostile
+change could print a fake "closed". See [SAFETY.md](docs/SAFETY.md).
+
+## Limits
+
+- Python and PyPI only.
+- It finds old holes coming back. It does not find new holes.
+- Live tests on the website are off. The site shows saved results.
+- The action needs code in the repo root, with no extra packages.
+
+## Credits
+
+See [CREDITS.md](CREDITS.md). Apache-2.0.

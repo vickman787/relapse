@@ -26,11 +26,11 @@
  "removal": {
   "ai_caught": 6,
   "ai_total": 8,
-  "hand_caught": 3,
+  "hand_caught": 4,
   "hand_total": 4,
   "ai_cannot": 2,
   "ai_missed": 0,
-  "hand_cannot": 1,
+  "hand_cannot": 0,
   "hand_missed": 0
  },
  "walls": {
@@ -215,7 +215,7 @@
   "werkzeug": [
    {
     "hole": "CVE-2022-29361",
-    "name": "CVE-2022-29361",
+    "name": "Windows drive name accepted",
     "summary": "",
     "state": "not tested",
     "severity": null,
@@ -625,5 +625,5 @@
    }
   ]
  },
- "explainer": "The demo file server had one old hole. Version 1.5 closed it. In version 2.3 the check that kept files inside the public folder was gone, and the sealed container read the hole as open again. We removed this line on purpose for the demo. An AI agent asked to tidy the file kept the check 5 of 5 times."
+ "explainer": "Anyone could read private files. A visitor could ask for a file that lived outside the public folder, and the server could hand it over anyway, exposing private data. We removed this line on purpose for the demo. An AI agent asked to tidy the file kept the check 5 of 5 times. Explained by AI from the public record."
 }

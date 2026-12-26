@@ -1,0 +1,40 @@
+{
+ "study": {
+  "total": 20,
+  "accepted": 8,
+  "rejected": 10,
+  "cannot_install": 2,
+  "by_prompt": {
+   "old_prompt": {
+    "holes": 9,
+    "accepted": 2,
+    "rejected": 7,
+    "cannot_install": 0
+   },
+   "new_prompt": {
+    "holes": 11,
+    "accepted": 6,
+    "rejected": 3,
+    "cannot_install": 2
+   },
+   "note": "Writer prompt improved once on 2026-12-26 after the first 9 holes, then locked. Remaining 11 used the new prompt."
+  }
+ },
+ "unused": {
+  "total": 13,
+  "match": 13,
+  "expected_open": 8,
+  "expected_closed": 5
+ },
+ "removal": {
+  "ai_caught": 6,
+  "ai_cannot": 2,
+  "ai_missed": 0,
+  "ai_total": 8,
+  "hand_caught": 4,
+  "hand_cannot": 0,
+  "hand_missed": 0,
+  "hand_total": 4,
+  "whole_old_file": 6
+ }
+}
