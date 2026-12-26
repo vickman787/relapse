@@ -1,5 +1,4 @@
 """Runs one check file and prints one line of JSON. Usage: python run_check.py CHECK.py"""
-import importlib.util
 import json
 import sys
 import traceback
@@ -7,10 +6,11 @@ import traceback
 
 def main(path):
     try:
-        spec = importlib.util.spec_from_file_location("relapse_check", path)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        result = module.check()
+        with open(path, encoding="utf-8") as handle:
+            source = handle.read()
+        namespace = {"__name__": "relapse_check", "__file__": path}
+        exec(compile(source, path, "exec"), namespace)
+        result = namespace["check"]()
         if result["control"] is not True:
             result = {"state": "cannot_test", "saw": "Normal use did not work, so the result means nothing."}
         elif result["state"] not in ("open", "closed"):
