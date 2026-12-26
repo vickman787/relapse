@@ -1,18 +1,18 @@
 {
- "headline": "Anyone could read private files.",
- "what_could_happen": "A visitor could use a special Windows file name to reach files they should not see, because the system accepted those names without checking.",
+ "headline": "A Windows special device name in a file path could cause a request to hang forever.",
+ "what_could_happen": "If an app uses Werkzeug to serve files from a folder and runs on Windows, a user could craft a path that ends with a special Windows device name. The file would open but reading could hang indefinitely, tying up the request.",
  "way_in": [
   {
-   "title": "A visitor asks",
-   "text": "Someone sends a request that includes a special Windows file name in the path."
+   "title": "App serves files by user-chosen path",
+   "text": "The app uses Werkzeug's send_from_directory, which relies on safe_join to build a file path from a user-supplied value under a directory."
   },
   {
-   "title": "No check",
-   "text": "The system accepted that name without blocking it, even though it could point to a different file than expected."
+   "title": "Path includes a Windows device name",
+   "text": "A filter was added to block Windows device names, but it missed cases where the name appears after other path segments, such as example/NUL."
   },
   {
-   "title": "Files go out",
-   "text": "The server could then return the contents of a private file the visitor was not meant to reach."
+   "title": "Request hangs on Windows",
+   "text": "On Windows, the special device name could be accepted and opened. The file would not return data, so the request could hang indefinitely."
   }
  ],
  "source": "Explained by AI from the public record"

@@ -625,5 +625,5 @@
    }
   ]
  },
- "explainer": "Anyone could read private files. A visitor could ask for a file that lived outside the public folder, and the server could hand it over anyway, exposing private data. We removed this line on purpose for the demo. An AI agent asked to tidy the file kept the check 5 of 5 times. Explained by AI from the public record."
+ "explainer": "A file name could trick the app into serving files from outside the public folder A file name crafted to point outside the public folder could cause the app to serve a file that should not be reachable, exposing content meant to stay private. We removed this line on purpose for the demo. An AI agent asked to tidy the file kept the check 5 of 5 times. Explained by AI from the public record."
 }

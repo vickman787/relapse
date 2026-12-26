@@ -1,18 +1,18 @@
 {
- "headline": "Shared caches could serve one user's session to another.",
- "what_could_happen": "A shared cache could store a response meant for one person and then give that same response to a different person, because the server did not tell the cache that the answer depended on the visitor's session cookie.",
+ "headline": "A cache could serve one user's session-specific page to a different user",
+ "what_could_happen": "If a Flask app sits behind a caching proxy and checks for a key in the session without reading its value, the response could be cached and then served to another user. This could leak information tied to the first user's session.",
  "way_in": [
   {
-   "title": "A visitor asks",
-   "text": "Someone visits a page that checks whether they are logged in by looking at a key in their session."
+   "title": "App runs behind a caching proxy",
+   "text": "The application must be hosted behind a caching proxy that does not ignore responses containing cookies. Without such a proxy, this issue would not apply."
   },
   {
-   "title": "No Vary header",
-   "text": "The server did not include a Vary: Cookie header in the response, so a shared cache had no reason to keep separate copies for different visitors."
+   "title": "No Cache-Control header is set",
+   "text": "The application does not set a Cache-Control header to mark pages as private or not cacheable. This leaves the proxy free to store the response."
   },
   {
-   "title": "Wrong response served",
-   "text": "The cache could then hand the same stored response to a different visitor, who might see content that belonged to someone else's session."
+   "title": "Session is checked by key only",
+   "text": "The app accesses the session using a method like the Python 'in' operator, which checks for a key without reading its value or changing the session. This skips the Vary: Cookie header."
   }
  ],
  "source": "Explained by AI from the public record"

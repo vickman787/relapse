@@ -1,0 +1,19 @@
+{
+ "headline": "Special Windows file names could slip through checks.",
+ "what_could_happen": "A visitor could use a reserved Windows device name to access files that should have been blocked.",
+ "way_in": [
+  {
+   "title": "A visitor asks",
+   "text": "Someone could send a request using a file name that looks like a Windows device name, such as a reserved system name."
+  },
+  {
+   "title": "No check",
+   "text": "The tool could accept that name without checking whether it was a special Windows device name that should be rejected."
+  },
+  {
+   "title": "Files go out",
+   "text": "The request could reach files or paths that were meant to be off limits."
+  }
+ ],
+ "source": "Explained by AI from the public record"
+}

@@ -1,18 +1,18 @@
 {
- "headline": "A server could keep a connection open too long.",
- "what_could_happen": "A server could send a response with a very large size claim, and the client could keep reading it to the end instead of stopping early. This could cause the client to spend too much time or memory on one response.",
+ "headline": "A malicious server could force a streaming client to use too much memory",
+ "what_could_happen": "A malicious HTTP server could send a very long chunk-size line with no newline, causing the client to keep buffering it in memory. This could lead to excessive memory use and potentially crash the application.",
  "way_in": [
   {
-   "title": "A server sends a huge size claim",
-   "text": "A server could send back a response that says its content is very large."
+   "title": "Client streams a chunked response",
+   "text": "An application using urllib3 before 2.8.0 streams a response from an untrusted server using the streaming API or read_chunked method."
   },
   {
-   "title": "No early stop",
-   "text": "The client could keep reading that response all the way to the end instead of cutting it short."
+   "title": "Server sends a huge size line",
+   "text": "The malicious server sends a chunked response with a very long run of bytes but no newline, so the client keeps buffering it waiting for the end of the chunk-size field."
   },
   {
-   "title": "Resources wasted",
-   "text": "The client could use up extra time and memory waiting for data that may never come."
+   "title": "Memory grows without limit",
+   "text": "Because there is no size limit on the buffered chunk-size line, the client could allocate more and more memory until the process runs out of resources."
   }
  ],
  "source": "Explained by AI from the public record"

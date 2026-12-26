@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from relapse.explain import explain
+from relapse.collect import collect_holes
 from relapse.models import Pair
 from types import SimpleNamespace
 out=ROOT/"results"/"explain"; out.mkdir(exist_ok=True)
@@ -17,8 +18,9 @@ for f in sorted((ROOT/"results").glob("judge-*.json")):
     if not j.get("accepted"): continue
     study=json.loads((ROOT/"study"/"holes.json").read_text())
     entry=next((h for h in study["holes"] if h["hole"]==j["hole"]),{})
-    pair={"bad":entry.get("bad",""),"fixed":entry.get("fixed","")}
-    result=explain(j["package"],SimpleNamespace(id=j["hole"],summary=entry.get("summary","")),
+    pair=(entry.get("pairs") or [{"bad":"","fixed":""}])[0]
+    hole=next(h for h in collect_holes(j["package"]) if h.id==j["hole"])
+    result=explain(j["package"],hole,
         Pair(pair.get("bad",""),pair.get("fixed","")),
         [r.get("saw","") for r in j.get("readings",[])][:3])
     name=f"{j['package']}-{j['hole']}.json"

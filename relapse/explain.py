@@ -78,12 +78,12 @@ def explain(package, hole, pair, saw_lines, removed_lines=None, transport=None):
         facts.append("Lines that went missing:\n" + "\n".join(removed_lines[:10]))
     prompt = rules + "\n\nFacts:\n" + "\n".join(facts)
 
-    for try_number in (1, 2):
+    for try_number in (1, 2, 3):
         reply = ai.call(
             f"explainer:{hole.id}",
             prompt,
             try_number=try_number,
-            max_tokens=600,
+            max_tokens=2000,
             transport=transport,
         )
         match = re.search(r"\{.*\}", reply, re.S)
@@ -94,5 +94,7 @@ def explain(package, hole, pair, saw_lines, removed_lines=None, transport=None):
         if data is not None and not check_shape(data, getattr(hole, "severity", None)):
             data["source"] = "Explained by AI from the public record"
             return data
-        prompt += "\n\nYour last reply failed the shape check. Return only the JSON, exactly as asked."
+        problems = check_shape(data, getattr(hole, "severity", None)) if data else ["no JSON"]
+        print("explainer rejected:", problems)
+        prompt += "\n\nYour last reply failed this check: " + "; ".join(problems) + ". Return only the JSON, exactly as asked."
     return fixed_sentence(package, hole.id, pair.bad, pair.fixed)

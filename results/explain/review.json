@@ -1,0 +1,14 @@
+{
+  "checked_by": "Muse, against OSV record and reviewer notes, 2026-12-26",
+  "rows": [
+    {"hole": "demo", "right": true},
+    {"hole": "GHSA-29vq-49wr-vm6x", "right": true, "note": "Windows hang, no files exposed"},
+    {"hole": "GHSA-68rp-wp8r-4726", "right": true},
+    {"hole": "GHSA-87hc-h4r5-73f7", "right": true, "note": "Windows hang"},
+    {"hole": "GHSA-g6x2-hccm-hh4m", "right": true, "note": "Windows hang"},
+    {"hole": "GHSA-gc5v-m9x4-r6x2", "right": true, "note": "local attacker plants file"},
+    {"hole": "GHSA-qccp-gfcp-xxvc", "right": true},
+    {"hole": "GHSA-vxq7-64xx-v4gw", "right": true},
+    {"hole": "GHSA-xmww-55xg-h3vc", "right": false, "note": "AI text rejected by guard, fixed sentence used"}
+  ]
+}

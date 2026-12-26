@@ -1,0 +1,19 @@
+{
+ "headline": "Anyone could read private files.",
+ "what_could_happen": "A visitor could use a special Windows file name to reach files they should not see, because the system accepted those names without checking.",
+ "way_in": [
+  {
+   "title": "A visitor asks",
+   "text": "Someone sends a request that includes a special Windows file name in the path."
+  },
+  {
+   "title": "No check",
+   "text": "The system accepted that name without blocking it, even though it could point to a different file than expected."
+  },
+  {
+   "title": "Files go out",
+   "text": "The server could then return the contents of a private file the visitor was not meant to reach."
+  }
+ ],
+ "source": "Explained by AI from the public record"
+}

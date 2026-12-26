@@ -1,18 +1,18 @@
 {
- "headline": "Special Windows file names could slip through checks.",
- "what_could_happen": "A visitor could use a reserved Windows device name to access files that should have been blocked.",
+ "headline": "A path check could let Windows device names through, causing a hang on Windows servers",
+ "what_could_happen": "If an app uses safe_join to serve files and runs on Windows, a request containing a Windows device name with a compound extension or trailing space could get past the check. The file would open but reading could hang forever, freezing that request.",
  "way_in": [
   {
-   "title": "A visitor asks",
-   "text": "Someone could send a request using a file name that looks like a Windows device name, such as a reserved system name."
+   "title": "App serves files by user-chosen path",
+   "text": "The app uses send_from_directory, which relies on safe_join to build a file path from a user-supplied name under a directory."
   },
   {
-   "title": "No check",
-   "text": "The tool could accept that name without checking whether it was a special Windows device name that should be rejected."
+   "title": "Path contains a Windows device name",
+   "text": "The requested path includes a Windows special device name like CON or AUX, possibly with a compound extension such as .txt.html or a trailing space."
   },
   {
-   "title": "Files go out",
-   "text": "The request could reach files or paths that were meant to be off limits."
+   "title": "Check misses the name, request hangs",
+   "text": "On Windows, safe_join could accept the name because the earlier fix did not cover compound extensions or some device names. The file opens but reading hangs indefinitely."
   }
  ],
  "source": "Explained by AI from the public record"

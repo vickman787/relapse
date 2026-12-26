@@ -1,0 +1,19 @@
+{
+ "headline": "Anyone could read private files.",
+ "what_could_happen": "A visitor could ask for a private file by adding a colon to its name, and the server could hand it over without checking.",
+ "way_in": [
+  {
+   "title": "A visitor asks",
+   "text": "Someone requests a file but puts a colon at the end of the file name."
+  },
+  {
+   "title": "No check",
+   "text": "The software accepted that name without verifying it was a real, allowed file."
+  },
+  {
+   "title": "Files go out",
+   "text": "The server could then send back the contents of a private file that should have been blocked."
+  }
+ ],
+ "source": "Explained by AI from the public record"
+}

@@ -1,18 +1,18 @@
 {
- "headline": "Anyone could read private files.",
- "what_could_happen": "A program could reuse the same temporary file name, so a visitor could read files left behind by someone else.",
+ "headline": "A local attacker could replace a temporary file to inject malicious content",
+ "what_could_happen": "A local attacker with write access to the temp directory could pre-create a malicious file at a predictable path. If an application using extract_zipped_paths() directly then extracts a zip archive, the attacker's file could be loaded instead of the legitimate one.",
  "way_in": [
   {
-   "title": "A visitor asks",
-   "text": "Someone sends a request that points to a temporary file the program uses."
+   "title": "Predictable temp file name is used",
+   "text": "The extract_zipped_paths() function uses a predictable filename when extracting files from zip archives into the system temporary directory."
   },
   {
-   "title": "No check",
-   "text": "The program does not make sure the file name is unique, so the same name is used both times."
+   "title": "Attacker pre-creates a file at that path",
+   "text": "A local attacker with write access to the temp directory could create a malicious file at the same predictable location before the extraction runs."
   },
   {
-   "title": "Files go out",
-   "text": "The visitor could see the contents of a file that was meant for someone else."
+   "title": "Existing file is reused without checking",
+   "text": "If the target file already exists, it is reused without validation, so the attacker's file could be loaded in place of the legitimate one."
   }
  ],
  "source": "Explained by AI from the public record"

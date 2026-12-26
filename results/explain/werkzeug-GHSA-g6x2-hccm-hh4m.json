@@ -1,18 +1,18 @@
 {
- "headline": "Anyone could read private files.",
- "what_could_happen": "A visitor could ask for a private file by adding a colon to its name, and the server could hand it over without checking.",
+ "headline": "A request for a Windows device name could cause the server to hang indefinitely.",
+ "what_could_happen": "If an application uses Werkzeug's safe_join to serve files and runs on Windows with NTFS, a request containing a special Windows device name with an empty ADS marker could cause the file to open but reading to hang forever, making the server unresponsive.",
  "way_in": [
   {
-   "title": "A visitor asks",
-   "text": "Someone requests a file but puts a colon at the end of the file name."
+   "title": "App uses safe_join on Windows NTFS",
+   "text": "The application could be running on Windows with an NTFS file system and use Werkzeug's safe_join function to serve files at user-specified paths under a directory."
   },
   {
-   "title": "No check",
-   "text": "The software accepted that name without verifying it was a real, allowed file."
+   "title": "Request includes a Windows device name",
+   "text": "A request could include a path ending with a special Windows device name followed by a colon, such as NUL: with an empty ADS marker, which the older filter did not block."
   },
   {
-   "title": "Files go out",
-   "text": "The server could then send back the contents of a private file that should have been blocked."
+   "title": "Server hangs on the opened device",
+   "text": "The file could open successfully but reading from it could hang indefinitely, causing the server to become unresponsive to that request."
   }
  ],
  "source": "Explained by AI from the public record"
