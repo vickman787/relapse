@@ -1,0 +1,23 @@
+name: gate1
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Gate 1 in Docker
+        run: python scripts/gate1_verify.py
+      - name: Keep the result file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate1-verify
+          path: results/verify.json
+          if-no-files-found: ignore
