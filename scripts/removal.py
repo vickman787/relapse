@@ -121,6 +121,28 @@ def run_one(kind, package, hole, bad, fixed, check_file, tmp, target=None):
     # left alone. Reverting whole files broke old flask and urllib3
     # inside new versions, so that is only the fallback.
     import ast
+    HAND = {
+        # Right branch (2.x) fix 644124e: protection is the word Cookie.
+        "GHSA-v845-jxx5-vc9f": ("urllib3/util/retry.py",
+            'DEFAULT_REMOVE_HEADERS_ON_REDIRECT = frozenset(["Cookie", "Authorization"])',
+            'DEFAULT_REMOVE_HEADERS_ON_REDIRECT = frozenset(["Authorization"])'),
+    }
+    if hole in HAND:
+        name, old, new = HAND[hole]
+        target = pkg / name
+        if target.exists() and old in target.read_text():
+            target.write_text(target.read_text().replace(old, new))
+            entry["method"] = "lines chosen by hand"
+            entry["files_reverted_to_bad"] = [name]
+            entry["fix_lines_removed"] = 1
+            reading, _ = run_in_container(ROOT / check_file, pkg)
+            entry["state"] = reading.state
+            entry["saw"] = reading.saw
+            entry["control_ok"] = reading.control
+            entry["result"] = ("caught" if reading.state == "open"
+                               else "cannot_test" if reading.state == "cannot_test"
+                               else "missed")
+            return entry
     added = fix_commit_lines(package, hole) or fix_lines(package, bad, fixed)
     with tempfile.TemporaryDirectory(prefix="relapse-removal-files-") as diff_tmp:
         before = _wheel_files(package, bad, diff_tmp)
@@ -162,6 +184,8 @@ def run_one(kind, package, hole, bad, fixed, check_file, tmp, target=None):
             removed += 1
     entry["files_reverted_to_bad"] = reverted
     entry["fix_lines_removed"] = removed
+    entry["method"] = ("whole old file" if len(reverted) > 1
+                       else "fix lines deleted")
     if removed == 0:
         entry["result"] = "cannot_test"
         entry["reason"] = "changed files not found in newest version, nothing deleted"

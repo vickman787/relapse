@@ -42,3 +42,41 @@ data={"study":{k:study[k] for k in ("total","accepted","rejected","cannot_instal
    "5 of 5 times."}
 (ROOT/"web"/"data.json").write_text(json.dumps(data,indent=1))
 print({k:len(v) for k,v in walls.items()}, data["study"]["accepted"], data["removal"])
+
+# Static HTML: walls and results readable without JavaScript.
+import html as _html, re as _re
+def _wall_html(pkg,bricks):
+    closed=sum(b["state"]=="closed" for b in bricks)
+    tried=sum(b["state"].startswith("tried") for b in bricks)
+    rest=len(bricks)-closed-tried
+    rows=[]
+    for i in range(0,len(bricks),4):
+        cells=""
+        for b in bricks[i:i+4]:
+            label={"closed":"Closed","tried, no trusted check":"Tried, no trusted check"}.get(b["state"],"Not tested")
+            cells+=(f'<button class="brick" data-state="{_html.escape(b["state"])}" '
+                    f'data-hole="{_html.escape(b["hole"])}"><b>{_html.escape(b["name"])}</b>'
+                    f'<span>{label}</span></button>')
+        rows.append(f'<div class="row">{cells}</div>')
+    return (f'<div id="wall-{pkg}"><h3>{pkg}: {closed} closed, {tried} tried without a '
+            f'trusted check, {rest} not tested</h3>{"".join(rows)}</div>')
+walls_html="".join(_wall_html(p,b) for p,b in walls.items())
+s,r=data["study"],data["removal"]
+whole=sum(1 for e in removal["ai_written"]+removal["hand_written"]
+          if len(e.get("files_reverted_to_bad") or [])>1)
+result_rows=[
+ ("Checks written by AI and accepted",f'{s["accepted"]} of {s["total"]}'),
+ ("With the first prompt",f'{s["by_prompt"]["old_prompt"]["accepted"]} of {s["by_prompt"]["old_prompt"]["holes"]}'),
+ ("With the improved prompt",f'{s["by_prompt"]["new_prompt"]["accepted"]} of {s["by_prompt"]["new_prompt"]["holes"]}'),
+ ("Removed fixes caught, AI checks",f'{r["ai_caught"]} of {r["ai_total"]}'),
+ ("Removed fixes caught, hand checks",f'{r["hand_caught"]} caught, {r["hand_total"]-r["hand_caught"]} could not be tested'),
+ ("Removal method",f'In {whole} of 12 tests we put back a whole old file, not only the fix lines.')]
+tbody="".join(f'<tr><td>{_html.escape(q)}</td><td>{_html.escape(v)}</td></tr>' for q,v in result_rows)
+page=(ROOT/"web"/"index.html").read_text()
+page=_re.sub(r'<div id="walls">.*?</div><div class="detail"',
+             '<div id="walls">'+walls_html+'</div><div class="detail"',page,flags=_re.S)
+page=_re.sub(r'<tbody>.*?</tbody>','<tbody>'+tbody+'</tbody>',page,flags=_re.S)
+page=page.replace("git clone https://github.com/vickman787/relapse\ncd relapse\n",
+                  "# The main repo is not public yet.\n")
+(ROOT/"web"/"index.html").write_text(page)
+print("static walls",len(walls_html),"whole-file",whole)
