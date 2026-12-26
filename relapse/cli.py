@@ -39,6 +39,9 @@ def main(argv=None):
         runpy.run_path(str(script), run_name="__main__")
     except SystemExit as stop:
         return int(stop.code or 0)
+    except Exception as error:  # plain message, no traceback for users
+        print(f"relapse {name}: {error}")
+        return 1
     return 0
 
 

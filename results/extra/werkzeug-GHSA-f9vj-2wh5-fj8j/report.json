@@ -15,5 +15,6 @@
    "reasons": []
   }
  ],
- "accepted": true
+ "accepted": false,
+ "note": "Not accepted: tested the wrong hole (form memory limit, GHSA-q34m-jh98-gwm2, not GHSA-f9vj-2wh5-fj8j)."
 }

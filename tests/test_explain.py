@@ -7,7 +7,7 @@ WRONG=["werkzeug-GHSA-29vq-49wr-vm6x","werkzeug-GHSA-g6x2-hccm-hh4m",
 class ExplainCheck(unittest.TestCase):
     def test_four_wrong_texts_rejected(self):
         for name in WRONG:
-            data=json.loads((ROOT/"results"/"explain"/(name+".json")).read_text())
+            data=json.loads((ROOT/"results"/"explain"/"rejected"/(name+".json")).read_text())
             problems=check_shape(data,"CVSS:4.0/VC:N")
             self.assertTrue(problems,name)
     def test_prompt_headline_rejected(self):

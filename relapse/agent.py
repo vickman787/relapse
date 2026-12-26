@@ -3,7 +3,7 @@
 Each try is saved as its own file. A finished run goes to
 results/extra/ and never changes results/study.json.
 """
-import json
+import json, os, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 
@@ -13,7 +13,8 @@ class AgentError(Exception):
 def run_loop(package, hole_id, writer, judge, out_dir=None):
     """writer(try_number, last_rejection) -> source or None.
     judge(source) -> {accepted, reasons}. Returns report dict."""
-    out=Path(out_dir or ROOT/"results"/"extra"/f"{package}-{hole_id}")
+    run_id=os.environ.get("GITHUB_RUN_ID") or time.strftime("%Y%m%dT%H%M%S")
+    out=Path(out_dir or ROOT/"results"/"extra"/f"{package}-{hole_id}"/str(run_id))
     out.mkdir(parents=True,exist_ok=True)
     last=None; tries=[]
     for number in (1,2,3):

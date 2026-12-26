@@ -120,8 +120,7 @@ def judge_check(source, pairs, run):
                 )
                 if not reading.control:
                     reasons.append(
-                        f"normal use did not work on {version}, "
-                        "so the result means nothing"
+f"normal use did not work on {version}: {reading.saw}"
                     )
                     break
             if len(set(answers)) > 1:

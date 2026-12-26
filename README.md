@@ -131,3 +131,13 @@ change could print a fake "closed". See [SAFETY.md](docs/SAFETY.md).
 ## Credits
 
 See [CREDITS.md](CREDITS.md). Apache-2.0.
+
+
+## The right-hole test
+
+A check can pass for the wrong reason. One loop check said it tested
+a Windows path hole, but really tested a form memory limit fixed in
+the same release. So the judge now removes only this hole's fix from
+the fixed version and runs the check again. It must say open. If it
+still says closed, it tested a different hole, and plain code
+rejects it. The agent loop result is 0 of 3 accepted.

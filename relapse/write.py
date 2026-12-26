@@ -37,7 +37,7 @@ def _wheel_files(package, version, work):
     return files
 
 
-def source_diff(package, bad, fixed):
+def source_diff(package, bad, fixed, only_files=None):
     """The code change between the bad and fixed versions.
 
     Only files that changed, cut to a safe size. This is data for the
@@ -49,6 +49,9 @@ def source_diff(package, bad, fixed):
     parts = []
     for name in sorted(set(before) | set(after)):
         if before.get(name) == after.get(name):
+            continue
+        if only_files and not any(name.endswith(f.split("/")[-1]) and
+                "/".join(name.split("/")[-2:]) in f for f in only_files):
             continue
         diff = difflib.unified_diff(
             (before.get(name) or "").splitlines(),
@@ -107,7 +110,10 @@ def parse_reply(text):
 
 def write_check(package, hole, pair, rejection=None, try_number=1, transport=None):
     """One writer try. Rejection is the judge's exact reason, if any."""
-    prompt = build_prompt(package, hole, pair, source_diff(package, pair.bad, pair.fixed))
+    from .right_hole import fix_commit_files
+    only = fix_commit_files(getattr(hole, "fix_links", []))
+    prompt = build_prompt(package, hole, pair,
+                          source_diff(package, pair.bad, pair.fixed, only))
     if rejection:
         prompt += (
             "\n\nYour last check was rejected by the judge for this exact "

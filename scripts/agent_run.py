@@ -3,6 +3,7 @@ import os, sys, tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
+from relapse.collect import collect_holes
 from relapse.agent import AgentError, find_hole, run_loop
 from relapse.collect import fetch_releases
 from relapse.envs import CannotInstall, build_env
@@ -14,6 +15,10 @@ def main(argv):
     if not argv:
         print("Usage: relapse new PACKAGE HOLE_ID"); return 2
     package=argv[0]; hole_id=argv[1] if len(argv)>1 else None
+    if hole_id is None:
+        for hole in collect_holes(package):
+            print(hole.id, hole.summary)
+        return 0
     if not os.environ.get("AI_API_KEY"):
         print("No AI key. Set AI_API_KEY first."); return 2
     try:

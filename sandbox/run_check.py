@@ -12,7 +12,7 @@ def main(path):
         exec(compile(source, path, "exec"), namespace)
         result = namespace["check"]()
         if result["control"] is not True:
-            result = {"state": "cannot_test", "saw": "Normal use did not work, so the result means nothing."}
+            result = {"state": "cannot_test", "saw": "Normal use did not work: " + str(result.get("saw",""))[:200]}
         elif result["state"] not in ("open", "closed"):
             result = {"state": "cannot_test", "saw": "The check gave no clear answer."}
     except Exception as error:
