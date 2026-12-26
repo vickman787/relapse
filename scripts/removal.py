@@ -1,0 +1,152 @@
+"""Removal test, section 11: delete the fix from a copy of the newest
+real package, confirm it still starts, run the check. It should say open.
+
+Label: "We removed the fix on purpose in our own copy. The public
+package is not affected."
+
+Hand-written checks and AI-written checks are counted separately.
+Needs Docker. Without it, it stops. Writes results/removal.json.
+"""
+
+import difflib
+import json
+import shutil
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from relapse.collect import fetch_releases
+from relapse.envs import CannotInstall, build_env
+from relapse.run import NoDocker, build_image, run_in_container
+from relapse.write import _wheel_files
+
+HAND = [
+    ("jinja2", "GHSA-h5c8-rqwp-cp95", "3.1.2", "3.1.3", "checks/hand/jinja2_ghsa_h5c8.py"),
+    ("jinja2", "GHSA-h75v-3vvj-5mfj", "3.1.3", "3.1.4", "checks/hand/jinja2_ghsa_h75v.py"),
+    ("flask", "GHSA-m2qf-hxjv-5gpq", "2.3.1", "2.3.2", "checks/hand/flask_ghsa_m2qf.py"),
+    ("urllib3", "GHSA-v845-jxx5-vc9f", "1.26.16", "1.26.17", "checks/hand/urllib3_ghsa_v845.py"),
+]
+
+
+def fix_lines(package, bad, fixed):
+    """Lines the fix added, per file. Those are what we delete."""
+    with tempfile.TemporaryDirectory(prefix="relapse-removal-diff-") as tmp:
+        before = _wheel_files(package, bad, tmp)
+        after = _wheel_files(package, fixed, tmp)
+    added = {}
+    for name in sorted(set(before) & set(after)):
+        lines = []
+        for line in difflib.unified_diff(
+            before[name].splitlines(), after[name].splitlines(), lineterm=""
+        ):
+            if line.startswith("+") and not line.startswith("+++"):
+                text = line[1:].strip()
+                if text and not text.startswith("#"):
+                    lines.append(text)
+        if lines:
+            added[name] = lines
+    return added
+
+
+def newest_version(package):
+    releases = fetch_releases(package)
+    normal = [
+        (info["uploaded"] or "", version)
+        for version, info in releases.items()
+        if not info["yanked"] and info["wheel"]
+    ]
+    normal.sort()
+    return normal[-1][1] if normal else None
+
+
+def run_one(kind, package, hole, bad, fixed, check_file, tmp):
+    entry = {
+        "kind": kind, "package": package, "hole": hole,
+        "bad": bad, "fixed": fixed, "check_file": check_file,
+        "label": "We removed the fix on purpose in our own copy. "
+                 "The public package is not affected.",
+    }
+    newest = newest_version(package)
+    entry["newest"] = newest
+    if not newest:
+        entry["result"] = "cannot_test"
+        entry["reason"] = "no installable newest version"
+        return entry
+    try:
+        pkg, pins = build_env(package, newest, tmp)
+    except CannotInstall as error:
+        entry["result"] = "cannot_test"
+        entry["reason"] = str(error)
+        return entry
+    entry["pins"] = pins
+    added = fix_lines(package, bad, fixed)
+    removed = 0
+    for name, lines in added.items():
+        target = pkg / name
+        if not target.exists():
+            continue
+        kept = []
+        for line in target.read_text("utf-8", "replace").splitlines():
+            if line.strip() in lines:
+                removed += 1
+                continue
+            kept.append(line)
+        target.write_text("\n".join(kept) + "\n")
+    entry["fix_lines_removed"] = removed
+    if removed == 0:
+        entry["result"] = "cannot_test"
+        entry["reason"] = "fix lines not found in newest version, nothing deleted"
+        return entry
+    reading, _timed_out = run_in_container(ROOT / check_file, pkg)
+    entry["state"] = reading.state
+    entry["saw"] = reading.saw
+    entry["control_ok"] = reading.control
+    entry["result"] = "caught" if reading.state == "open" else "missed"
+    if reading.state == "cannot_test":
+        entry["result"] = "cannot_test"
+    return entry
+
+
+def main():
+    try:
+        build_image()
+    except NoDocker as error:
+        print(error)
+        return 2
+    entries = []
+    study = json.loads((ROOT / "study" / "holes.json").read_text())
+    pairs = {h["hole"]: (h["package"], h["pairs"][0]) for h in study["holes"]}
+    with tempfile.TemporaryDirectory(prefix="relapse-removal-") as tmp:
+        for kind, package, hole, bad, fixed, check in HAND:
+            entries.append(run_one(kind, package, hole, bad, fixed, check, tmp))
+            print(kind, package, hole, entries[-1]["result"])
+        for judge_file in sorted((ROOT / "results").glob("judge-*.json")):
+            judged = json.loads(judge_file.read_text())
+            if not judged.get("accepted"):
+                continue
+            hole = judged["hole"]
+            package, pair = pairs[hole]
+            slug = hole.lower().replace("-", "_")
+            check = f"checks/ai/{package}_{slug}.py"
+            entries.append(
+                run_one("ai", package, hole, pair["bad"], pair["fixed"], check, tmp)
+            )
+            print("ai", package, hole, entries[-1]["result"])
+    out = {
+        "ran_at": datetime.now(timezone.utc).isoformat(),
+        "label": "We removed the fix on purpose in our own copy. "
+                 "The public package is not affected.",
+        "hand_written": [e for e in entries if e["kind"] == "hand"],
+        "ai_written": [e for e in entries if e["kind"] == "ai"],
+    }
+    (ROOT / "results" / "removal.json").write_text(json.dumps(out, indent=1))
+    print("Wrote results/removal.json")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

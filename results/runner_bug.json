@@ -1,0 +1,6 @@
+{
+ "reason": "our runner bug",
+ "what": "The judge runner passed the container entrypoint twice, so early checks crashed before they ran. Those rejections were our fault, not the AI's, and do not count as tries.",
+ "affected": "jinja2 GHSA-cpwx-vrp4-4pq7 tries 1 and 2, judged before the fix in commit d4fcf99. The saved check files from those tries were overwritten by try 3, so they cannot be re-judged unchanged. Every saved check file now in checks/ai was judged again unchanged after the fix, in run 51933628263, and again in the Part B run.",
+ "date": "2026-12-26"
+}

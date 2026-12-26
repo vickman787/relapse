@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 COMMANDS = {
     "verify": ("scripts/gate1_verify.py", "Run the 16 hand readings in the sealed container"),
     "check": ("scripts/judge_all.py", "Judge every saved AI-written check"),
-    "removal": ("scripts/demo_verify.py", "Prove the demo comeback and the restored line"),
+    "demo": ("scripts/demo_verify.py", "Prove the demo comeback and the restored line"),
+    "removal": ("scripts/removal.py", "Delete the fix from a copy of the newest package, run the check"),
     "tidy": ("scripts/tidy_test.py", "Ask a coding agent to tidy the demo, 5 fresh runs"),
 }
 
