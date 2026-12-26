@@ -1,0 +1,14 @@
+{
+  "package": "urllib3",
+  "hole": "GHSA-8988-9cw3-xx77",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T09:40:27.307298+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/urllib3_ghsa_8988_9cw3_xx77.py"
+    }
+  ]
+}

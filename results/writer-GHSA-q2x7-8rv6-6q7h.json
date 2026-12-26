@@ -1,0 +1,14 @@
+{
+  "package": "jinja2",
+  "hole": "GHSA-q2x7-8rv6-6q7h",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T09:39:55.653627+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/jinja2_ghsa_q2x7_8rv6_6q7h.py"
+    }
+  ]
+}
