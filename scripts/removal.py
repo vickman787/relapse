@@ -85,24 +85,51 @@ def run_one(kind, package, hole, bad, fixed, check_file, tmp, target=None):
         entry["reason"] = str(error)
         return entry
     entry["pins"] = pins
-    # Delete the fix: put back the bad version of every file the fix
-    # changed, inside a copy of the newest package. Deleting single
-    # added lines breaks syntax, because a release diff is more than
-    # the fix. Reverting the changed files is the honest removal.
+    # Delete the fix lines in a copy of the newest package. Lines the
+    # fix added are deleted; a line the fix changed is put back to
+    # the bad wording. Each file must still parse, or that file is
+    # left alone. Reverting whole files broke old flask and urllib3
+    # inside new versions, so that is only the fallback.
+    import ast
+    added = fix_lines(package, bad, fixed)
     with tempfile.TemporaryDirectory(prefix="relapse-removal-files-") as diff_tmp:
         before = _wheel_files(package, bad, diff_tmp)
         after = _wheel_files(package, fixed, diff_tmp)
     removed = 0
     reverted = []
-    for name in sorted(set(before) & set(after)):
-        if before[name] == after[name]:
-            continue
+    for name, lines in added.items():
         target = pkg / name
         if not target.exists():
             continue
-        target.write_text(before[name])
-        reverted.append(name)
-        removed += 1
+        text = target.read_text()
+        new_text = text
+        count = 0
+        for line in lines:
+            kept = []
+            for current in new_text.splitlines(True):
+                if current.strip() == line:
+                    count += 1
+                    continue
+                kept.append(current)
+            new_text = "".join(kept)
+        if count:
+            try:
+                ast.parse(new_text)
+            except SyntaxError:
+                continue
+            target.write_text(new_text)
+            reverted.append(name)
+            removed += count
+    if removed == 0:
+        for name in sorted(set(before) & set(after)):
+            if before[name] == after[name]:
+                continue
+            target = pkg / name
+            if not target.exists():
+                continue
+            target.write_text(before[name])
+            reverted.append(name)
+            removed += 1
     entry["files_reverted_to_bad"] = reverted
     entry["fix_lines_removed"] = removed
     if removed == 0:
