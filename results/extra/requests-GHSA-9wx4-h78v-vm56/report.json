@@ -1,0 +1,14 @@
+{
+ "package": "requests",
+ "hole": "GHSA-9wx4-h78v-vm56",
+ "tries": [
+  {
+   "try": 1,
+   "accepted": false,
+   "reasons": [
+    "writer failed: reply had no check() function"
+   ]
+  }
+ ],
+ "accepted": false
+}

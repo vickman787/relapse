@@ -1,0 +1,21 @@
+{
+ "package": "werkzeug",
+ "hole": "GHSA-f9vj-2wh5-fj8j",
+ "tries": [
+  {
+   "try": 1,
+   "accepted": false,
+   "reasons": [
+    "check said open on 3.0.6, wanted closed"
+   ]
+  },
+  {
+   "try": 2,
+   "accepted": false,
+   "reasons": [
+    "writer failed: reply had no check() function"
+   ]
+  }
+ ],
+ "accepted": false
+}

@@ -22,7 +22,7 @@ def run_loop(package, hole_id, writer, judge, out_dir=None):
         except Exception as error:
             tries.append({"try":number,"accepted":False,
                           "reasons":[f"writer failed: {error}"]})
-            break
+            last=f"writer failed: {error}"; continue
         if not source:
             tries.append({"try":number,"accepted":False,
                           "reasons":["writer gave no check"]})

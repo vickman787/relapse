@@ -1,0 +1,10 @@
+{
+ "try": 2,
+ "accepted": false,
+ "reasons": [
+  "normal use did not work on 2.10, so the result means nothing",
+  "check said cannot_test on 2.10, wanted open",
+  "normal use did not work on 2.10.1, so the result means nothing",
+  "check said cannot_test on 2.10.1, wanted closed"
+ ]
+}

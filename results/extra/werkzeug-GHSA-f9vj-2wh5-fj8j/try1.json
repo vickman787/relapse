@@ -1,0 +1,7 @@
+{
+ "try": 1,
+ "accepted": false,
+ "reasons": [
+  "check said open on 3.0.6, wanted closed"
+ ]
+}
