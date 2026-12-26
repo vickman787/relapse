@@ -25,8 +25,10 @@ def main(argv):
         print("Docker is not running. Start Docker, then try again."); return 2
     pair=pairs[0]
     def writer(number,last):
-        result=write_check(package,hole,pair,last)
-        return result.get("source") if isinstance(result,dict) else result
+        code,cannot=write_check(package,hole,pair,last,try_number=number)
+        if cannot:
+            raise RuntimeError(cannot)
+        return code
     def judge(source):
         with tempfile.TemporaryDirectory() as tmp:
             check=Path(tmp)/"check.py"; check.write_text(source)
