@@ -117,7 +117,8 @@ def write_check(package, hole, pair, rejection=None, try_number=1, transport=Non
         f"writer:{hole.id}",
         prompt,
         try_number=try_number,
-        max_tokens=4000,
+        max_tokens=16000,
+        reasoning="low",
         transport=transport,
     )
     return parse_reply(reply)

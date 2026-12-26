@@ -73,7 +73,8 @@ def _cache_path(job, prompt, model):
     return ROOT / "results" / "ai_cache" / f"{key}.json"
 
 
-def call(job, prompt, try_number=1, max_tokens=1200, transport=None):
+def call(job, prompt, try_number=1, max_tokens=1200, transport=None,
+         reasoning="none"):
     """One AI call. Returns the reply text.
 
     Saved answers are reused when the input has not changed, and a
@@ -102,8 +103,10 @@ def call(job, prompt, try_number=1, max_tokens=1200, transport=None):
         # at low, the writer spent 4,000 tokens thinking and returned
         # no check (2026-12-26, in results/ai_calls.jsonl). None turns
         # reasoning off. The check is small, and the judge, not the
-        # model, decides whether it is right.
-        "reasoning_effort": "none",
+        # model, decides whether it is right. The writer asks for low
+        # reasoning with a much larger output limit, because checks
+        # written with no reasoning kept missing the hole.
+        "reasoning_effort": reasoning,
     }
     started = time.monotonic()
     outcome = "ok"

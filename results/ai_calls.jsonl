@@ -12,3 +12,6 @@
 {"job": "writer:GHSA-gmj6-6f8f-6699", "model": "qwen/qwen4-35b-a3b", "tokens_in": 4409, "tokens_out": 439, "cost_usd": 0.006165, "seconds": 7.426, "try": 1, "outcome": "ok", "at": "2026-12-26T09:40:07.461878+00:00"}
 {"job": "writer:GHSA-gh4c-6fx4-qh6g", "model": "qwen/qwen4-35b-a3b", "tokens_in": 4817, "tokens_out": 780, "cost_usd": 0.007937, "seconds": 6.366, "try": 1, "outcome": "ok", "at": "2026-12-26T09:40:18.569794+00:00"}
 {"job": "writer:GHSA-8988-9cw3-xx77", "model": "qwen/qwen4-35b-a3b", "tokens_in": 5129, "tokens_out": 626, "cost_usd": 0.007633, "seconds": 4.199, "try": 1, "outcome": "ok", "at": "2026-12-26T09:40:27.305501+00:00"}
+{"job": "writer:GHSA-gmj6-6f8f-6699", "model": "qwen/qwen4-35b-a3b", "tokens_in": 4465, "tokens_out": 14022, "cost_usd": 0.060553, "seconds": 53.152, "try": 2, "outcome": "ok", "at": "2026-12-26T09:46:52.897736+00:00"}
+{"job": "writer:GHSA-gh4c-6fx4-qh6g", "model": "qwen/qwen4-35b-a3b", "tokens_in": 4854, "tokens_out": 4887, "cost_usd": 0.024402, "seconds": 21.4, "try": 2, "outcome": "ok", "at": "2026-12-26T09:47:18.980965+00:00"}
+{"job": "writer:GHSA-8988-9cw3-xx77", "model": "qwen/qwen4-35b-a3b", "tokens_in": 5199, "tokens_out": 3366, "cost_usd": 0.018663, "seconds": 16.757, "try": 2, "outcome": "ok", "at": "2026-12-26T09:47:40.249050+00:00"}

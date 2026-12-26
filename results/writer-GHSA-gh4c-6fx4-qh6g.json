@@ -9,6 +9,13 @@
       "rejection_given": null,
       "cannot_check": null,
       "check_file": "checks/ai/urllib3_ghsa_gh4c_6fx4_qh6g.py"
+    },
+    {
+      "try": 2,
+      "at": "2026-12-26T09:47:18.982478+00:00",
+      "rejection_given": "check is over 80 lines. Keep the whole check under 80 lines.",
+      "cannot_check": null,
+      "check_file": "checks/ai/urllib3_ghsa_gh4c_6fx4_qh6g.py"
     }
   ]
 }
