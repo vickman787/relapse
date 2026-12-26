@@ -1,0 +1,285 @@
+{
+  "rule": "Picked before any AI call, 2026-12-26. Eight common PyPI packages with ready-made wheels. The four hand-written holes are left out. Per package, holes with an installable bad/fixed pair are sorted by newest fixed version first, and the quota is taken from the top: jinja2 3, urllib3 4, flask 2, requests 3, werkzeug 3, pyyaml 2, idna 2, sqlparse 1. Total 20. Holes that fail are not swapped out. All 20 are reported: accepted, rejected, or could not be installed.",
+  "picked_at": "2026-12-26",
+  "holes": [
+    {
+      "package": "jinja2",
+      "hole": "GHSA-cpwx-vrp4-4pq7",
+      "aliases": [
+        "CVE-2025-27516",
+        "PYSEC-2026-1471"
+      ],
+      "pairs": [
+        {
+          "bad": "3.1.5",
+          "fixed": "3.1.6"
+        }
+      ]
+    },
+    {
+      "package": "jinja2",
+      "hole": "GHSA-q2x7-8rv6-6q7h",
+      "aliases": [
+        "CVE-2024-56326",
+        "PYSEC-2026-1475"
+      ],
+      "pairs": [
+        {
+          "bad": "3.1.4",
+          "fixed": "3.1.5"
+        }
+      ]
+    },
+    {
+      "package": "jinja2",
+      "hole": "GHSA-gmj6-6f8f-6699",
+      "aliases": [
+        "CVE-2024-56201",
+        "PYSEC-2026-1472"
+      ],
+      "pairs": [
+        {
+          "bad": "3.1.4",
+          "fixed": "3.1.5"
+        }
+      ]
+    },
+    {
+      "package": "urllib3",
+      "hole": "GHSA-vxq7-64xx-v4gw",
+      "aliases": [
+        "CVE-2026-97689",
+        "PYSEC-2026-4177"
+      ],
+      "pairs": [
+        {
+          "bad": "2.7.0",
+          "fixed": "2.8.0"
+        }
+      ]
+    },
+    {
+      "package": "urllib3",
+      "hole": "GHSA-gh4c-6fx4-qh6g",
+      "aliases": [
+        "CVE-2026-97688",
+        "PYSEC-2026-4176"
+      ],
+      "pairs": [
+        {
+          "bad": "2.7.0",
+          "fixed": "2.8.0"
+        }
+      ]
+    },
+    {
+      "package": "urllib3",
+      "hole": "GHSA-8988-9cw3-xx77",
+      "aliases": [
+        "CVE-2026-97687",
+        "PYSEC-2026-4175"
+      ],
+      "pairs": [
+        {
+          "bad": "2.7.0",
+          "fixed": "2.8.0"
+        }
+      ]
+    },
+    {
+      "package": "urllib3",
+      "hole": "GHSA-qccp-gfcp-xxvc",
+      "aliases": [
+        "CVE-2026-44431",
+        "PYSEC-2026-141"
+      ],
+      "pairs": [
+        {
+          "bad": "2.6.3",
+          "fixed": "2.7.0"
+        }
+      ]
+    },
+    {
+      "package": "flask",
+      "hole": "GHSA-68rp-wp8r-4726",
+      "aliases": [
+        "CVE-2026-27205",
+        "PYSEC-2026-2151"
+      ],
+      "pairs": [
+        {
+          "bad": "3.1.2",
+          "fixed": "3.1.3"
+        }
+      ]
+    },
+    {
+      "package": "flask",
+      "hole": "GHSA-4grg-w6v8-c28g",
+      "aliases": [
+        "CVE-2025-47278",
+        "PYSEC-2026-1377"
+      ],
+      "pairs": [
+        {
+          "bad": "3.1.0",
+          "fixed": "3.1.1"
+        }
+      ]
+    },
+    {
+      "package": "requests",
+      "hole": "GHSA-gc5v-m9x4-r6x2",
+      "aliases": [
+        "CVE-2026-25645",
+        "PYSEC-2026-2275"
+      ],
+      "pairs": [
+        {
+          "bad": "2.32.5",
+          "fixed": "2.33.0"
+        }
+      ]
+    },
+    {
+      "package": "requests",
+      "hole": "GHSA-9hjg-9r4m-mvj7",
+      "aliases": [
+        "CVE-2024-47081",
+        "PYSEC-2026-1872"
+      ],
+      "pairs": [
+        {
+          "bad": "2.32.3",
+          "fixed": "2.32.4"
+        }
+      ]
+    },
+    {
+      "package": "requests",
+      "hole": "GHSA-j8r2-6x86-q33q",
+      "aliases": [
+        "CVE-2023-32681",
+        "PYSEC-2023-74"
+      ],
+      "pairs": [
+        {
+          "bad": "2.30.0",
+          "fixed": "2.31.0"
+        }
+      ]
+    },
+    {
+      "package": "werkzeug",
+      "hole": "GHSA-g6x2-hccm-hh4m",
+      "aliases": [
+        "CVE-2026-102598",
+        "PYSEC-2026-4312"
+      ],
+      "pairs": [
+        {
+          "bad": "3.1.8",
+          "fixed": "3.1.9"
+        }
+      ]
+    },
+    {
+      "package": "werkzeug",
+      "hole": "GHSA-29vq-49wr-vm6x",
+      "aliases": [
+        "CVE-2026-27199",
+        "PYSEC-2026-2320"
+      ],
+      "pairs": [
+        {
+          "bad": "3.1.5",
+          "fixed": "3.1.6"
+        }
+      ]
+    },
+    {
+      "package": "werkzeug",
+      "hole": "GHSA-87hc-h4r5-73f7",
+      "aliases": [
+        "CVE-2026-21860",
+        "PYSEC-2026-2044"
+      ],
+      "pairs": [
+        {
+          "bad": "3.1.4",
+          "fixed": "3.1.5"
+        }
+      ]
+    },
+    {
+      "package": "pyyaml",
+      "hole": "GHSA-8q59-q68h-6hv4",
+      "aliases": [
+        "CVE-2020-14343",
+        "PYSEC-2021-142"
+      ],
+      "pairs": [
+        {
+          "bad": "5.3.1",
+          "fixed": "5.4"
+        }
+      ]
+    },
+    {
+      "package": "pyyaml",
+      "hole": "GHSA-6757-jp84-gxfx",
+      "aliases": [
+        "CVE-2020-1747",
+        "PYSEC-2020-96"
+      ],
+      "pairs": [
+        {
+          "bad": "5.3",
+          "fixed": "5.3.1"
+        }
+      ]
+    },
+    {
+      "package": "idna",
+      "hole": "GHSA-65pc-fj4g-8rjx",
+      "aliases": [
+        "CVE-2026-45409",
+        "PYSEC-2026-215"
+      ],
+      "pairs": [
+        {
+          "bad": "3.14",
+          "fixed": "3.15"
+        }
+      ]
+    },
+    {
+      "package": "idna",
+      "hole": "GHSA-jjg7-2v4v-x38h",
+      "aliases": [
+        "CVE-2024-3651",
+        "PYSEC-2024-60"
+      ],
+      "pairs": [
+        {
+          "bad": "3.6",
+          "fixed": "3.7"
+        }
+      ]
+    },
+    {
+      "package": "sqlparse",
+      "hole": "GHSA-xmww-55xg-h3vc",
+      "aliases": [
+        "CVE-2026-112307"
+      ],
+      "pairs": [
+        {
+          "bad": "0.6.0",
+          "fixed": "0.6.1"
+        }
+      ]
+    }
+  ]
+}

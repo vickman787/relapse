@@ -311,6 +311,8 @@ def pick_pairs(hole, releases):
                 bad = text
         if bad is None:
             continue
+        if any(p.bad == bad and p.fixed == rng.fixed for p in pairs):
+            continue
         pairs.append(
             Pair(
                 bad=bad,
