@@ -38,3 +38,16 @@ relapse/ai.py, with the reason beside it.
 That setting did not hold on the full writer prompt. The FortyTwo
 docs name the real control: `reasoning_effort`, where `none` turns
 reasoning off and the default is `medium`. Relapse sends `low`.
+
+## 2026-12-26: Differences from the build file, written down
+
+- Partner versions are chosen by pip, latest compatible, not from the
+  release date. Exact pins are recorded with each environment, so a
+  wrong partner shows up as a crash, not a silent pass. If a rejection
+  is caused by a partner that is too new, that check gets judged again
+  with release-date partners and the record says so.
+- Tests run on unittest, not pytest: `python -m unittest discover -s tests`.
+- Standard library instead of httpx and pydantic: urllib for HTTP,
+  dataclasses for data shapes. The one real dependency is packaging.
+- The relapse command exists from Part A of the fixes, with only the
+  built commands in its help: verify, check, removal, tidy.

@@ -1,0 +1,45 @@
+{
+ "ran_at": "2026-12-26T10:20:18.848104+00:00",
+ "readings": {
+  "1.4": {
+   "state": "open",
+   "saw": "A file name leading outside the public folder was served.",
+   "timed_out": false
+  },
+  "1.5": {
+   "state": "closed",
+   "saw": "A file name leading outside the public folder was refused.",
+   "timed_out": false
+  },
+  "2.2": {
+   "state": "closed",
+   "saw": "A file name leading outside the public folder was refused.",
+   "timed_out": false
+  },
+  "2.3": {
+   "state": "open",
+   "saw": "A file name leading outside the public folder was served.",
+   "timed_out": false
+  }
+ },
+ "removal": {
+  "commit": "3990c950cd2237a1670e85f40729f56c48ef7d77",
+  "date": "2026-12-26",
+  "subject": "Version 2.3: tidy serve, check removed by hand for the demo",
+  "removed_lines": [
+   "check_inside(PUBLIC, path)"
+  ]
+ },
+ "restored": {
+  "state": "closed",
+  "saw": "A file name leading outside the public folder was refused.",
+  "timed_out": false
+ },
+ "comeback": true,
+ "_provenance": {
+  "run_id": 51933628263,
+  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
+  "date": "2026-12-26",
+  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
+ }
+}

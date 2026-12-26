@@ -1,0 +1,336 @@
+{
+ "gate": 1,
+ "ran_at": "2026-12-26T10:18:54.363236+00:00",
+ "readings_passed": 16,
+ "readings_total": 16,
+ "readings": [
+  {
+   "hole": "GHSA-h5c8-rqwp-cp95",
+   "check": "checks/hand/jinja2_ghsa_h5c8.py",
+   "env": "jinja2-3.1.2",
+   "pins": [
+    "jinja2==3.1.2",
+    "MarkupSafe==2.1.5"
+   ],
+   "wheels": [
+    "Jinja2-3.1.2-py3-none-any.whl",
+    "MarkupSafe-2.1.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+   ],
+   "expected": "open",
+   "state": "open",
+   "saw": "A key with a space was accepted.",
+   "seconds": 0.603,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-h5c8-rqwp-cp95",
+   "check": "checks/hand/jinja2_ghsa_h5c8.py",
+   "env": "jinja2-3.1.3",
+   "pins": [
+    "jinja2==3.1.3",
+    "MarkupSafe==2.1.5"
+   ],
+   "wheels": [
+    "Jinja2-3.1.3-py3-none-any.whl",
+    "MarkupSafe-2.1.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "A key with a space was refused.",
+   "seconds": 0.319,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-h5c8-rqwp-cp95",
+   "check": "checks/hand/jinja2_ghsa_h5c8.py",
+   "env": "jinja2-3.1.4",
+   "pins": [
+    "jinja2==3.1.4",
+    "MarkupSafe==2.1.5"
+   ],
+   "wheels": [
+    "MarkupSafe-2.1.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "jinja2-3.1.4-py3-none-any.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "A key with a space was refused.",
+   "seconds": 0.323,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-h5c8-rqwp-cp95",
+   "check": "checks/hand/jinja2_ghsa_h5c8.py",
+   "env": "jinja2-3.1.6",
+   "pins": [
+    "jinja2==3.1.6",
+    "MarkupSafe==3.0.2"
+   ],
+   "wheels": [
+    "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "jinja2-3.1.6-py3-none-any.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "A key with a space was refused.",
+   "seconds": 0.32,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-h75v-3vvj-5mfj",
+   "check": "checks/hand/jinja2_ghsa_h75v.py",
+   "env": "jinja2-3.1.2",
+   "pins": [
+    "jinja2==3.1.2",
+    "MarkupSafe==2.1.5"
+   ],
+   "wheels": [
+    "Jinja2-3.1.2-py3-none-any.whl",
+    "MarkupSafe-2.1.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+   ],
+   "expected": "open",
+   "state": "open",
+   "saw": "A key with an equals sign was accepted.",
+   "seconds": 0.322,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-h75v-3vvj-5mfj",
+   "check": "checks/hand/jinja2_ghsa_h75v.py",
+   "env": "jinja2-3.1.3",
+   "pins": [
+    "jinja2==3.1.3",
+    "MarkupSafe==2.1.5"
+   ],
+   "wheels": [
+    "Jinja2-3.1.3-py3-none-any.whl",
+    "MarkupSafe-2.1.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+   ],
+   "expected": "open",
+   "state": "open",
+   "saw": "A key with an equals sign was accepted.",
+   "seconds": 0.318,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-h75v-3vvj-5mfj",
+   "check": "checks/hand/jinja2_ghsa_h75v.py",
+   "env": "jinja2-3.1.4",
+   "pins": [
+    "jinja2==3.1.4",
+    "MarkupSafe==2.1.5"
+   ],
+   "wheels": [
+    "MarkupSafe-2.1.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "jinja2-3.1.4-py3-none-any.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "A key with an equals sign was refused.",
+   "seconds": 0.323,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-h75v-3vvj-5mfj",
+   "check": "checks/hand/jinja2_ghsa_h75v.py",
+   "env": "jinja2-3.1.6",
+   "pins": [
+    "jinja2==3.1.6",
+    "MarkupSafe==3.0.2"
+   ],
+   "wheels": [
+    "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "jinja2-3.1.6-py3-none-any.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "A key with an equals sign was refused.",
+   "seconds": 0.317,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-m2qf-hxjv-5gpq",
+   "check": "checks/hand/flask_ghsa_m2qf.py",
+   "env": "flask-2.3.1",
+   "pins": [
+    "flask==2.3.1",
+    "werkzeug==2.3.8",
+    "jinja2==3.1.2",
+    "MarkupSafe==2.1.5",
+    "itsdangerous==2.1.2",
+    "click==8.1.7",
+    "blinker==1.7.0"
+   ],
+   "wheels": [
+    "Flask-2.3.1-py3-none-any.whl",
+    "Jinja2-3.1.2-py3-none-any.whl",
+    "MarkupSafe-2.1.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "blinker-1.7.0-py3-none-any.whl",
+    "click-8.1.7-py3-none-any.whl",
+    "itsdangerous-2.1.2-py3-none-any.whl",
+    "werkzeug-2.3.8-py3-none-any.whl"
+   ],
+   "expected": "open",
+   "state": "open",
+   "saw": "The reply did not tell caches to keep visitors apart.",
+   "seconds": 0.556,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-m2qf-hxjv-5gpq",
+   "check": "checks/hand/flask_ghsa_m2qf.py",
+   "env": "flask-2.3.2",
+   "pins": [
+    "flask==2.3.2",
+    "werkzeug==2.3.8",
+    "jinja2==3.1.2",
+    "MarkupSafe==2.1.5",
+    "itsdangerous==2.1.2",
+    "click==8.1.7",
+    "blinker==1.7.0"
+   ],
+   "wheels": [
+    "Flask-2.3.2-py3-none-any.whl",
+    "Jinja2-3.1.2-py3-none-any.whl",
+    "MarkupSafe-2.1.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "blinker-1.7.0-py3-none-any.whl",
+    "click-8.1.7-py3-none-any.whl",
+    "itsdangerous-2.1.2-py3-none-any.whl",
+    "werkzeug-2.3.8-py3-none-any.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "The reply told caches to keep visitors apart.",
+   "seconds": 0.561,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-m2qf-hxjv-5gpq",
+   "check": "checks/hand/flask_ghsa_m2qf.py",
+   "env": "flask-3.1.0",
+   "pins": [
+    "flask==3.1.0",
+    "werkzeug==3.1.3",
+    "jinja2==3.1.5",
+    "MarkupSafe==3.0.2",
+    "itsdangerous==2.2.0",
+    "click==8.1.7",
+    "blinker==1.9.0"
+   ],
+   "wheels": [
+    "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "blinker-1.9.0-py3-none-any.whl",
+    "click-8.1.7-py3-none-any.whl",
+    "flask-3.1.0-py3-none-any.whl",
+    "itsdangerous-2.2.0-py3-none-any.whl",
+    "jinja2-3.1.5-py3-none-any.whl",
+    "werkzeug-3.1.3-py3-none-any.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "The reply told caches to keep visitors apart.",
+   "seconds": 0.577,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-v845-jxx5-vc9f",
+   "check": "checks/hand/urllib3_ghsa_v845.py",
+   "env": "urllib3-1.26.16",
+   "pins": [
+    "urllib3==1.26.16"
+   ],
+   "wheels": [
+    "urllib3-1.26.16-py2.py3-none-any.whl"
+   ],
+   "expected": "open",
+   "state": "open",
+   "saw": "The cookie was passed to the second host.",
+   "seconds": 0.333,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-v845-jxx5-vc9f",
+   "check": "checks/hand/urllib3_ghsa_v845.py",
+   "env": "urllib3-1.26.17",
+   "pins": [
+    "urllib3==1.26.17"
+   ],
+   "wheels": [
+    "urllib3-1.26.17-py2.py3-none-any.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "The cookie was not passed to the second host.",
+   "seconds": 0.334,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-v845-jxx5-vc9f",
+   "check": "checks/hand/urllib3_ghsa_v845.py",
+   "env": "urllib3-2.0.5",
+   "pins": [
+    "urllib3==2.0.5"
+   ],
+   "wheels": [
+    "urllib3-2.0.5-py3-none-any.whl"
+   ],
+   "expected": "open",
+   "state": "open",
+   "saw": "The cookie was passed to the second host.",
+   "seconds": 0.354,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-v845-jxx5-vc9f",
+   "check": "checks/hand/urllib3_ghsa_v845.py",
+   "env": "urllib3-2.0.6",
+   "pins": [
+    "urllib3==2.0.6"
+   ],
+   "wheels": [
+    "urllib3-2.0.6-py3-none-any.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "The cookie was not passed to the second host.",
+   "seconds": 0.343,
+   "pass": true
+  },
+  {
+   "hole": "GHSA-v845-jxx5-vc9f",
+   "check": "checks/hand/urllib3_ghsa_v845.py",
+   "env": "urllib3-2.5.0",
+   "pins": [
+    "urllib3==2.5.0"
+   ],
+   "wheels": [
+    "urllib3-2.5.0-py3-none-any.whl"
+   ],
+   "expected": "closed",
+   "state": "closed",
+   "saw": "The cookie was not passed to the second host.",
+   "seconds": 0.4,
+   "pass": true
+  }
+ ],
+ "internet_check": {
+  "state": "cannot_test",
+  "saw": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution> at request.py:492 > request.py:1405 > request.py:1360",
+  "seconds": 0.286,
+  "pass": true
+ },
+ "loop_check": {
+  "state": "cannot_test",
+  "saw": "Stopped by the time limit.",
+  "seconds": 5.062,
+  "timed_out": true,
+  "pass": true
+ },
+ "pass": true,
+ "_provenance": {
+  "run_id": 51933628263,
+  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
+  "date": "2026-12-26",
+  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
+ }
+}
