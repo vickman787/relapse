@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from relapse.collect import fetch_releases
+from relapse.collect import collect_holes, fetch_releases
 from relapse.envs import CannotInstall, build_env
 from relapse.run import NoDocker, build_image, run_in_container
 from relapse.write import _wheel_files
@@ -49,6 +49,36 @@ def fix_lines(package, bad, fixed):
                     lines.append(text)
         if lines:
             added[name] = lines
+    return added
+
+
+def fix_commit_lines(package, hole):
+    """Lines added by the real fix commits, per package file."""
+    import urllib.request
+    rec = next((h for h in collect_holes(package)
+                if h.id == hole or hole in h.aliases), None)
+    added = {}
+    if not rec:
+        return added
+    for link in rec.fix_links:
+        if "/commit/" not in link:
+            continue
+        try:
+            with urllib.request.urlopen(link + ".patch", timeout=30) as reply:
+                patch = reply.read().decode("utf-8", "replace")
+        except Exception:
+            continue
+        current = None
+        for line in patch.splitlines():
+            if line.startswith("+++ b/"):
+                current = line[6:]
+                for prefix in ("src/", "lib/"):
+                    if current.startswith(prefix):
+                        current = current[len(prefix):]
+            elif current and line.startswith("+") and not line.startswith("+++"):
+                text = line[1:].strip()
+                if text and not text.startswith("#"):
+                    added.setdefault(current, []).append(text)
     return added
 
 
@@ -91,7 +121,7 @@ def run_one(kind, package, hole, bad, fixed, check_file, tmp, target=None):
     # left alone. Reverting whole files broke old flask and urllib3
     # inside new versions, so that is only the fallback.
     import ast
-    added = fix_lines(package, bad, fixed)
+    added = fix_commit_lines(package, hole) or fix_lines(package, bad, fixed)
     with tempfile.TemporaryDirectory(prefix="relapse-removal-files-") as diff_tmp:
         before = _wheel_files(package, bad, diff_tmp)
         after = _wheel_files(package, fixed, diff_tmp)
