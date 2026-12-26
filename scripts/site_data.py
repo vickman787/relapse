@@ -41,7 +41,7 @@ data={"study":{k:study[k] for k in ("total","accepted","rejected","cannot_instal
  "walls":walls,
  "right_hole":json.loads((ROOT/"results"/"right_hole.json").read_text()) if (ROOT/"results"/"right_hole.json").exists() else None,
  "loop_batch1":{"accepted":0,"total":3},
- "explainer":(lambda d: d["headline"]+" "+d["what_could_happen"]+" "
+ "explainer":(lambda d: d["headline"].rstrip(".")+". "+d["what_could_happen"]+" "
    "We removed this line on purpose for the demo. An AI agent asked to tidy "
    "the file kept the check 5 of 5 times. Explained by AI from the public record.")(
    json.loads((ROOT/"results"/"explain"/"demo.json").read_text()))}

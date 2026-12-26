@@ -52,6 +52,9 @@ footer{background:var(--violet);color:#D9CFF2;padding:36px 0}
 footer .logo{width:150px;margin:0}
 #walls h3{font-family:Montserrat,sans-serif;font-weight:800;font-size:28px;margin:28px 0 4px}
 #results a{color:#1D1145;text-decoration:underline}
+main a{color:#1D1145}
+footer a{color:#FFF5EA}
+pre code{font-family:"JetBrains Mono",monospace}
 @media(max-width:560px){#walls h3{font-size:22px}}
 </style></head><body>
 <header class="hero"><div class="in"><div>
@@ -144,7 +147,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
     ['Removed fixes caught, hand checks',r.hand_caught+' caught, '+(r.hand_total-r.hand_caught)+' could not be tested','results/removal.json'],
     ['Checks that test the right hole',(d.right_hole?d.right_hole.study_passed+' of '+d.right_hole.study_total:'not run'),'results/right_hole.json'],
     ['Agent loop, first batch','0 of 3','results/extra'],['Agent loop, second batch','3 of 6','results/extra']];
-  const tbody=document.querySelector('#results tbody');
+  const tbody=document.querySelector('#results tbody'); tbody.innerHTML='';
   for(const [q,v,file] of rows){
     const tr=document.createElement('tr');
     tr.innerHTML='<td></td><td><a></a></td>';
