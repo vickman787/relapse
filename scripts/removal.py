@@ -84,13 +84,12 @@ def fix_commit_lines(package, hole):
 
 def newest_version(package):
     releases = fetch_releases(package)
-    normal = [
-        (info["uploaded"] or "", version)
-        for version, info in releases.items()
-        if not info["yanked"] and info["wheel"]
-    ]
-    normal.sort()
-    return normal[-1][1] if normal else None
+    from packaging.version import Version
+    normal = [version for version, info in releases.items()
+              if not info["yanked"] and info["wheel"]
+              and not Version(version).is_prerelease]
+    normal.sort(key=Version)
+    return normal[-1] if normal else None
 
 
 def run_one(kind, package, hole, bad, fixed, check_file, tmp, target=None):
@@ -124,13 +123,15 @@ def run_one(kind, package, hole, bad, fixed, check_file, tmp, target=None):
     HAND = {
         # Right branch (2.x) fix 644124e: protection is the word Cookie.
         "GHSA-v845-jxx5-vc9f": ("urllib3/util/retry.py",
-            'DEFAULT_REMOVE_HEADERS_ON_REDIRECT = frozenset(["Cookie", "Authorization"])',
-            'DEFAULT_REMOVE_HEADERS_ON_REDIRECT = frozenset(["Authorization"])'),
+            '["Cookie", "Authorization", "Proxy-Authorization"]',
+            '["Authorization", "Proxy-Authorization"]'),
     }
     if hole in HAND:
         name, old, new = HAND[hole]
         target = pkg / name
-        if target.exists() and old in target.read_text():
+        if not target.exists() or target.read_text().count(old) != 1:
+            raise SystemExit(f"HAND text for {hole} not found exactly once")
+        if True:
             target.write_text(target.read_text().replace(old, new))
             entry["method"] = "lines chosen by hand"
             entry["files_reverted_to_bad"] = [name]
@@ -172,7 +173,9 @@ def run_one(kind, package, hole, bad, fixed, check_file, tmp, target=None):
             target.write_text(new_text)
             reverted.append(name)
             removed += count
+    method = "fix lines deleted"
     if removed == 0:
+        method = "whole old file"
         for name in sorted(set(before) & set(after)):
             if before[name] == after[name]:
                 continue
@@ -184,8 +187,7 @@ def run_one(kind, package, hole, bad, fixed, check_file, tmp, target=None):
             removed += 1
     entry["files_reverted_to_bad"] = reverted
     entry["fix_lines_removed"] = removed
-    entry["method"] = ("whole old file" if len(reverted) > 1
-                       else "fix lines deleted")
+    entry["method"] = method
     if removed == 0:
         entry["result"] = "cannot_test"
         entry["reason"] = "changed files not found in newest version, nothing deleted"
