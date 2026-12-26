@@ -1,55 +1,49 @@
 {
- "package": "flask",
- "hole": "GHSA-4grg-w6v8-c28g",
- "check": "checks/ai/flask_ghsa_4grg_w6v8_c28g.py",
- "ran_at": "2026-12-26T10:20:12.288533+00:00",
- "pins": {
-  "3.1.0": [
-   "blinker==1.9.0",
-   "click==8.5.1",
-   "flask==3.1.0",
-   "itsdangerous==2.2.0",
-   "jinja2==3.1.6",
-   "markupsafe==3.0.4",
-   "werkzeug==3.1.9"
-  ],
-  "3.1.1": [
-   "blinker==1.9.0",
-   "click==8.5.1",
-   "flask==3.1.1",
-   "itsdangerous==2.2.0",
-   "jinja2==3.1.6",
-   "markupsafe==3.0.4",
-   "werkzeug==3.1.9"
-  ]
- },
- "accepted": false,
- "reasons": [
-  "normal use did not work on 3.1.0, so the result means nothing",
-  "check said cannot_test on 3.1.0, wanted open",
-  "normal use did not work on 3.1.1, so the result means nothing",
-  "check said cannot_test on 3.1.1, wanted closed"
- ],
- "readings": [
-  {
-   "version": "3.1.0",
-   "wanted": "open",
-   "state": "cannot_test",
-   "control": false,
-   "saw": "AttributeError: 'SecureCookieSessionInterface' object has no attribute 'dump_session' at run_check.py:13 > check.py:15"
+  "package": "flask",
+  "hole": "GHSA-4grg-w6v8-c28g",
+  "check": "checks/ai/flask_ghsa_4grg_w6v8_c28g.py",
+  "ran_at": "2026-12-26T13:27:53.241982+00:00",
+  "pins": {
+    "3.1.0": [
+      "blinker==1.9.0",
+      "click==8.5.1",
+      "flask==3.1.0",
+      "itsdangerous==2.2.0",
+      "jinja2==3.1.6",
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.9"
+    ],
+    "3.1.1": [
+      "blinker==1.9.0",
+      "click==8.5.1",
+      "flask==3.1.1",
+      "itsdangerous==2.2.0",
+      "jinja2==3.1.6",
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.9"
+    ]
   },
-  {
-   "version": "3.1.1",
-   "wanted": "closed",
-   "state": "cannot_test",
-   "control": false,
-   "saw": "AttributeError: 'SecureCookieSessionInterface' object has no attribute 'dump_session' at run_check.py:13 > check.py:15"
-  }
- ],
- "_provenance": {
-  "run_id": 51933628263,
-  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
-  "date": "2026-12-26",
-  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
- }
+  "accepted": false,
+  "reasons": [
+    "normal use did not work on 3.1.0, so the result means nothing",
+    "check said cannot_test on 3.1.0, wanted open",
+    "normal use did not work on 3.1.1, so the result means nothing",
+    "check said cannot_test on 3.1.1, wanted closed"
+  ],
+  "readings": [
+    {
+      "version": "3.1.0",
+      "wanted": "open",
+      "state": "cannot_test",
+      "control": false,
+      "saw": "AttributeError: 'SecureCookieSessionInterface' object has no attribute 'dump_session' at run_check.py:13 > check.py:15"
+    },
+    {
+      "version": "3.1.1",
+      "wanted": "closed",
+      "state": "cannot_test",
+      "control": false,
+      "saw": "AttributeError: 'SecureCookieSessionInterface' object has no attribute 'dump_session' at run_check.py:13 > check.py:15"
+    }
+  ]
 }

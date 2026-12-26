@@ -1,45 +1,39 @@
 {
- "package": "jinja2",
- "hole": "GHSA-gmj6-6f8f-6699",
- "check": "checks/ai/jinja2_ghsa_gmj6_6f8f_6699.py",
- "ran_at": "2026-12-26T10:19:01.375841+00:00",
- "pins": {
-  "3.1.4": [
-   "jinja2==3.1.4",
-   "markupsafe==3.0.4"
-  ],
-  "3.1.5": [
-   "jinja2==3.1.5",
-   "markupsafe==3.0.4"
-  ]
- },
- "accepted": false,
- "reasons": [
-  "normal use did not work on 3.1.4, so the result means nothing",
-  "check said cannot_test on 3.1.4, wanted open",
-  "normal use did not work on 3.1.5, so the result means nothing",
-  "check said cannot_test on 3.1.5, wanted closed"
- ],
- "readings": [
-  {
-   "version": "3.1.4",
-   "wanted": "open",
-   "state": "cannot_test",
-   "control": false,
-   "saw": "TemplateSyntaxError: Encountered unknown tag 'export'. at <template>:1 > environment.py:939 > <unknown>:1"
+  "package": "jinja2",
+  "hole": "GHSA-gmj6-6f8f-6699",
+  "check": "checks/ai/jinja2_ghsa_gmj6_6f8f_6699.py",
+  "ran_at": "2026-12-26T13:26:33.591633+00:00",
+  "pins": {
+    "3.1.4": [
+      "jinja2==3.1.4",
+      "markupsafe==3.0.4"
+    ],
+    "3.1.5": [
+      "jinja2==3.1.5",
+      "markupsafe==3.0.4"
+    ]
   },
-  {
-   "version": "3.1.5",
-   "wanted": "closed",
-   "state": "cannot_test",
-   "control": false,
-   "saw": "TemplateSyntaxError: Encountered unknown tag 'export'. at <template>:1 > environment.py:942 > <unknown>:1"
-  }
- ],
- "_provenance": {
-  "run_id": 51933628263,
-  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
-  "date": "2026-12-26",
-  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
- }
+  "accepted": false,
+  "reasons": [
+    "normal use did not work on 3.1.4, so the result means nothing",
+    "check said cannot_test on 3.1.4, wanted open",
+    "normal use did not work on 3.1.5, so the result means nothing",
+    "check said cannot_test on 3.1.5, wanted closed"
+  ],
+  "readings": [
+    {
+      "version": "3.1.4",
+      "wanted": "open",
+      "state": "cannot_test",
+      "control": false,
+      "saw": "TemplateSyntaxError: Encountered unknown tag 'export'. at <template>:1 > environment.py:939 > <unknown>:1"
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "closed",
+      "state": "cannot_test",
+      "control": false,
+      "saw": "TemplateSyntaxError: Encountered unknown tag 'export'. at <template>:1 > environment.py:942 > <unknown>:1"
+    }
+  ]
 }

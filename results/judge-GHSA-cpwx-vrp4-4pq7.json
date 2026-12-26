@@ -1,70 +1,64 @@
 {
- "package": "jinja2",
- "hole": "GHSA-cpwx-vrp4-4pq7",
- "check": "checks/ai/jinja2_ghsa_cpwx_vrp4_4pq7.py",
- "ran_at": "2026-12-26T10:18:57.236827+00:00",
- "pins": {
-  "3.1.5": [
-   "jinja2==3.1.5",
-   "markupsafe==3.0.4"
+  "package": "jinja2",
+  "hole": "GHSA-cpwx-vrp4-4pq7",
+  "check": "checks/ai/jinja2_ghsa_cpwx_vrp4_4pq7.py",
+  "ran_at": "2026-12-26T13:26:28.572957+00:00",
+  "pins": {
+    "3.1.5": [
+      "jinja2==3.1.5",
+      "markupsafe==3.0.4"
+    ],
+    "3.1.6": [
+      "jinja2==3.1.6",
+      "markupsafe==3.0.4"
+    ]
+  },
+  "accepted": false,
+  "reasons": [
+    "check said closed on 3.1.5, wanted open"
   ],
-  "3.1.6": [
-   "jinja2==3.1.6",
-   "markupsafe==3.0.4"
+  "readings": [
+    {
+      "version": "3.1.5",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "The attr filter returned nothing for a blocked dunder attribute."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "The attr filter returned nothing for a blocked dunder attribute."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "The attr filter returned nothing for a blocked dunder attribute."
+    },
+    {
+      "version": "3.1.6",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The attr filter returned nothing for a blocked dunder attribute."
+    },
+    {
+      "version": "3.1.6",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The attr filter returned nothing for a blocked dunder attribute."
+    },
+    {
+      "version": "3.1.6",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The attr filter returned nothing for a blocked dunder attribute."
+    }
   ]
- },
- "accepted": false,
- "reasons": [
-  "check said closed on 3.1.5, wanted open"
- ],
- "readings": [
-  {
-   "version": "3.1.5",
-   "wanted": "open",
-   "state": "closed",
-   "control": true,
-   "saw": "The attr filter returned nothing for a blocked dunder attribute."
-  },
-  {
-   "version": "3.1.5",
-   "wanted": "open",
-   "state": "closed",
-   "control": true,
-   "saw": "The attr filter returned nothing for a blocked dunder attribute."
-  },
-  {
-   "version": "3.1.5",
-   "wanted": "open",
-   "state": "closed",
-   "control": true,
-   "saw": "The attr filter returned nothing for a blocked dunder attribute."
-  },
-  {
-   "version": "3.1.6",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "The attr filter returned nothing for a blocked dunder attribute."
-  },
-  {
-   "version": "3.1.6",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "The attr filter returned nothing for a blocked dunder attribute."
-  },
-  {
-   "version": "3.1.6",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "The attr filter returned nothing for a blocked dunder attribute."
-  }
- ],
- "_provenance": {
-  "run_id": 51933628263,
-  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
-  "date": "2026-12-26",
-  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
- }
 }

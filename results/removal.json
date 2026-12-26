@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-26T12:19:52.754636+00:00",
+ "ran_at": "2026-12-26T13:28:37.605735+00:00",
  "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
  "hand_written": [
   {
@@ -129,6 +129,29 @@
  "ai_written": [
   {
    "kind": "ai",
+   "package": "werkzeug",
+   "hole": "GHSA-29vq-49wr-vm6x",
+   "bad": "3.1.5",
+   "fixed": "3.1.6",
+   "check_file": "checks/ai/werkzeug_ghsa_29vq_49wr_vm6x.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "3.1.9",
+   "pins": [
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.9"
+   ],
+   "files_reverted_to_bad": [
+    "werkzeug/routing/map.py",
+    "werkzeug/security.py"
+   ],
+   "fix_lines_removed": 2,
+   "state": "open",
+   "saw": "A path with a special Windows name was accepted.",
+   "control_ok": true,
+   "result": "caught"
+  },
+  {
+   "kind": "ai",
    "package": "flask",
    "hole": "GHSA-68rp-wp8r-4726",
    "bad": "3.1.2",
@@ -155,6 +178,83 @@
    "fix_lines_removed": 5,
    "state": "open",
    "saw": "Checking for a key in the session did not add the Vary: Cookie header.",
+   "control_ok": true,
+   "result": "caught"
+  },
+  {
+   "kind": "ai",
+   "package": "werkzeug",
+   "hole": "GHSA-87hc-h4r5-73f7",
+   "bad": "3.1.4",
+   "fixed": "3.1.5",
+   "check_file": "checks/ai/werkzeug_ghsa_87hc_h4r5_73f7.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "3.1.9",
+   "pins": [
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.9"
+   ],
+   "files_reverted_to_bad": [
+    "werkzeug/datastructures/csp.py",
+    "werkzeug/datastructures/structures.py",
+    "werkzeug/debug/__init__.py",
+    "werkzeug/routing/map.py",
+    "werkzeug/sansio/multipart.py",
+    "werkzeug/sansio/response.py",
+    "werkzeug/security.py"
+   ],
+   "fix_lines_removed": 7,
+   "state": "open",
+   "saw": "A file name that looks like a Windows device was accepted.",
+   "control_ok": true,
+   "result": "caught"
+  },
+  {
+   "kind": "ai",
+   "package": "werkzeug",
+   "hole": "GHSA-g6x2-hccm-hh4m",
+   "bad": "3.1.8",
+   "fixed": "3.1.9",
+   "check_file": "checks/ai/werkzeug_ghsa_g6x2_hccm_hh4m.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "3.1.9",
+   "pins": [
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.9"
+   ],
+   "files_reverted_to_bad": [
+    "werkzeug/_internal.py",
+    "werkzeug/datastructures/accept.py",
+    "werkzeug/datastructures/auth.py",
+    "werkzeug/datastructures/file_storage.py",
+    "werkzeug/datastructures/headers.py",
+    "werkzeug/debug/__init__.py",
+    "werkzeug/debug/repr.py",
+    "werkzeug/formparser.py",
+    "werkzeug/http.py",
+    "werkzeug/middleware/http_proxy.py",
+    "werkzeug/middleware/profiler.py",
+    "werkzeug/middleware/shared_data.py",
+    "werkzeug/routing/converters.py",
+    "werkzeug/routing/map.py",
+    "werkzeug/routing/matcher.py",
+    "werkzeug/routing/rules.py",
+    "werkzeug/sansio/http.py",
+    "werkzeug/sansio/multipart.py",
+    "werkzeug/sansio/response.py",
+    "werkzeug/sansio/utils.py",
+    "werkzeug/security.py",
+    "werkzeug/serving.py",
+    "werkzeug/test.py",
+    "werkzeug/urls.py",
+    "werkzeug/utils.py",
+    "werkzeug/wrappers/request.py",
+    "werkzeug/wrappers/response.py",
+    "werkzeug/wsgi.py"
+   ],
+   "fix_lines_removed": 28,
+   "state": "open",
+   "saw": "A file name ending with a colon was accepted.",
    "control_ok": true,
    "result": "caught"
   },
@@ -193,12 +293,101 @@
    "saw": "The same temporary file name was used both times.",
    "control_ok": true,
    "result": "caught"
+  },
+  {
+   "kind": "ai",
+   "package": "urllib3",
+   "hole": "GHSA-qccp-gfcp-xxvc",
+   "bad": "2.6.3",
+   "fixed": "2.7.0",
+   "check_file": "checks/ai/urllib3_ghsa_qccp_gfcp_xxvc.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "2.8.1",
+   "pins": [
+    "urllib3==2.8.1"
+   ],
+   "files_reverted_to_bad": [
+    "urllib3/_base_connection.py",
+    "urllib3/_collections.py",
+    "urllib3/_version.py",
+    "urllib3/connection.py",
+    "urllib3/connectionpool.py",
+    "urllib3/contrib/emscripten/response.py",
+    "urllib3/contrib/pyopenssl.py",
+    "urllib3/contrib/socks.py",
+    "urllib3/exceptions.py",
+    "urllib3/fields.py",
+    "urllib3/poolmanager.py",
+    "urllib3/response.py",
+    "urllib3/util/retry.py",
+    "urllib3/util/ssl_.py",
+    "urllib3/util/ssl_match_hostname.py"
+   ],
+   "fix_lines_removed": 15,
+   "state": "open",
+   "saw": "The sensitive headers were sent to the other origin.",
+   "control_ok": true,
+   "result": "caught"
+  },
+  {
+   "kind": "ai",
+   "package": "urllib3",
+   "hole": "GHSA-vxq7-64xx-v4gw",
+   "bad": "2.7.0",
+   "fixed": "2.8.0",
+   "check_file": "checks/ai/urllib3_ghsa_vxq7_64xx_v4gw.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "2.8.1",
+   "pins": [
+    "urllib3==2.8.1"
+   ],
+   "files_reverted_to_bad": [
+    "urllib3/_collections.py",
+    "urllib3/_version.py",
+    "urllib3/connection.py",
+    "urllib3/connectionpool.py",
+    "urllib3/contrib/pyopenssl.py",
+    "urllib3/contrib/socks.py",
+    "urllib3/http2/connection.py",
+    "urllib3/poolmanager.py",
+    "urllib3/response.py",
+    "urllib3/util/request.py",
+    "urllib3/util/retry.py",
+    "urllib3/util/ssl_.py",
+    "urllib3/util/url.py"
+   ],
+   "fix_lines_removed": 13,
+   "state": "open",
+   "saw": "The response with the very long size line was read to the end.",
+   "control_ok": true,
+   "result": "caught"
+  },
+  {
+   "kind": "ai",
+   "package": "sqlparse",
+   "hole": "GHSA-xmww-55xg-h3vc",
+   "bad": "0.6.0",
+   "fixed": "0.6.1",
+   "check_file": "checks/ai/sqlparse_ghsa_xmww_55xg_h3vc.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "0.6.1",
+   "pins": [
+    "sqlparse==0.6.1"
+   ],
+   "files_reverted_to_bad": [
+    "sqlparse/__init__.py",
+    "sqlparse/cli.py",
+    "sqlparse/engine/grouping.py",
+    "sqlparse/filters/aligned_indent.py",
+    "sqlparse/filters/others.py",
+    "sqlparse/filters/output.py",
+    "sqlparse/utils.py"
+   ],
+   "fix_lines_removed": 7,
+   "state": "open",
+   "saw": "The dollar sign was written as-is, so PHP would read it as a variable.",
+   "control_ok": true,
+   "result": "caught"
   }
- ],
- "_provenance": {
-  "run_id": 51946513251,
-  "commit": "151266a6d79f5e47c9712cacea80d26b4d3588d5",
-  "date": "2026-12-26",
-  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
- }
+ ]
 }

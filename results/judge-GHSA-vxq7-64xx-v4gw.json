@@ -1,0 +1,60 @@
+{
+  "package": "urllib3",
+  "hole": "GHSA-vxq7-64xx-v4gw",
+  "check": "checks/ai/urllib3_ghsa_vxq7_64xx_v4gw.py",
+  "ran_at": "2026-12-26T13:26:37.290694+00:00",
+  "pins": {
+    "2.7.0": [
+      "urllib3==2.7.0"
+    ],
+    "2.8.0": [
+      "urllib3==2.8.0"
+    ]
+  },
+  "accepted": true,
+  "reasons": [],
+  "readings": [
+    {
+      "version": "2.7.0",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The response with the very long size line was read to the end."
+    },
+    {
+      "version": "2.7.0",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The response with the very long size line was read to the end."
+    },
+    {
+      "version": "2.7.0",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The response with the very long size line was read to the end."
+    },
+    {
+      "version": "2.8.0",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The response with the very long size line was refused."
+    },
+    {
+      "version": "2.8.0",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The response with the very long size line was refused."
+    },
+    {
+      "version": "2.8.0",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The response with the very long size line was refused."
+    }
+  ]
+}

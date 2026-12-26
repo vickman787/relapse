@@ -1,70 +1,64 @@
 {
- "package": "jinja2",
- "hole": "GHSA-q2x7-8rv6-6q7h",
- "check": "checks/ai/jinja2_ghsa_q2x7_8rv6_6q7h.py",
- "ran_at": "2026-12-26T10:18:59.953435+00:00",
- "pins": {
-  "3.1.4": [
-   "jinja2==3.1.4",
-   "markupsafe==3.0.4"
+  "package": "jinja2",
+  "hole": "GHSA-q2x7-8rv6-6q7h",
+  "check": "checks/ai/jinja2_ghsa_q2x7_8rv6_6q7h.py",
+  "ran_at": "2026-12-26T13:26:31.883037+00:00",
+  "pins": {
+    "3.1.4": [
+      "jinja2==3.1.4",
+      "markupsafe==3.0.4"
+    ],
+    "3.1.5": [
+      "jinja2==3.1.5",
+      "markupsafe==3.0.4"
+    ]
+  },
+  "accepted": false,
+  "reasons": [
+    "check said closed on 3.1.4, wanted open"
   ],
-  "3.1.5": [
-   "jinja2==3.1.5",
-   "markupsafe==3.0.4"
+  "readings": [
+    {
+      "version": "3.1.4",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "An indirect call to the format method was blocked."
+    },
+    {
+      "version": "3.1.4",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "An indirect call to the format method was blocked."
+    },
+    {
+      "version": "3.1.4",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "An indirect call to the format method was blocked."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "An indirect call to the format method was blocked."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "An indirect call to the format method was blocked."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "An indirect call to the format method was blocked."
+    }
   ]
- },
- "accepted": false,
- "reasons": [
-  "check said closed on 3.1.4, wanted open"
- ],
- "readings": [
-  {
-   "version": "3.1.4",
-   "wanted": "open",
-   "state": "closed",
-   "control": true,
-   "saw": "An indirect call to the format method was blocked."
-  },
-  {
-   "version": "3.1.4",
-   "wanted": "open",
-   "state": "closed",
-   "control": true,
-   "saw": "An indirect call to the format method was blocked."
-  },
-  {
-   "version": "3.1.4",
-   "wanted": "open",
-   "state": "closed",
-   "control": true,
-   "saw": "An indirect call to the format method was blocked."
-  },
-  {
-   "version": "3.1.5",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "An indirect call to the format method was blocked."
-  },
-  {
-   "version": "3.1.5",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "An indirect call to the format method was blocked."
-  },
-  {
-   "version": "3.1.5",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "An indirect call to the format method was blocked."
-  }
- ],
- "_provenance": {
-  "run_id": 51933628263,
-  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
-  "date": "2026-12-26",
-  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
- }
 }

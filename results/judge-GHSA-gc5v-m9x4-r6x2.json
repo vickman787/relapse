@@ -1,74 +1,68 @@
 {
- "package": "requests",
- "hole": "GHSA-gc5v-m9x4-r6x2",
- "check": "checks/ai/requests_ghsa_gc5v_m9x4_r6x2.py",
- "ran_at": "2026-12-26T10:20:16.257776+00:00",
- "pins": {
-  "2.32.5": [
-   "certifi==2026.11.20",
-   "charset_normalizer==3.5.3",
-   "idna==3.22",
-   "requests==2.32.5",
-   "urllib3==2.8.1"
-  ],
-  "2.33.0": [
-   "certifi==2026.11.20",
-   "charset_normalizer==3.5.3",
-   "idna==3.22",
-   "requests==2.33.0",
-   "urllib3==2.8.1"
+  "package": "requests",
+  "hole": "GHSA-gc5v-m9x4-r6x2",
+  "check": "checks/ai/requests_ghsa_gc5v_m9x4_r6x2.py",
+  "ran_at": "2026-12-26T13:27:57.621906+00:00",
+  "pins": {
+    "2.32.5": [
+      "certifi==2026.11.20",
+      "charset_normalizer==3.5.3",
+      "idna==3.22",
+      "requests==2.32.5",
+      "urllib3==2.8.1"
+    ],
+    "2.33.0": [
+      "certifi==2026.11.20",
+      "charset_normalizer==3.5.3",
+      "idna==3.22",
+      "requests==2.33.0",
+      "urllib3==2.8.1"
+    ]
+  },
+  "accepted": true,
+  "reasons": [],
+  "readings": [
+    {
+      "version": "2.32.5",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The same temporary file name was used both times."
+    },
+    {
+      "version": "2.32.5",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The same temporary file name was used both times."
+    },
+    {
+      "version": "2.32.5",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The same temporary file name was used both times."
+    },
+    {
+      "version": "2.33.0",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A different temporary file name was used each time."
+    },
+    {
+      "version": "2.33.0",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A different temporary file name was used each time."
+    },
+    {
+      "version": "2.33.0",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A different temporary file name was used each time."
+    }
   ]
- },
- "accepted": true,
- "reasons": [],
- "readings": [
-  {
-   "version": "2.32.5",
-   "wanted": "open",
-   "state": "open",
-   "control": true,
-   "saw": "The same temporary file name was used both times."
-  },
-  {
-   "version": "2.32.5",
-   "wanted": "open",
-   "state": "open",
-   "control": true,
-   "saw": "The same temporary file name was used both times."
-  },
-  {
-   "version": "2.32.5",
-   "wanted": "open",
-   "state": "open",
-   "control": true,
-   "saw": "The same temporary file name was used both times."
-  },
-  {
-   "version": "2.33.0",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "A different temporary file name was used each time."
-  },
-  {
-   "version": "2.33.0",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "A different temporary file name was used each time."
-  },
-  {
-   "version": "2.33.0",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "A different temporary file name was used each time."
-  }
- ],
- "_provenance": {
-  "run_id": 51933628263,
-  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
-  "date": "2026-12-26",
-  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
- }
 }

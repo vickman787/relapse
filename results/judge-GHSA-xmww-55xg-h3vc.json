@@ -1,0 +1,60 @@
+{
+  "package": "sqlparse",
+  "hole": "GHSA-xmww-55xg-h3vc",
+  "check": "checks/ai/sqlparse_ghsa_xmww_55xg_h3vc.py",
+  "ran_at": "2026-12-26T13:28:18.810088+00:00",
+  "pins": {
+    "0.6.0": [
+      "sqlparse==0.6.0"
+    ],
+    "0.6.1": [
+      "sqlparse==0.6.1"
+    ]
+  },
+  "accepted": true,
+  "reasons": [],
+  "readings": [
+    {
+      "version": "0.6.0",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The dollar sign was written as-is, so PHP would read it as a variable."
+    },
+    {
+      "version": "0.6.0",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The dollar sign was written as-is, so PHP would read it as a variable."
+    },
+    {
+      "version": "0.6.0",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The dollar sign was written as-is, so PHP would read it as a variable."
+    },
+    {
+      "version": "0.6.1",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The dollar sign was written with a backslash in front of it."
+    },
+    {
+      "version": "0.6.1",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The dollar sign was written with a backslash in front of it."
+    },
+    {
+      "version": "0.6.1",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The dollar sign was written with a backslash in front of it."
+    }
+  ]
+}

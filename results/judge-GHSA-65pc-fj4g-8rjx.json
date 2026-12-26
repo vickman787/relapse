@@ -1,0 +1,62 @@
+{
+  "package": "idna",
+  "hole": "GHSA-65pc-fj4g-8rjx",
+  "check": "checks/ai/idna_ghsa_65pc_fj4g_8rjx.py",
+  "ran_at": "2026-12-26T13:28:13.972554+00:00",
+  "pins": {
+    "3.14": [
+      "idna==3.14"
+    ],
+    "3.15": [
+      "idna==3.15"
+    ]
+  },
+  "accepted": false,
+  "reasons": [
+    "check said closed on 3.14, wanted open"
+  ],
+  "readings": [
+    {
+      "version": "3.14",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "The too-long label was turned away at once."
+    },
+    {
+      "version": "3.14",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "The too-long label was turned away at once."
+    },
+    {
+      "version": "3.14",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "The too-long label was turned away at once."
+    },
+    {
+      "version": "3.15",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The too-long label was turned away at once."
+    },
+    {
+      "version": "3.15",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The too-long label was turned away at once."
+    },
+    {
+      "version": "3.15",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The too-long label was turned away at once."
+    }
+  ]
+}

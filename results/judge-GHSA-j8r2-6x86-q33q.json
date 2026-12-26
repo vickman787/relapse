@@ -1,0 +1,27 @@
+{
+  "package": "requests",
+  "hole": "GHSA-j8r2-6x86-q33q",
+  "check": "checks/ai/requests_ghsa_j8r2_6x86_q33q.py",
+  "ran_at": "2026-12-26T13:28:00.102451+00:00",
+  "pins": {
+    "2.30.0": [
+      "certifi==2026.11.20",
+      "charset_normalizer==3.5.3",
+      "idna==3.22",
+      "requests==2.30.0",
+      "urllib3==2.8.1"
+    ],
+    "2.31.0": [
+      "certifi==2026.11.20",
+      "charset_normalizer==3.5.3",
+      "idna==3.22",
+      "requests==2.31.0",
+      "urllib3==2.8.1"
+    ]
+  },
+  "accepted": false,
+  "reasons": [
+    "check names a host that is not local: dummy"
+  ],
+  "readings": []
+}

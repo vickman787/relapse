@@ -1,0 +1,62 @@
+{
+  "package": "idna",
+  "hole": "GHSA-jjg7-2v4v-x38h",
+  "check": "checks/ai/idna_ghsa_jjg7_2v4v_x38h.py",
+  "ran_at": "2026-12-26T13:28:16.298367+00:00",
+  "pins": {
+    "3.6": [
+      "idna==3.6"
+    ],
+    "3.7": [
+      "idna==3.7"
+    ]
+  },
+  "accepted": false,
+  "reasons": [
+    "check said closed on 3.6, wanted open"
+  ],
+  "readings": [
+    {
+      "version": "3.6",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "The long dummy name was refused quickly."
+    },
+    {
+      "version": "3.6",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "The long dummy name was refused quickly."
+    },
+    {
+      "version": "3.6",
+      "wanted": "open",
+      "state": "closed",
+      "control": true,
+      "saw": "The long dummy name was refused quickly."
+    },
+    {
+      "version": "3.7",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The long dummy name was refused quickly."
+    },
+    {
+      "version": "3.7",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The long dummy name was refused quickly."
+    },
+    {
+      "version": "3.7",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The long dummy name was refused quickly."
+    }
+  ]
+}

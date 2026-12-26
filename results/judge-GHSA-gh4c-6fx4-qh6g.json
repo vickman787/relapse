@@ -1,68 +1,62 @@
 {
- "package": "urllib3",
- "hole": "GHSA-gh4c-6fx4-qh6g",
- "check": "checks/ai/urllib3_ghsa_gh4c_6fx4_qh6g.py",
- "ran_at": "2026-12-26T10:19:04.537013+00:00",
- "pins": {
-  "2.7.0": [
-   "urllib3==2.7.0"
+  "package": "urllib3",
+  "hole": "GHSA-gh4c-6fx4-qh6g",
+  "check": "checks/ai/urllib3_ghsa_gh4c_6fx4_qh6g.py",
+  "ran_at": "2026-12-26T13:26:40.656182+00:00",
+  "pins": {
+    "2.7.0": [
+      "urllib3==2.7.0"
+    ],
+    "2.8.0": [
+      "urllib3==2.8.0"
+    ]
+  },
+  "accepted": false,
+  "reasons": [
+    "check said open on 2.8.0, wanted closed"
   ],
-  "2.8.0": [
-   "urllib3==2.8.0"
+  "readings": [
+    {
+      "version": "2.7.0",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The response came back with the wrong contents."
+    },
+    {
+      "version": "2.7.0",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The response came back with the wrong contents."
+    },
+    {
+      "version": "2.7.0",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The response came back with the wrong contents."
+    },
+    {
+      "version": "2.8.0",
+      "wanted": "closed",
+      "state": "open",
+      "control": true,
+      "saw": "The response came back with the wrong contents."
+    },
+    {
+      "version": "2.8.0",
+      "wanted": "closed",
+      "state": "open",
+      "control": true,
+      "saw": "The response came back with the wrong contents."
+    },
+    {
+      "version": "2.8.0",
+      "wanted": "closed",
+      "state": "open",
+      "control": true,
+      "saw": "The response came back with the wrong contents."
+    }
   ]
- },
- "accepted": false,
- "reasons": [
-  "check said open on 2.8.0, wanted closed"
- ],
- "readings": [
-  {
-   "version": "2.7.0",
-   "wanted": "open",
-   "state": "open",
-   "control": true,
-   "saw": "The response came back with the wrong contents."
-  },
-  {
-   "version": "2.7.0",
-   "wanted": "open",
-   "state": "open",
-   "control": true,
-   "saw": "The response came back with the wrong contents."
-  },
-  {
-   "version": "2.7.0",
-   "wanted": "open",
-   "state": "open",
-   "control": true,
-   "saw": "The response came back with the wrong contents."
-  },
-  {
-   "version": "2.8.0",
-   "wanted": "closed",
-   "state": "open",
-   "control": true,
-   "saw": "The response came back with the wrong contents."
-  },
-  {
-   "version": "2.8.0",
-   "wanted": "closed",
-   "state": "open",
-   "control": true,
-   "saw": "The response came back with the wrong contents."
-  },
-  {
-   "version": "2.8.0",
-   "wanted": "closed",
-   "state": "open",
-   "control": true,
-   "saw": "The response came back with the wrong contents."
-  }
- ],
- "_provenance": {
-  "run_id": 51933628263,
-  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
-  "date": "2026-12-26",
-  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
- }
 }

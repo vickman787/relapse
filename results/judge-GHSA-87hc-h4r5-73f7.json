@@ -1,0 +1,62 @@
+{
+  "package": "werkzeug",
+  "hole": "GHSA-87hc-h4r5-73f7",
+  "check": "checks/ai/werkzeug_ghsa_87hc_h4r5_73f7.py",
+  "ran_at": "2026-12-26T13:28:11.589137+00:00",
+  "pins": {
+    "3.1.4": [
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.4"
+    ],
+    "3.1.5": [
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.5"
+    ]
+  },
+  "accepted": true,
+  "reasons": [],
+  "readings": [
+    {
+      "version": "3.1.4",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "A file name that looks like a Windows device was accepted."
+    },
+    {
+      "version": "3.1.4",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "A file name that looks like a Windows device was accepted."
+    },
+    {
+      "version": "3.1.4",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "A file name that looks like a Windows device was accepted."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A file name that looks like a Windows device was refused."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A file name that looks like a Windows device was refused."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A file name that looks like a Windows device was refused."
+    }
+  ]
+}

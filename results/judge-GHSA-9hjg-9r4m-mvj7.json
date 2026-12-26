@@ -1,33 +1,27 @@
 {
- "package": "requests",
- "hole": "GHSA-9hjg-9r4m-mvj7",
- "check": "checks/ai/requests_ghsa_9hjg_9r4m_mvj7.py",
- "ran_at": "2026-12-26T10:20:17.291729+00:00",
- "pins": {
-  "2.32.3": [
-   "certifi==2026.11.20",
-   "charset_normalizer==3.5.3",
-   "idna==3.22",
-   "requests==2.32.3",
-   "urllib3==2.8.1"
+  "package": "requests",
+  "hole": "GHSA-9hjg-9r4m-mvj7",
+  "check": "checks/ai/requests_ghsa_9hjg_9r4m_mvj7.py",
+  "ran_at": "2026-12-26T13:27:58.837807+00:00",
+  "pins": {
+    "2.32.3": [
+      "certifi==2026.11.20",
+      "charset_normalizer==3.5.3",
+      "idna==3.22",
+      "requests==2.32.3",
+      "urllib3==2.8.1"
+    ],
+    "2.32.4": [
+      "certifi==2026.11.20",
+      "charset_normalizer==3.5.3",
+      "idna==3.22",
+      "requests==2.32.4",
+      "urllib3==2.8.1"
+    ]
+  },
+  "accepted": false,
+  "reasons": [
+    "check names a host that is not local: dummy.example"
   ],
-  "2.32.4": [
-   "certifi==2026.11.20",
-   "charset_normalizer==3.5.3",
-   "idna==3.22",
-   "requests==2.32.4",
-   "urllib3==2.8.1"
-  ]
- },
- "accepted": false,
- "reasons": [
-  "check names a host that is not local: dummy.example"
- ],
- "readings": [],
- "_provenance": {
-  "run_id": 51933628263,
-  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
-  "date": "2026-12-26",
-  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
- }
+  "readings": []
 }

@@ -1,0 +1,62 @@
+{
+  "package": "werkzeug",
+  "hole": "GHSA-g6x2-hccm-hh4m",
+  "check": "checks/ai/werkzeug_ghsa_g6x2_hccm_hh4m.py",
+  "ran_at": "2026-12-26T13:28:03.945383+00:00",
+  "pins": {
+    "3.1.8": [
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.8"
+    ],
+    "3.1.9": [
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.9"
+    ]
+  },
+  "accepted": true,
+  "reasons": [],
+  "readings": [
+    {
+      "version": "3.1.8",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "A file name ending with a colon was accepted."
+    },
+    {
+      "version": "3.1.8",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "A file name ending with a colon was accepted."
+    },
+    {
+      "version": "3.1.8",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "A file name ending with a colon was accepted."
+    },
+    {
+      "version": "3.1.9",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A file name ending with a colon was refused."
+    },
+    {
+      "version": "3.1.9",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A file name ending with a colon was refused."
+    },
+    {
+      "version": "3.1.9",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A file name ending with a colon was refused."
+    }
+  ]
+}

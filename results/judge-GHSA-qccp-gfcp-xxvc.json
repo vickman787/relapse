@@ -1,0 +1,60 @@
+{
+  "package": "urllib3",
+  "hole": "GHSA-qccp-gfcp-xxvc",
+  "check": "checks/ai/urllib3_ghsa_qccp_gfcp_xxvc.py",
+  "ran_at": "2026-12-26T13:27:45.657134+00:00",
+  "pins": {
+    "2.6.3": [
+      "urllib3==2.6.3"
+    ],
+    "2.7.0": [
+      "urllib3==2.7.0"
+    ]
+  },
+  "accepted": true,
+  "reasons": [],
+  "readings": [
+    {
+      "version": "2.6.3",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The sensitive headers were sent to the other origin."
+    },
+    {
+      "version": "2.6.3",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The sensitive headers were sent to the other origin."
+    },
+    {
+      "version": "2.6.3",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "The sensitive headers were sent to the other origin."
+    },
+    {
+      "version": "2.7.0",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The sensitive headers were not sent to the other origin."
+    },
+    {
+      "version": "2.7.0",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The sensitive headers were not sent to the other origin."
+    },
+    {
+      "version": "2.7.0",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "The sensitive headers were not sent to the other origin."
+    }
+  ]
+}

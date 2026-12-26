@@ -1,78 +1,72 @@
 {
- "package": "flask",
- "hole": "GHSA-68rp-wp8r-4726",
- "check": "checks/ai/flask_ghsa_68rp_wp8r_4726.py",
- "ran_at": "2026-12-26T10:20:10.095792+00:00",
- "pins": {
-  "3.1.2": [
-   "blinker==1.9.0",
-   "click==8.5.1",
-   "flask==3.1.2",
-   "itsdangerous==2.2.0",
-   "jinja2==3.1.6",
-   "markupsafe==3.0.4",
-   "werkzeug==3.1.9"
-  ],
-  "3.1.3": [
-   "blinker==1.9.0",
-   "click==8.5.1",
-   "flask==3.1.3",
-   "itsdangerous==2.2.0",
-   "jinja2==3.1.6",
-   "markupsafe==3.0.4",
-   "werkzeug==3.1.9"
+  "package": "flask",
+  "hole": "GHSA-68rp-wp8r-4726",
+  "check": "checks/ai/flask_ghsa_68rp_wp8r_4726.py",
+  "ran_at": "2026-12-26T13:27:50.738806+00:00",
+  "pins": {
+    "3.1.2": [
+      "blinker==1.9.0",
+      "click==8.5.1",
+      "flask==3.1.2",
+      "itsdangerous==2.2.0",
+      "jinja2==3.1.6",
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.9"
+    ],
+    "3.1.3": [
+      "blinker==1.9.0",
+      "click==8.5.1",
+      "flask==3.1.3",
+      "itsdangerous==2.2.0",
+      "jinja2==3.1.6",
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.9"
+    ]
+  },
+  "accepted": true,
+  "reasons": [],
+  "readings": [
+    {
+      "version": "3.1.2",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "Checking for a key in the session did not add the Vary: Cookie header."
+    },
+    {
+      "version": "3.1.2",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "Checking for a key in the session did not add the Vary: Cookie header."
+    },
+    {
+      "version": "3.1.2",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "Checking for a key in the session did not add the Vary: Cookie header."
+    },
+    {
+      "version": "3.1.3",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "Checking for a key in the session added the Vary: Cookie header."
+    },
+    {
+      "version": "3.1.3",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "Checking for a key in the session added the Vary: Cookie header."
+    },
+    {
+      "version": "3.1.3",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "Checking for a key in the session added the Vary: Cookie header."
+    }
   ]
- },
- "accepted": true,
- "reasons": [],
- "readings": [
-  {
-   "version": "3.1.2",
-   "wanted": "open",
-   "state": "open",
-   "control": true,
-   "saw": "Checking for a key in the session did not add the Vary: Cookie header."
-  },
-  {
-   "version": "3.1.2",
-   "wanted": "open",
-   "state": "open",
-   "control": true,
-   "saw": "Checking for a key in the session did not add the Vary: Cookie header."
-  },
-  {
-   "version": "3.1.2",
-   "wanted": "open",
-   "state": "open",
-   "control": true,
-   "saw": "Checking for a key in the session did not add the Vary: Cookie header."
-  },
-  {
-   "version": "3.1.3",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "Checking for a key in the session added the Vary: Cookie header."
-  },
-  {
-   "version": "3.1.3",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "Checking for a key in the session added the Vary: Cookie header."
-  },
-  {
-   "version": "3.1.3",
-   "wanted": "closed",
-   "state": "closed",
-   "control": true,
-   "saw": "Checking for a key in the session added the Vary: Cookie header."
-  }
- ],
- "_provenance": {
-  "run_id": 51933628263,
-  "commit": "510d645f211e729268b0b680a9f13328c1927da9",
-  "date": "2026-12-26",
-  "source": "GitHub Actions artifact gate1-verify, downloaded unchanged; only this provenance block added"
- }
 }

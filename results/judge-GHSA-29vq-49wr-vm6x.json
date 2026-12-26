@@ -1,0 +1,62 @@
+{
+  "package": "werkzeug",
+  "hole": "GHSA-29vq-49wr-vm6x",
+  "check": "checks/ai/werkzeug_ghsa_29vq_49wr_vm6x.py",
+  "ran_at": "2026-12-26T13:28:07.898191+00:00",
+  "pins": {
+    "3.1.5": [
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.5"
+    ],
+    "3.1.6": [
+      "markupsafe==3.0.4",
+      "werkzeug==3.1.6"
+    ]
+  },
+  "accepted": true,
+  "reasons": [],
+  "readings": [
+    {
+      "version": "3.1.5",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "A path with a special Windows name was accepted."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "A path with a special Windows name was accepted."
+    },
+    {
+      "version": "3.1.5",
+      "wanted": "open",
+      "state": "open",
+      "control": true,
+      "saw": "A path with a special Windows name was accepted."
+    },
+    {
+      "version": "3.1.6",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A path with a special Windows name was refused."
+    },
+    {
+      "version": "3.1.6",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A path with a special Windows name was refused."
+    },
+    {
+      "version": "3.1.6",
+      "wanted": "closed",
+      "state": "closed",
+      "control": true,
+      "saw": "A path with a special Windows name was refused."
+    }
+  ]
+}

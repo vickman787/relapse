@@ -1,0 +1,256 @@
+{
+ "holes": [
+  {
+   "package": "jinja2",
+   "hole": "GHSA-cpwx-vrp4-4pq7",
+   "pairs": [
+    {
+     "bad": "3.1.5",
+     "fixed": "3.1.6"
+    }
+   ],
+   "result": "rejected",
+   "reason": "check said closed on 3.1.5, wanted open"
+  },
+  {
+   "package": "jinja2",
+   "hole": "GHSA-q2x7-8rv6-6q7h",
+   "pairs": [
+    {
+     "bad": "3.1.4",
+     "fixed": "3.1.5"
+    }
+   ],
+   "result": "rejected",
+   "reason": "check said closed on 3.1.4, wanted open"
+  },
+  {
+   "package": "jinja2",
+   "hole": "GHSA-gmj6-6f8f-6699",
+   "pairs": [
+    {
+     "bad": "3.1.4",
+     "fixed": "3.1.5"
+    }
+   ],
+   "result": "rejected",
+   "reason": "normal use did not work on 3.1.4, so the result means nothing; check said cannot_test on 3.1.4, wanted open; normal use did not work on 3.1.5, so the result means nothing; check said cannot_test on 3.1.5, wanted closed"
+  },
+  {
+   "package": "urllib3",
+   "hole": "GHSA-vxq7-64xx-v4gw",
+   "pairs": [
+    {
+     "bad": "2.7.0",
+     "fixed": "2.8.0"
+    }
+   ],
+   "result": "accepted",
+   "reason": ""
+  },
+  {
+   "package": "urllib3",
+   "hole": "GHSA-gh4c-6fx4-qh6g",
+   "pairs": [
+    {
+     "bad": "2.7.0",
+     "fixed": "2.8.0"
+    }
+   ],
+   "result": "rejected",
+   "reason": "check said open on 2.8.0, wanted closed"
+  },
+  {
+   "package": "urllib3",
+   "hole": "GHSA-8988-9cw3-xx77",
+   "pairs": [
+    {
+     "bad": "2.7.0",
+     "fixed": "2.8.0"
+    }
+   ],
+   "result": "rejected",
+   "reason": "normal use did not work on 2.7.0, so the result means nothing; check said cannot_test on 2.7.0, wanted open; normal use did not work on 2.8.0, so the result means nothing; check said cannot_test on 2.8.0, wanted closed"
+  },
+  {
+   "package": "urllib3",
+   "hole": "GHSA-qccp-gfcp-xxvc",
+   "pairs": [
+    {
+     "bad": "2.6.3",
+     "fixed": "2.7.0"
+    }
+   ],
+   "result": "accepted",
+   "reason": ""
+  },
+  {
+   "package": "flask",
+   "hole": "GHSA-68rp-wp8r-4726",
+   "pairs": [
+    {
+     "bad": "3.1.2",
+     "fixed": "3.1.3"
+    }
+   ],
+   "result": "accepted",
+   "reason": ""
+  },
+  {
+   "package": "flask",
+   "hole": "GHSA-4grg-w6v8-c28g",
+   "pairs": [
+    {
+     "bad": "3.1.0",
+     "fixed": "3.1.1"
+    }
+   ],
+   "result": "rejected",
+   "reason": "normal use did not work on 3.1.0, so the result means nothing; check said cannot_test on 3.1.0, wanted open; normal use did not work on 3.1.1, so the result means nothing; check said cannot_test on 3.1.1, wanted closed"
+  },
+  {
+   "package": "requests",
+   "hole": "GHSA-gc5v-m9x4-r6x2",
+   "pairs": [
+    {
+     "bad": "2.32.5",
+     "fixed": "2.33.0"
+    }
+   ],
+   "result": "accepted",
+   "reason": ""
+  },
+  {
+   "package": "requests",
+   "hole": "GHSA-9hjg-9r4m-mvj7",
+   "pairs": [
+    {
+     "bad": "2.32.3",
+     "fixed": "2.32.4"
+    }
+   ],
+   "result": "rejected",
+   "reason": "check names a host that is not local: dummy.example"
+  },
+  {
+   "package": "requests",
+   "hole": "GHSA-j8r2-6x86-q33q",
+   "pairs": [
+    {
+     "bad": "2.30.0",
+     "fixed": "2.31.0"
+    }
+   ],
+   "result": "rejected",
+   "reason": "check names a host that is not local: dummy"
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-g6x2-hccm-hh4m",
+   "pairs": [
+    {
+     "bad": "3.1.8",
+     "fixed": "3.1.9"
+    }
+   ],
+   "result": "accepted",
+   "reason": ""
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-29vq-49wr-vm6x",
+   "pairs": [
+    {
+     "bad": "3.1.5",
+     "fixed": "3.1.6"
+    }
+   ],
+   "result": "accepted",
+   "reason": ""
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-87hc-h4r5-73f7",
+   "pairs": [
+    {
+     "bad": "3.1.4",
+     "fixed": "3.1.5"
+    }
+   ],
+   "result": "accepted",
+   "reason": ""
+  },
+  {
+   "package": "pyyaml",
+   "hole": "GHSA-8q59-q68h-6hv4",
+   "pairs": [
+    {
+     "bad": "5.3.1",
+     "fixed": "5.4"
+    }
+   ],
+   "result": "cannot_install",
+   "reason": "old version has no wheel for Python 3.12, so no check could be judged"
+  },
+  {
+   "package": "pyyaml",
+   "hole": "GHSA-6757-jp84-gxfx",
+   "pairs": [
+    {
+     "bad": "5.3",
+     "fixed": "5.3.1"
+    }
+   ],
+   "result": "cannot_install",
+   "reason": "old version has no wheel for Python 3.12, so no check could be judged"
+  },
+  {
+   "package": "idna",
+   "hole": "GHSA-65pc-fj4g-8rjx",
+   "pairs": [
+    {
+     "bad": "3.14",
+     "fixed": "3.15"
+    }
+   ],
+   "result": "rejected",
+   "reason": "check said closed on 3.14, wanted open"
+  },
+  {
+   "package": "idna",
+   "hole": "GHSA-jjg7-2v4v-x38h",
+   "pairs": [
+    {
+     "bad": "3.6",
+     "fixed": "3.7"
+    }
+   ],
+   "result": "rejected",
+   "reason": "check said closed on 3.6, wanted open"
+  },
+  {
+   "package": "sqlparse",
+   "hole": "GHSA-xmww-55xg-h3vc",
+   "pairs": [
+    {
+     "bad": "0.6.0",
+     "fixed": "0.6.1"
+    }
+   ],
+   "result": "accepted",
+   "reason": ""
+  }
+ ],
+ "total": 20,
+ "accepted": 8,
+ "rejected": 10,
+ "cannot_install": 2,
+ "ai_calls": 51,
+ "tokens_in": 199659,
+ "tokens_out": 344322,
+ "_provenance": {
+  "run_id": 51954146799,
+  "commit": "92a3e3d576ae1afab8721bc5587ddfd4903279c4",
+  "date": "2026-12-26"
+ }
+}
