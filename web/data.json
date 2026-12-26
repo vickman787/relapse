@@ -30,118 +30,10 @@
   "hand_total": 4
  },
  "walls": {
-  "jinja2": [
-   {
-    "hole": "GHSA-462w-v97r-4m45",
-    "summary": "Jinja2 sandbox escape via string formatting",
-    "state": "not tested",
-    "severity": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
-    "check": null
-   },
-   {
-    "hole": "GHSA-8r7q-cvjq-x353",
-    "summary": "Incorrect Privilege Assignment in Jinja2",
-    "state": "not tested",
-    "severity": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "check": null
-   },
-   {
-    "hole": "GHSA-cpwx-vrp4-4pq7",
-    "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
-    "state": "not tested",
-    "severity": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-    "check": null
-   },
-   {
-    "hole": "GHSA-fqh9-2qgg-h84h",
-    "summary": "Insecure Temporary File in Jinja2",
-    "state": "not tested",
-    "severity": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-    "check": null
-   },
-   {
-    "hole": "GHSA-g3rq-g295-4j3m",
-    "summary": "Regular Expression Denial of Service (ReDoS) in Jinja2",
-    "state": "not tested",
-    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-    "check": null
-   },
-   {
-    "hole": "GHSA-gmj6-6f8f-6699",
-    "summary": "Jinja has a sandbox breakout through malicious filenames",
-    "state": "not tested",
-    "severity": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "check": null
-   },
-   {
-    "hole": "GHSA-h5c8-rqwp-cp95",
-    "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
-    "state": "closed",
-    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
-    "check": "hand"
-   },
-   {
-    "hole": "GHSA-h75v-3vvj-5mfj",
-    "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
-    "state": "closed",
-    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
-    "check": "hand"
-   },
-   {
-    "hole": "GHSA-hj2j-77xm-mc5v",
-    "summary": "Jinja2 sandbox escape vulnerability",
-    "state": "not tested",
-    "severity": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
-    "check": null
-   },
-   {
-    "hole": "GHSA-q2x7-8rv6-6q7h",
-    "summary": "Jinja has a sandbox breakout through indirect reference to format method",
-    "state": "not tested",
-    "severity": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "check": null
-   }
-  ],
-  "flask": [
-   {
-    "hole": "GHSA-4grg-w6v8-c28g",
-    "summary": "Flask uses fallback key instead of current signing key",
-    "state": "not tested",
-    "severity": "CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
-    "check": null
-   },
-   {
-    "hole": "GHSA-562c-5r94-xh97",
-    "summary": "Flask is vulnerable to Denial of Service via incorrect encoding of JSON data",
-    "state": "not tested",
-    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "check": null
-   },
-   {
-    "hole": "GHSA-5wv5-4vpf-pj6m",
-    "summary": "Pallets Project Flask is vulnerable to Denial of Service via Unexpected memory usage",
-    "state": "not tested",
-    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "check": null
-   },
-   {
-    "hole": "GHSA-68rp-wp8r-4726",
-    "summary": "Flask session does not add `Vary: Cookie` header when accessed in some ways",
-    "state": "closed",
-    "severity": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
-    "check": "ai"
-   },
-   {
-    "hole": "GHSA-m2qf-hxjv-5gpq",
-    "summary": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header",
-    "state": "closed",
-    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-    "check": "hand"
-   }
-  ],
   "urllib3": [
    {
     "hole": "GHSA-2xpw-w6gg-jr37",
+    "name": "Compressed data mishandled",
     "summary": "urllib3 streaming API improperly handles highly compressed data",
     "state": "not tested",
     "severity": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
@@ -149,6 +41,7 @@
    },
    {
     "hole": "GHSA-34jh-p97f-mpxf",
+    "name": "Proxy password forwarded",
     "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
@@ -156,6 +49,7 @@
    },
    {
     "hole": "GHSA-38jv-5279-wg99",
+    "name": "Compression bomb on redirect",
     "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -163,6 +57,7 @@
    },
    {
     "hole": "GHSA-48p4-8xcf-vxj5",
+    "name": "Redirects not controlled",
     "summary": "urllib3 does not control redirects in browsers and Node.js",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
@@ -170,6 +65,7 @@
    },
    {
     "hole": "GHSA-5phf-pp7p-vc2r",
+    "name": "Proxy name not checked",
     "summary": "Using default SSLContext for HTTPS requests in an HTTPS proxy doesn't verify certificate hostname for proxy connection",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
@@ -177,13 +73,15 @@
    },
    {
     "hole": "GHSA-8988-9cw3-xx77",
+    "name": "Proxy security settings ignored",
     "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
-    "state": "not tested",
+    "state": "tried, no trusted check",
     "severity": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
     "check": null
    },
    {
     "hole": "GHSA-g4mx-q9vg-27p4",
+    "name": "Request body kept after redirect",
     "summary": "urllib3's request body not stripped after redirect from 303 status changes request method to GET",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
@@ -191,13 +89,15 @@
    },
    {
     "hole": "GHSA-gh4c-6fx4-qh6g",
+    "name": "Endless loop reading data",
     "summary": "urllib3: Chunked Deflate streaming can enter an infinite loop",
-    "state": "not tested",
+    "state": "tried, no trusted check",
     "severity": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
     "check": null
    },
    {
     "hole": "GHSA-gm62-xv2j-4w53",
+    "name": "Endless compression links",
     "summary": "urllib3 allows an unbounded number of links in the decompression chain",
     "state": "not tested",
     "severity": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
@@ -205,6 +105,7 @@
    },
    {
     "hole": "GHSA-gwvm-45gx-3cf8",
+    "name": "Password header forwarded",
     "summary": "Authorization Header forwarded on redirect",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
@@ -212,6 +113,7 @@
    },
    {
     "hole": "GHSA-hmv2-79q8-fv6g",
+    "name": "Uncontrolled resource use",
     "summary": "Uncontrolled Resource Consumption in urllib3",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -219,6 +121,7 @@
    },
    {
     "hole": "GHSA-mf9v-mfxr-j63j",
+    "name": "Compression bomb safeguards bypassed",
     "summary": "urllib3: Decompression-bomb safeguards bypassed in parts of the streaming API",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -226,6 +129,7 @@
    },
    {
     "hole": "GHSA-mh33-7rrq-662w",
+    "name": "Certificate not checked properly",
     "summary": "Improper Certificate Validation in urllib3",
     "state": "not tested",
     "severity": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
@@ -233,6 +137,7 @@
    },
    {
     "hole": "GHSA-pq67-6m6q-mj2v",
+    "name": "Redirects stayed on",
     "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
@@ -240,6 +145,7 @@
    },
    {
     "hole": "GHSA-q2q7-5pp4-w6pg",
+    "name": "Slow address parsing",
     "summary": "Catastrophic backtracking in URL authority parser when passed URL containing many @ characters",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -247,6 +153,7 @@
    },
    {
     "hole": "GHSA-qccp-gfcp-xxvc",
+    "name": "Secret headers forwarded",
     "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
     "state": "closed",
     "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
@@ -254,6 +161,7 @@
    },
    {
     "hole": "GHSA-r64q-w8jr-g9qp",
+    "name": "Line breaks not cleaned",
     "summary": "Improper Neutralization of CRLF Sequences in urllib3 library for Python",
     "state": "not tested",
     "severity": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
@@ -261,6 +169,7 @@
    },
    {
     "hole": "GHSA-v4w5-p2hg-8fh6",
+    "name": "Certificate checked wrongly",
     "summary": "Urllib3 Incorrect Certificate Validation",
     "state": "not tested",
     "severity": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
@@ -268,6 +177,7 @@
    },
    {
     "hole": "GHSA-v845-jxx5-vc9f",
+    "name": "Cookies forwarded on redirect",
     "summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects",
     "state": "closed",
     "severity": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N",
@@ -275,6 +185,7 @@
    },
    {
     "hole": "GHSA-vxq7-64xx-v4gw",
+    "name": "Endless size line read",
     "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
     "state": "closed",
     "severity": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
@@ -282,6 +193,7 @@
    },
    {
     "hole": "GHSA-wqvq-5m8c-6g24",
+    "name": "Line break injection",
     "summary": "CRLF injection in urllib3",
     "state": "not tested",
     "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
@@ -289,9 +201,134 @@
    },
    {
     "hole": "GHSA-www2-v7xj-xrc6",
+    "name": "Private information exposed",
     "summary": "Exposure of Sensitive Information to an Unauthorized Actor in urllib3",
     "state": "not tested",
     "severity": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "check": null
+   }
+  ],
+  "flask": [
+   {
+    "hole": "GHSA-4grg-w6v8-c28g",
+    "name": "Old signing key used",
+    "summary": "Flask uses fallback key instead of current signing key",
+    "state": "tried, no trusted check",
+    "severity": "CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-562c-5r94-xh97",
+    "name": "Bad JSON encoding crash",
+    "summary": "Flask is vulnerable to Denial of Service via incorrect encoding of JSON data",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-5wv5-4vpf-pj6m",
+    "name": "Memory use crash",
+    "summary": "Pallets Project Flask is vulnerable to Denial of Service via Unexpected memory usage",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-68rp-wp8r-4726",
+    "name": "Session header missing",
+    "summary": "Flask session does not add `Vary: Cookie` header when accessed in some ways",
+    "state": "closed",
+    "severity": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "check": "ai"
+   },
+   {
+    "hole": "GHSA-m2qf-hxjv-5gpq",
+    "name": "Session cookie could leak",
+    "summary": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header",
+    "state": "closed",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "check": "hand"
+   }
+  ],
+  "jinja2": [
+   {
+    "hole": "GHSA-462w-v97r-4m45",
+    "name": "Sandbox escape: text formatting",
+    "summary": "Jinja2 sandbox escape via string formatting",
+    "state": "not tested",
+    "severity": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-8r7q-cvjq-x353",
+    "name": "Wrong privileges",
+    "summary": "Incorrect Privilege Assignment in Jinja2",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-cpwx-vrp4-4pq7",
+    "name": "Sandbox escape: attr filter",
+    "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+    "state": "tried, no trusted check",
+    "severity": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-fqh9-2qgg-h84h",
+    "name": "Unsafe temp file",
+    "summary": "Insecure Temporary File in Jinja2",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-g3rq-g295-4j3m",
+    "name": "Slow text search",
+    "summary": "Regular Expression Denial of Service (ReDoS) in Jinja2",
+    "state": "not tested",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+    "check": null
+   },
+   {
+    "hole": "GHSA-gmj6-6f8f-6699",
+    "name": "Sandbox escape: file names",
+    "summary": "Jinja has a sandbox breakout through malicious filenames",
+    "state": "tried, no trusted check",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "check": null
+   },
+   {
+    "hole": "GHSA-h5c8-rqwp-cp95",
+    "name": "Spaces in attribute names",
+    "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+    "state": "closed",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+    "check": "hand"
+   },
+   {
+    "hole": "GHSA-h75v-3vvj-5mfj",
+    "name": "Symbols in attribute names",
+    "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+    "state": "closed",
+    "severity": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+    "check": "hand"
+   },
+   {
+    "hole": "GHSA-hj2j-77xm-mc5v",
+    "name": "Sandbox escape",
+    "summary": "Jinja2 sandbox escape vulnerability",
+    "state": "not tested",
+    "severity": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+    "check": null
+   },
+   {
+    "hole": "GHSA-q2x7-8rv6-6q7h",
+    "name": "Sandbox escape: indirect format",
+    "summary": "Jinja has a sandbox breakout through indirect reference to format method",
+    "state": "tried, no trusted check",
+    "severity": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
     "check": null
    }
   ]

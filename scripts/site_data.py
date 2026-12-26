@@ -8,19 +8,21 @@ from relapse.collect import collect_holes
 study=json.loads((ROOT/"results"/"study.json").read_text())
 removal=json.loads((ROOT/"results"/"removal.json").read_text())
 demo=json.loads((ROOT/"results"/"demo.json").read_text())
-accepted={}
+accepted={}; tried=set()
 for f in (ROOT/"results").glob("judge-*.json"):
-    j=json.loads(f.read_text())
+    j=json.loads(f.read_text()); tried.add(j["hole"])
     if j.get("accepted"): accepted[j["hole"]]=j
+names=json.loads((ROOT/"web"/"names.json").read_text())
 hand={"GHSA-h5c8-rqwp-cp95","GHSA-h75v-3vvj-5mfj","GHSA-m2qf-hxjv-5gpq","GHSA-v845-jxx5-vc9f"}
 walls={}
-for package in ("jinja2","flask","urllib3"):
+for package in ("urllib3","flask","jinja2"):
     bricks=[]
     for hole in collect_holes(package):
         state="not tested"
-        if hole.id in accepted: state="closed"
-        elif hole.id in hand: state="closed"
-        bricks.append({"hole":hole.id,"summary":hole.summary,"state":state,
+        if hole.id in accepted or hole.id in hand: state="closed"
+        elif hole.id in tried: state="tried, no trusted check"
+        bricks.append({"hole":hole.id,"name":names.get(hole.id,hole.id),
+                       "summary":hole.summary,"state":state,
                        "severity":hole.severity,
                        "check":"ai" if hole.id in accepted else ("hand" if hole.id in hand else None)})
     walls[package]=bricks
