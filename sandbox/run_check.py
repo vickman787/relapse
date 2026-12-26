@@ -19,8 +19,10 @@ def main(path):
         frames = traceback.extract_tb(error.__traceback__)
         where = ""
         if frames:
-            last = frames[-1]
-            where = f" at {last.filename.rsplit('/', 1)[-1]}:{last.lineno}"
+            spots = [
+                f"{f.filename.rsplit('/', 1)[-1]}:{f.lineno}" for f in frames[-3:]
+            ]
+            where = " at " + " > ".join(spots)
         result = {
             "state": "cannot_test",
             "saw": f"{type(error).__name__}: {error}{where}",
