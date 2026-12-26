@@ -1,0 +1,102 @@
+name: checks
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/gate1_verify.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify
+          path: results/verify.json
+          if-no-files-found: ignore
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/judge_all.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge
+          path: results/judge-*.json
+          if-no-files-found: ignore
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/demo_verify.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo
+          path: results/demo.json
+          if-no-files-found: ignore
+  removal:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/removal.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: removal
+          path: results/removal.json
+          if-no-files-found: ignore
+  unused:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/unused.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unused
+          path: results/unused.json
+          if-no-files-found: ignore
