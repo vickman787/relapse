@@ -19,3 +19,14 @@ ignore them.
 
 If the hole cannot be checked safely this way, return only:
 {"cannot_check": "short reason"}
+
+Lessons from rejected checks, added 2026-12-26, then locked:
+- Only call functions and arguments that exist in the code change or
+  the examples. Invented names crash on both versions and the check
+  is rejected.
+- The probe must separate the versions: it must do the thing the fix
+  stopped, exactly, not a nearby thing. Closed on the bad version and
+  open on the fixed version are both rejections.
+- Never name a host, not even a dummy one. Use 127.0.0.1 or no host.
+- Keep normal use simple and separate from the probe, so control
+  passes on both versions.

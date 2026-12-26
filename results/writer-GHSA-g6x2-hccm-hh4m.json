@@ -1,0 +1,14 @@
+{
+  "package": "werkzeug",
+  "hole": "GHSA-g6x2-hccm-hh4m",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T12:47:18.978465+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/werkzeug_ghsa_g6x2_hccm_hh4m.py"
+    }
+  ]
+}

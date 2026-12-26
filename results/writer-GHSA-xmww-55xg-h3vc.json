@@ -1,0 +1,14 @@
+{
+  "package": "sqlparse",
+  "hole": "GHSA-xmww-55xg-h3vc",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T12:49:55.471675+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/sqlparse_ghsa_xmww_55xg_h3vc.py"
+    }
+  ]
+}

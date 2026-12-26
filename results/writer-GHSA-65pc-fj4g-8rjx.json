@@ -1,0 +1,14 @@
+{
+  "package": "idna",
+  "hole": "GHSA-65pc-fj4g-8rjx",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T12:48:36.961841+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/idna_ghsa_65pc_fj4g_8rjx.py"
+    }
+  ]
+}

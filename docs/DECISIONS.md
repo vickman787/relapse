@@ -51,3 +51,11 @@ reasoning off and the default is `medium`. Relapse sends `low`.
   dataclasses for data shapes. The one real dependency is packaging.
 - The relapse command exists from Part A of the fixes, with only the
   built commands in its help: verify, check, removal, tidy.
+
+## 2026-12-26: Writer prompt improved once, then locked
+
+Rejections grouped: closed on bad version 2, open on fixed version 1,
+normal use broke 3, non-local host 1. Four lesson lines added to
+relapse/prompts/writer.md. Holes tried before this used the old
+prompt; the remaining 11 study holes use the new one. Locked after
+this change.

@@ -1,0 +1,14 @@
+{
+  "package": "requests",
+  "hole": "GHSA-j8r2-6x86-q33q",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T12:46:56.724722+00:00",
+      "rejection_given": null,
+      "cannot_check": "reply had no check() function",
+      "check_file": null
+    }
+  ]
+}

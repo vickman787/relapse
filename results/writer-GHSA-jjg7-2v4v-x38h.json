@@ -1,0 +1,14 @@
+{
+  "package": "idna",
+  "hole": "GHSA-jjg7-2v4v-x38h",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T12:49:35.605050+00:00",
+      "rejection_given": null,
+      "cannot_check": "reply had no check() function",
+      "check_file": null
+    }
+  ]
+}

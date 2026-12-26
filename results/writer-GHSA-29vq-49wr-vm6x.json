@@ -1,0 +1,14 @@
+{
+  "package": "werkzeug",
+  "hole": "GHSA-29vq-49wr-vm6x",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T12:47:43.832077+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/werkzeug_ghsa_29vq_49wr_vm6x.py"
+    }
+  ]
+}

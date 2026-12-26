@@ -1,0 +1,14 @@
+{
+  "package": "werkzeug",
+  "hole": "GHSA-87hc-h4r5-73f7",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T12:48:00.908459+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/werkzeug_ghsa_87hc_h4r5_73f7.py"
+    }
+  ]
+}

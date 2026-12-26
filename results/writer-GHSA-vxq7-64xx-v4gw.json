@@ -9,6 +9,13 @@
       "rejection_given": null,
       "cannot_check": "reply had no check() function",
       "check_file": null
+    },
+    {
+      "try": 2,
+      "at": "2026-12-26T12:45:04.150098+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/urllib3_ghsa_vxq7_64xx_v4gw.py"
     }
   ]
 }
