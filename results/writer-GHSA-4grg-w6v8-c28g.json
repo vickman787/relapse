@@ -1,0 +1,14 @@
+{
+  "package": "flask",
+  "hole": "GHSA-4grg-w6v8-c28g",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T09:54:19.057458+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/flask_ghsa_4grg_w6v8_c28g.py"
+    }
+  ]
+}

@@ -1,48 +1,39 @@
-"""GHSA-gmj6-6f8f-6699 / CVE-2024-56201. Closed when braces inside a template
-name stay plain text instead of being run as part of the prepared template."""
+"""GHSA-gmj6-6f8f-6699 / CVE-2024-56201. Closed when a template name that
+contains braces is reported back unchanged in the error message."""
 
 
 def check():
-    from jinja2 import DictLoader, Environment, TemplateError
+    from jinja2 import DictLoader, Environment
+    from jinja2.exceptions import TemplateAssertionError
 
-    env = Environment(loader=DictLoader({"helper": "{% set value = 1 %}"}))
-    control = env.from_string("Hi {{ who }}").render(who="friend") == "Hi friend"
+    env = Environment(
+        loader=DictLoader(
+            {
+                "plain.html": "plain text",
+                "ok.html": "{% set value = 1 %}{% export value %}",
+                "main.html": "{% import 'ok.html' as p %}{{ p.value }}",
+                "dummy{1}.html": "{% import 'plain.html' as missing %}",
+            }
+        )
+    )
 
-    source = '{% from "helper" import not_there %}'
+    control = env.get_template("plain.html").render() == "plain text"
+    control = control and env.get_template("main.html").render() == "1"
 
-    # A name with an unfinished brace pair. If the name is pasted straight
-    # into the prepared template, preparing it falls apart.
+    message = ""
     try:
-        env.from_string(source, template_name="{1000+1.html")
-    except SyntaxError:
-        return {
-            "control": control,
-            "state": "open",
-            "saw": "The odd name stopped the template from being prepared.",
-        }
+        env.get_template("dummy{1}.html").render()
+    except TemplateAssertionError as exc:
+        message = str(exc)
 
-    # A name holding a simple sum. If the name is run, the answer shows up.
-    template = env.from_string(source, template_name="{1000+1}.html")
-    text = ""
-    try:
-        template.render()
-    except TemplateError as exc:
-        text = str(exc)
-
-    if "1001" in text:
-        return {
-            "control": control,
-            "state": "open",
-            "saw": "The sum written in the name was worked out and shown.",
-        }
-    if "{1000+1}" in text:
+    if "dummy{1}.html" in message:
         return {
             "control": control,
             "state": "closed",
-            "saw": "The braces in the name were shown as plain text.",
+            "saw": "The file name was shown exactly as it was written.",
         }
     return {
         "control": control,
-        "state": "closed",
-        "saw": "The odd name changed nothing about how the template was prepared.",
+        "state": "open",
+        "saw": "The file name was changed when it was shown.",
     }

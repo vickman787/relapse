@@ -16,6 +16,13 @@
       "rejection_given": "check said cannot_test on 2.7.0 and 2.8.0. Error both times: AttributeError: module 'urllib3' has no attribute 'ProxyConfig' at check.py:43. Normal use did not work.",
       "cannot_check": null,
       "check_file": "checks/ai/urllib3_ghsa_8988_9cw3_xx77.py"
+    },
+    {
+      "try": 3,
+      "at": "2026-12-26T09:53:37.192247+00:00",
+      "rejection_given": "check names a host that is not local: dummy.invalid. Use only 127.0.0.1 or localhost in any address, or no address at all.",
+      "cannot_check": null,
+      "check_file": "checks/ai/urllib3_ghsa_8988_9cw3_xx77.py"
     }
   ]
 }

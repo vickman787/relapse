@@ -1,0 +1,14 @@
+{
+  "package": "flask",
+  "hole": "GHSA-68rp-wp8r-4726",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T09:53:58.112224+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/flask_ghsa_68rp_wp8r_4726.py"
+    }
+  ]
+}

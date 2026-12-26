@@ -1,0 +1,14 @@
+{
+  "package": "requests",
+  "hole": "GHSA-9hjg-9r4m-mvj7",
+  "model": "qwen/qwen4-35b-a3b",
+  "tries": [
+    {
+      "try": 1,
+      "at": "2026-12-26T09:56:18.335668+00:00",
+      "rejection_given": null,
+      "cannot_check": null,
+      "check_file": "checks/ai/requests_ghsa_9hjg_9r4m_mvj7.py"
+    }
+  ]
+}

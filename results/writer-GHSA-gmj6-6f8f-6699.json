@@ -16,6 +16,13 @@
       "rejection_given": "check said closed on 3.1.4, wanted open. It said closed on both 3.1.4 and 3.1.5. Normal use worked.",
       "cannot_check": null,
       "check_file": "checks/ai/jinja2_ghsa_gmj6_6f8f_6699.py"
+    },
+    {
+      "try": 3,
+      "at": "2026-12-26T09:52:13.429037+00:00",
+      "rejection_given": "check said cannot_test on 3.1.4 and 3.1.5. Error: TypeError: Environment.from_string() got an unexpected keyword argument 'template_name' at check.py:16.",
+      "cannot_check": null,
+      "check_file": "checks/ai/jinja2_ghsa_gmj6_6f8f_6699.py"
     }
   ]
 }

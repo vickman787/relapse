@@ -16,6 +16,13 @@
       "rejection_given": "check is over 80 lines. Keep the whole check under 80 lines.",
       "cannot_check": null,
       "check_file": "checks/ai/urllib3_ghsa_gh4c_6fx4_qh6g.py"
+    },
+    {
+      "try": 3,
+      "at": "2026-12-26T09:53:16.280319+00:00",
+      "rejection_given": "check said open on 2.8.0, wanted closed. The response came back with the wrong contents on the fixed version too.",
+      "cannot_check": "reply had no check() function",
+      "check_file": null
     }
   ]
 }

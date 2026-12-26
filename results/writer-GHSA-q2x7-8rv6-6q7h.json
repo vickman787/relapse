@@ -9,6 +9,13 @@
       "rejection_given": null,
       "cannot_check": null,
       "check_file": "checks/ai/jinja2_ghsa_q2x7_8rv6_6q7h.py"
+    },
+    {
+      "try": 2,
+      "at": "2026-12-26T09:51:53.871034+00:00",
+      "rejection_given": "check said closed on 3.1.4, wanted open. It said closed on both versions. Normal use worked.",
+      "cannot_check": "reply had no check() function",
+      "check_file": null
     }
   ]
 }
