@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://relapse.verdiktlabs.site">Live site</a> ·
+  <a href="https://youtu.be/QIKsRjYoRBk">Demo video</a> ·
   <a href="docs/ARCHITECTURE.md">How it is built</a> ·
   <a href="docs/SAFETY.md">Safety</a>
 </p>
