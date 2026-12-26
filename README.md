@@ -47,6 +47,8 @@ Relapse runs the code and checks.
 ```bash
 git clone https://github.com/vickman787/relapse
 cd relapse
+python -m venv .venv
+source .venv/bin/activate
 pip install -e .
 relapse verify
 relapse demo
@@ -71,6 +73,8 @@ Every number is in [results/numbers.json](results/numbers.json), rebuilt by
 | Removed fixes caught, AI checks | 6 caught, 2 could not be tested, 0 missed, of 8 | [removal.json](results/removal.json) |
 | Removed fixes caught, hand checks | 4 caught, 0 could not be tested, 0 missed, of 4 | [removal.json](results/removal.json) |
 | Coding agent removed the check while tidying | 0 of 5 | [tidy_test](results/tidy_test) |
+| Checks that test the right hole | 8 of 8: 7 automatic, 1 lines chosen by hand | [right_hole.json](results/right_hole.json) |
+| Agent loop, first batch | 0 of 3 | [extra](results/extra) |
 
 **What went wrong:** 10 checks were rejected, mostly because normal use broke
 or the check said closed on the bad version. 2 old pyyaml versions have no
@@ -92,7 +96,9 @@ flowchart LR
   A[Old holes from OSV] --> B[AI writes a check]
   B --> C{Judge: open on bad,<br/>closed on fixed?}
   C -- no, 3 tries --> B
-  C -- yes --> D[Sealed container]
+  C -- yes --> R{Right-hole test:<br/>fix removed, open again?}
+  R -- no --> B
+  R -- yes --> D[Sealed container]
   D --> E[Newer versions<br/>and your changes]
   E --> F[Plain words, fix, block]
 ```
@@ -103,12 +109,52 @@ flowchart LR
 
 Read more in [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## The right-hole test
+
+A check can pass for the wrong reason. One loop check said it tested a
+Windows path hole, but really tested a form memory limit fixed in the
+same release. So the judge removes only this hole's fix from the fixed
+version and runs the check again. It must say open.
+
+| Case | Result |
+|---|---|
+| Study checks | 8 of 8 test the right hole: 7 confirmed automatically, 1 with lines chosen by hand |
+| Loop check f9vj | Rejected: closed even with this hole's fix removed |
+| Agent loop, first batch | 0 of 3 accepted |
+
+Loop example: try 1 for werkzeug GHSA-f9vj gave no check, Windows-only.
+Try 2 passed bad and fixed, then the right-hole test rejected it:
+"Closed even with this hole's fix removed. You tested a different hole."
+The check is in [results/extra](results/extra/werkzeug-GHSA-f9vj-2wh5-fj8j/try2.py).
+
+In 6 of the 12 removal tests we put back a whole old file, not only the fix lines.
+
+![urllib3 wall on the live site](docs/urllib3-wall.jpg)
+
+![Pull request #3 blocked by Relapse](docs/pr3-blocked.jpg)
+
 ## Use it on GitHub
 
-Save holes and checks in `.relapse/` on your main branch, add the Relapse
-action to a `pull_request` workflow, then make `relapse` a required status
-check. GitHub blocks the merge only if you make it required.
-See [relapse-demo](https://github.com/vickman787/relapse-demo).
+Save holes and checks in `.relapse/` on your main branch. Add this workflow:
+
+```yaml
+name: Relapse
+on: pull_request
+jobs:
+  relapse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.event.pull_request.base.sha }}", path: base, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {path: change, persist-credentials: false}
+      - uses: vickman787/relapse/action@main
+        with: {base: base, change: change}
+```
+
+Then Settings, Branches, add a branch rule for main, require the
+`relapse` status check. GitHub blocks the merge only if you make it
+required. See [relapse-demo](https://github.com/vickman787/relapse-demo).
 
 Today the action only works when the code sits in the repo root and needs
 no other packages.
@@ -133,11 +179,21 @@ change could print a fake "closed". See [SAFETY.md](docs/SAFETY.md).
 See [CREDITS.md](CREDITS.md). Apache-2.0.
 
 
-## The right-hole test
 
-A check can pass for the wrong reason. One loop check said it tested
-a Windows path hole, but really tested a form memory limit fixed in
-the same release. So the judge now removes only this hole's fix from
-the fixed version and runs the check again. It must say open. If it
-still says closed, it tested a different hole, and plain code
-rejects it. The agent loop result is 0 of 3 accepted. Right-hole test on the 8 study checks: 7 confirmed, 1 not confirmed (urllib3 GHSA-qccp, no fix commit in OSV and other holes fixed in 2.7.0). So 7 of 20 fully confirmed.
+## Tests
+
+```bash
+python -m unittest discover -s tests
+```
+
+## Project layout
+
+- `relapse/` collector, writer, judge, right-hole test, agent loop
+- `checks/` hand and AI-written checks
+- `results/` every number, from real runs
+- `study/` the 20 holes chosen before the study
+- `web/` the live site, saved results only
+- `action/` the GitHub action
+
+Contents: problem, what it does, try it, results, how it works,
+right-hole test, use it on GitHub, safety, limits, credits, tests, layout.

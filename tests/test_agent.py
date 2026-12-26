@@ -35,3 +35,22 @@ class Agent(unittest.TestCase):
             r=run_loop("pkg","GHSA-x",writer,lambda s:{},Path(tmp)/"out")
         self.assertFalse(r["accepted"])
 if __name__=="__main__": unittest.main()
+
+class RightHoleLoop(unittest.TestCase):
+    def test_wrong_hole_then_right(self):
+        import tempfile
+        from relapse.accept import accept_check
+        from relapse.models import Pair, Reading
+        pairs=[Pair("1.0","1.1")]
+        def run(version):
+            return Reading("open" if version=="1.0" else "closed",True,"saw")
+        sources=iter(["def check(): pass  # wrong","def check(): pass  # right"])
+        readings=iter([Reading("closed",True,"saw"),Reading("open",True,"saw")])
+        def writer(n,last): return next(sources)
+        def judge(source):
+            return accept_check(source,pairs,run,lambda: next(readings),["GHSA-x"])
+        with tempfile.TemporaryDirectory() as tmp:
+            report=run_loop("pkg","GHSA-y",writer,judge,out_dir=tmp)
+        self.assertEqual(len(report["tries"]),2)
+        self.assertFalse(report["tries"][0]["accepted"])
+        self.assertTrue(report["accepted"])

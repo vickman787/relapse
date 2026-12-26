@@ -53,6 +53,25 @@ def main():
                     check_file(entry['package'],entry['hole']))
         print(row['package'],row['hole'],row['ok'],row['note'])
         rows.append(row)
+    # qccp: lines chosen by hand, reviewer method
+    import re, shutil
+    with tempfile.TemporaryDirectory() as tmp:
+        fixed_pkg,_=build_env('urllib3','2.7.0',tmp)
+        copy=Path(tmp)/'copy'; shutil.copytree(fixed_pkg,copy)
+        target=copy/'urllib3'/'connectionpool.py'
+        text=target.read_text()
+        pattern=re.compile(r"            # Strip headers marked as unsafe.*?                headers = new_headers\n",re.S)
+        if len(pattern.findall(text))!=1:
+            raise SystemExit("qccp block not found exactly once")
+        target.write_text(pattern.sub("",text))
+        reading,_=run_in_container(check_file('urllib3','GHSA-qccp-gfcp-xxvc'),copy)
+        for row in rows:
+            if row['hole']=='GHSA-qccp-gfcp-xxvc':
+                row.update(ok=reading.state=='open' and reading.control,
+                           note='open again, lines chosen by hand',
+                           method='lines chosen by hand',
+                           state=reading.state,control=reading.control)
+                print('qccp hand',row['ok'],reading.state)
     f9vj=run_one('werkzeug','GHSA-f9vj-2wh5-fj8j','3.0.5','3.0.6',
                  ROOT/'results'/'extra'/'werkzeug-GHSA-f9vj-2wh5-fj8j'/'try2.py')
     print('f9vj case',f9vj['ok'],f9vj['note'])

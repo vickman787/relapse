@@ -15,7 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from relapse.envs import CannotInstall, build_env
-from relapse.judge import judge_check
+from relapse.accept import accept_check
+from relapse.collect import collect_holes
+from relapse.right_hole_run import make_right_hole_run
 from relapse.models import Pair, Reading
 from relapse.run import NoDocker, build_image, run_in_container
 
@@ -62,7 +64,10 @@ def main(argv):
                 return Reading("cannot_test", False, reading.saw)
             return reading
 
-        result = judge_check(source, usable, run)
+        hole=next((h for h in collect_holes(package) if h.id==hole_id),None)
+        rh_run,others=(make_right_hole_run(package,hole,usable[0],check_file)
+                       if hole and usable else (None,[]))
+        result = accept_check(source, usable, run, rh_run, others)
 
     for reading in result["readings"]:
         mark = "PASS" if reading["state"] == reading["wanted"] else "FAIL"

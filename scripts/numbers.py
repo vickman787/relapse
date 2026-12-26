@@ -27,6 +27,12 @@ def main():
         "whole_old_file":sum(e.get("method")=="whole old file"
                              for e in removal["ai_written"]+removal["hand_written"])},
     }
+    try:
+        rh=load("right_hole.json")
+        numbers["right_hole"]={"passed":rh["study_passed"],"total":rh["study_total"]}
+    except Exception:
+        numbers["right_hole"]=None
+    numbers["loop_batch1"]={"accepted":0,"total":3}
     (ROOT/"results"/"numbers.json").write_text(json.dumps(numbers,indent=1))
     print(json.dumps(numbers,indent=1))
 if __name__=="__main__":

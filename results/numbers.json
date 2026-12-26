@@ -36,5 +36,13 @@
   "hand_missed": 0,
   "hand_total": 4,
   "whole_old_file": 6
+ },
+ "right_hole": {
+  "passed": 7,
+  "total": 8
+ },
+ "loop_batch1": {
+  "accepted": 0,
+  "total": 3
  }
 }

@@ -1,0 +1,59 @@
+{
+ "rule": "ready-made wheels, fix commit linked in OSV, not Windows-only, not in study or batch 1, at most 2 per package, newest fixed version first",
+ "holes": [
+  {
+   "package": "cryptography",
+   "hole": "GHSA-g6cj-pr64-35w5",
+   "summary": "cryptography: PKCS#7 EnvelopedData decryption exposes a Bleichenbacher oracle through distinguishable errors and timing",
+   "pair": {
+    "bad": "49.0.0",
+    "fixed": "50.0.0"
+   }
+  },
+  {
+   "package": "cryptography",
+   "hole": "GHSA-jwv3-5hgf-82ww",
+   "summary": "python-cryptography: Duplicate self-signed intermediates can cause exponential path-building",
+   "pair": {
+    "bad": "48.0.1",
+    "fixed": "49.0.0"
+   }
+  },
+  {
+   "package": "pillow",
+   "hole": "GHSA-22hg-r758-rrw9",
+   "summary": "Pillow: Infinite loop in MIC n_frames when the embedded TIFF",
+   "pair": {
+    "bad": "12.3.0",
+    "fixed": "13.0.0"
+   }
+  },
+  {
+   "package": "pillow",
+   "hole": "GHSA-24rc-8hj2-v98c",
+   "summary": "Pillow: BMP RLE decoder memory-amplification DoS via unbounded delta escape / absolute mode",
+   "pair": {
+    "bad": "12.3.0",
+    "fixed": "13.0.0"
+   }
+  },
+  {
+   "package": "tornado",
+   "hole": "GHSA-5cjw-f85j-cv6r",
+   "summary": "Tornado: Open redirect via triple-slash redirect paths",
+   "pair": {
+    "bad": "6.6",
+    "fixed": "6.6.1"
+   }
+  },
+  {
+   "package": "tornado",
+   "hole": "GHSA-pcg2-g6cj-q92c",
+   "summary": "Tornado: Quadratic CPU usage when parsing HTTP headers with line folding",
+   "pair": {
+    "bad": "6.5.10",
+    "fixed": "6.6"
+   }
+  }
+ ]
+}

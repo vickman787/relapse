@@ -39,6 +39,8 @@ data={"study":{k:study[k] for k in ("total","accepted","rejected","cannot_instal
             "hand_cannot":sum(e["result"]=="cannot_test" for e in removal["hand_written"]),
             "hand_missed":sum(e["result"]=="missed" for e in removal["hand_written"])},
  "walls":walls,
+ "right_hole":json.loads((ROOT/"results"/"right_hole.json").read_text()) if (ROOT/"results"/"right_hole.json").exists() else None,
+ "loop_batch1":{"accepted":0,"total":3},
  "explainer":(lambda d: d["headline"]+" "+d["what_could_happen"]+" "
    "We removed this line on purpose for the demo. An AI agent asked to tidy "
    "the file kept the check 5 of 5 times. Explained by AI from the public record.")(
@@ -72,7 +74,9 @@ result_rows=[
  ("With the first prompt",f'{s["by_prompt"]["old_prompt"]["accepted"]} of {s["by_prompt"]["old_prompt"]["holes"]}'),
  ("With the improved prompt",f'{s["by_prompt"]["new_prompt"]["accepted"]} of {s["by_prompt"]["new_prompt"]["holes"]}'),
  ("Removed fixes caught, AI checks",f'{r["ai_caught"]} of {r["ai_total"]}'),
- ("Removed fixes caught, hand checks",f'{r["hand_caught"]} caught, {r["hand_cannot"]} could not be tested, {r["hand_missed"]} missed')]
+ ("Removed fixes caught, hand checks",f'{r["hand_caught"]} caught, {r["hand_cannot"]} could not be tested, {r["hand_missed"]} missed'),
+ ("Checks that test the right hole",f'{data["right_hole"]["study_passed"]} of {data["right_hole"]["study_total"]}' if data["right_hole"] else "not run"),
+ ("Agent loop, first batch","0 of 3")]
 tbody="".join(f'<tr><td>{_html.escape(q)}</td><td>{_html.escape(v)}</td></tr>' for q,v in result_rows)
 page=(ROOT/"web"/"index.html").read_text()
 page=_re.sub(r'<div id="walls">.*?</div><div class="detail"',

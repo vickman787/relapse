@@ -7,7 +7,8 @@ from relapse.collect import collect_holes
 from relapse.agent import AgentError, find_hole, run_loop
 from relapse.collect import fetch_releases
 from relapse.envs import CannotInstall, build_env
-from relapse.judge import judge_check
+from relapse.accept import accept_check
+from relapse.right_hole_run import make_right_hole_run
 from relapse.run import NoDocker, build_image, run_in_container
 from relapse.write import write_check
 
@@ -42,7 +43,8 @@ def main(argv):
                 if version not in envs:
                     envs[version]=build_env(package,version,tmp)[0]
                 return run_in_container(check,envs[version])[0]
-            return judge_check(source,pairs,run)
+            rh_run,others=make_right_hole_run(package,hole,pair,check)
+            return accept_check(source,pairs,run,rh_run,others)
     report=run_loop(package,hole.id,writer,judge)
     for entry in report["tries"]:
         print(f"Try {entry['try']}: {'accepted' if entry['accepted'] else '; '.join(entry['reasons'])}")

@@ -1,7 +1,6 @@
 """The relapse command. Thin wrappers over the scripts in scripts/.
 
-Only built commands appear in help. study, numbers and fix are not
-built yet, so they are not listed.
+Only built commands appear in help.
 """
 
 import runpy
