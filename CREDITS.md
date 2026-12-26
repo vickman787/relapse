@@ -10,3 +10,9 @@ Gate 1 uses:
 - Hole records come from OSV, https://osv.dev, from Gate 2 on.
 
 AI model used by Relapse: not chosen yet.
+
+Gate 2 adds:
+
+- `packaging` (Apache-2.0 or BSD-2-Clause), for comparing versions.
+- Hole records from OSV and release lists from PyPI, read over their
+  public APIs. HTTP uses the Python standard library.
