@@ -33,7 +33,11 @@ data={"study":{k:study[k] for k in ("total","accepted","rejected","cannot_instal
  "removal":{"ai_caught":sum(e["result"]=="caught" for e in removal["ai_written"]),
             "ai_total":len(removal["ai_written"]),
             "hand_caught":sum(e["result"]=="caught" for e in removal["hand_written"]),
-            "hand_total":len(removal["hand_written"])},
+            "hand_total":len(removal["hand_written"]),
+            "ai_cannot":sum(e["result"]=="cannot_test" for e in removal["ai_written"]),
+            "ai_missed":sum(e["result"]=="missed" for e in removal["ai_written"]),
+            "hand_cannot":sum(e["result"]=="cannot_test" for e in removal["hand_written"]),
+            "hand_missed":sum(e["result"]=="missed" for e in removal["hand_written"])},
  "walls":walls,
  "explainer":"The demo file server had one old hole. Version 1.5 closed it. "
    "In version 2.3 the check that kept files inside the public folder was gone, "
@@ -69,8 +73,7 @@ result_rows=[
  ("With the first prompt",f'{s["by_prompt"]["old_prompt"]["accepted"]} of {s["by_prompt"]["old_prompt"]["holes"]}'),
  ("With the improved prompt",f'{s["by_prompt"]["new_prompt"]["accepted"]} of {s["by_prompt"]["new_prompt"]["holes"]}'),
  ("Removed fixes caught, AI checks",f'{r["ai_caught"]} of {r["ai_total"]}'),
- ("Removed fixes caught, hand checks",f'{r["hand_caught"]} caught, {r["hand_total"]-r["hand_caught"]} could not be tested'),
- ("Removal method",f'In {whole} of 12 tests we put back a whole old file, not only the fix lines.')]
+ ("Removed fixes caught, hand checks",f'{r["hand_caught"]} caught, {r["hand_cannot"]} could not be tested, {r["hand_missed"]} missed')]
 tbody="".join(f'<tr><td>{_html.escape(q)}</td><td>{_html.escape(v)}</td></tr>' for q,v in result_rows)
 page=(ROOT/"web"/"index.html").read_text()
 page=_re.sub(r'<div id="walls">.*?</div><div class="detail"',

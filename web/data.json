@@ -27,7 +27,11 @@
   "ai_caught": 6,
   "ai_total": 8,
   "hand_caught": 3,
-  "hand_total": 4
+  "hand_total": 4,
+  "ai_cannot": 2,
+  "ai_missed": 0,
+  "hand_cannot": 1,
+  "hand_missed": 0
  },
  "walls": {
   "urllib3": [
