@@ -16,6 +16,13 @@
       "rejection_given": null,
       "cannot_check": null,
       "check_file": "checks/ai/urllib3_ghsa_vxq7_64xx_v4gw.py"
+    },
+    {
+      "try": 3,
+      "at": "2026-12-26T13:05:02.157999+00:00",
+      "rejection_given": "check said open on 2.8.0, wanted closed",
+      "cannot_check": null,
+      "check_file": "checks/ai/urllib3_ghsa_vxq7_64xx_v4gw.py"
     }
   ]
 }

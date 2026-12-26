@@ -9,6 +9,13 @@
       "rejection_given": null,
       "cannot_check": null,
       "check_file": "checks/ai/idna_ghsa_65pc_fj4g_8rjx.py"
+    },
+    {
+      "try": 2,
+      "at": "2026-12-26T13:02:43.211059+00:00",
+      "rejection_given": "check said closed on 3.14, wanted open",
+      "cannot_check": "reply had no check() function",
+      "check_file": null
     }
   ]
 }

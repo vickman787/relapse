@@ -9,6 +9,13 @@
       "rejection_given": null,
       "cannot_check": null,
       "check_file": "checks/ai/werkzeug_ghsa_g6x2_hccm_hh4m.py"
+    },
+    {
+      "try": 2,
+      "at": "2026-12-26T13:03:26.338559+00:00",
+      "rejection_given": "check crashed or control failed on both versions",
+      "cannot_check": null,
+      "check_file": "checks/ai/werkzeug_ghsa_g6x2_hccm_hh4m.py"
     }
   ]
 }

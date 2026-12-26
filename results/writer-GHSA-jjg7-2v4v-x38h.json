@@ -9,6 +9,13 @@
       "rejection_given": null,
       "cannot_check": "reply had no check() function",
       "check_file": null
+    },
+    {
+      "try": 2,
+      "at": "2026-12-26T13:06:52.114892+00:00",
+      "rejection_given": "reply had no check() function",
+      "cannot_check": "reply had no check() function",
+      "check_file": null
     }
   ]
 }

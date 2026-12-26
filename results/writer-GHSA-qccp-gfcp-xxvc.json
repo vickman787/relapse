@@ -9,6 +9,13 @@
       "rejection_given": null,
       "cannot_check": null,
       "check_file": "checks/ai/urllib3_ghsa_qccp_gfcp_xxvc.py"
+    },
+    {
+      "try": 2,
+      "at": "2026-12-26T13:04:31.851525+00:00",
+      "rejection_given": "check does not parse: invalid syntax",
+      "cannot_check": "reply had no check() function",
+      "check_file": null
     }
   ]
 }

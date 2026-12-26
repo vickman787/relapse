@@ -9,6 +9,13 @@
       "rejection_given": null,
       "cannot_check": "reply had no check() function",
       "check_file": null
+    },
+    {
+      "try": 2,
+      "at": "2026-12-26T13:05:54.495514+00:00",
+      "rejection_given": "reply had no check() function",
+      "cannot_check": null,
+      "check_file": "checks/ai/requests_ghsa_j8r2_6x86_q33q.py"
     }
   ]
 }
