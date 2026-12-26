@@ -121,9 +121,9 @@ def main():
     study = json.loads((ROOT / "study" / "holes.json").read_text())
     pairs = {h["hole"]: (h["package"], h["pairs"][0]) for h in study["holes"]}
     with tempfile.TemporaryDirectory(prefix="relapse-removal-") as tmp:
-        for kind, package, hole, bad, fixed, check in HAND:
-            entries.append(run_one(kind, package, hole, bad, fixed, check, tmp))
-            print(kind, package, hole, entries[-1]["result"])
+        for package, hole, bad, fixed, check in HAND:
+            entries.append(run_one("hand", package, hole, bad, fixed, check, tmp))
+            print("hand", package, hole, entries[-1]["result"])
         for judge_file in sorted((ROOT / "results").glob("judge-*.json")):
             judged = json.loads(judge_file.read_text())
             if not judged.get("accepted"):
