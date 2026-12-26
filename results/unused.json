@@ -1,0 +1,183 @@
+{
+ "ran_at": "2026-12-26T15:45:47.461570+00:00",
+ "matched": 13,
+ "total": 13,
+ "summary": "13 of 13",
+ "rows": [
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-29vq-49wr-vm6x",
+   "version": "3.1.4",
+   "osv_says": "open",
+   "check_said": "open",
+   "saw": "A path with a special Windows name was accepted.",
+   "pins": [
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.4"
+   ],
+   "match": true
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-29vq-49wr-vm6x",
+   "version": "3.1.7",
+   "osv_says": "closed",
+   "check_said": "closed",
+   "saw": "A path with a special Windows name was refused.",
+   "pins": [
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.7"
+   ],
+   "match": true
+  },
+  {
+   "package": "flask",
+   "hole": "GHSA-68rp-wp8r-4726",
+   "version": "3.1.1",
+   "osv_says": "open",
+   "check_said": "open",
+   "saw": "Checking for a key in the session did not add the Vary: Cookie header.",
+   "pins": [
+    "blinker==1.9.0",
+    "click==8.5.1",
+    "flask==3.1.1",
+    "itsdangerous==2.2.0",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.9"
+   ],
+   "match": true
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-87hc-h4r5-73f7",
+   "version": "3.1.3",
+   "osv_says": "open",
+   "check_said": "open",
+   "saw": "A file name that looks like a Windows device was accepted.",
+   "pins": [
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.3"
+   ],
+   "match": true
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-87hc-h4r5-73f7",
+   "version": "3.1.6",
+   "osv_says": "closed",
+   "check_said": "closed",
+   "saw": "A file name that looks like a Windows device was refused.",
+   "pins": [
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.6"
+   ],
+   "match": true
+  },
+  {
+   "package": "werkzeug",
+   "hole": "GHSA-g6x2-hccm-hh4m",
+   "version": "3.1.7",
+   "osv_says": "open",
+   "check_said": "open",
+   "saw": "A file name ending with a colon was accepted.",
+   "pins": [
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.7"
+   ],
+   "match": true
+  },
+  {
+   "package": "requests",
+   "hole": "GHSA-gc5v-m9x4-r6x2",
+   "version": "2.32.4",
+   "osv_says": "open",
+   "check_said": "open",
+   "saw": "The same temporary file name was used both times.",
+   "pins": [
+    "certifi==2026.11.20",
+    "charset_normalizer==3.5.3",
+    "idna==3.22",
+    "requests==2.32.4",
+    "urllib3==2.8.1"
+   ],
+   "match": true
+  },
+  {
+   "package": "requests",
+   "hole": "GHSA-gc5v-m9x4-r6x2",
+   "version": "2.33.1",
+   "osv_says": "closed",
+   "check_said": "closed",
+   "saw": "A different temporary file name was used each time.",
+   "pins": [
+    "certifi==2026.11.20",
+    "charset_normalizer==3.5.3",
+    "idna==3.22",
+    "requests==2.33.1",
+    "urllib3==2.8.1"
+   ],
+   "match": true
+  },
+  {
+   "package": "urllib3",
+   "hole": "GHSA-qccp-gfcp-xxvc",
+   "version": "2.6.2",
+   "osv_says": "open",
+   "check_said": "open",
+   "saw": "The sensitive headers were sent to the other origin.",
+   "pins": [
+    "urllib3==2.6.2"
+   ],
+   "match": true
+  },
+  {
+   "package": "urllib3",
+   "hole": "GHSA-qccp-gfcp-xxvc",
+   "version": "2.8.0",
+   "osv_says": "closed",
+   "check_said": "closed",
+   "saw": "The sensitive headers were not sent to the other origin.",
+   "pins": [
+    "urllib3==2.8.0"
+   ],
+   "match": true
+  },
+  {
+   "package": "urllib3",
+   "hole": "GHSA-vxq7-64xx-v4gw",
+   "version": "2.6.3",
+   "osv_says": "open",
+   "check_said": "open",
+   "saw": "The response with the very long size line was read to the end.",
+   "pins": [
+    "urllib3==2.6.3"
+   ],
+   "match": true
+  },
+  {
+   "package": "urllib3",
+   "hole": "GHSA-vxq7-64xx-v4gw",
+   "version": "2.8.1",
+   "osv_says": "closed",
+   "check_said": "closed",
+   "saw": "The response with the very long size line was refused.",
+   "pins": [
+    "urllib3==2.8.1"
+   ],
+   "match": true
+  },
+  {
+   "package": "sqlparse",
+   "hole": "GHSA-xmww-55xg-h3vc",
+   "version": "0.5.5",
+   "osv_says": "open",
+   "check_said": "open",
+   "saw": "The dollar sign was written as-is, so PHP would read it as a variable.",
+   "pins": [
+    "sqlparse==0.5.5"
+   ],
+   "match": true
+  }
+ ]
+}

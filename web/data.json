@@ -24,9 +24,9 @@
   }
  },
  "removal": {
-  "ai_caught": 8,
+  "ai_caught": 6,
   "ai_total": 8,
-  "hand_caught": 2,
+  "hand_caught": 3,
   "hand_total": 4
  },
  "walls": {

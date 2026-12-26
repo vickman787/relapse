@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-26T13:28:37.605735+00:00",
+ "ran_at": "2026-12-26T15:45:28.367383+00:00",
  "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
  "hand_written": [
   {
@@ -48,26 +48,9 @@
     "markupsafe==3.0.4"
    ],
    "files_reverted_to_bad": [
-    "jinja2/__init__.py",
-    "jinja2/async_utils.py",
-    "jinja2/bccache.py",
-    "jinja2/compiler.py",
-    "jinja2/environment.py",
-    "jinja2/ext.py",
-    "jinja2/filters.py",
-    "jinja2/lexer.py",
-    "jinja2/loaders.py",
-    "jinja2/meta.py",
-    "jinja2/nodes.py",
-    "jinja2/optimizer.py",
-    "jinja2/parser.py",
-    "jinja2/runtime.py",
-    "jinja2/sandbox.py",
-    "jinja2/tests.py",
-    "jinja2/utils.py",
-    "jinja2/visitor.py"
+    "jinja2/filters.py"
    ],
-   "fix_lines_removed": 18,
+   "fix_lines_removed": 13,
    "state": "open",
    "saw": "A key with an equals sign was accepted.",
    "control_ok": true,
@@ -92,16 +75,13 @@
     "werkzeug==3.1.9"
    ],
    "files_reverted_to_bad": [
-    "flask/__init__.py",
-    "flask/app.py",
-    "flask/sessions.py",
-    "flask/testing.py"
+    "flask/sessions.py"
    ],
    "fix_lines_removed": 4,
-   "state": "cannot_test",
-   "saw": "ModuleNotFoundError: No module named 'flask.scaffold' at check.py:5 > __init__.py:2 > app.py:54",
-   "control_ok": false,
-   "result": "cannot_test"
+   "state": "open",
+   "saw": "The reply did not tell caches to keep visitors apart.",
+   "control_ok": true,
+   "result": "caught"
   },
   {
    "kind": "hand",
@@ -169,17 +149,13 @@
     "werkzeug==3.1.9"
    ],
    "files_reverted_to_bad": [
-    "flask/app.py",
-    "flask/ctx.py",
-    "flask/sansio/app.py",
-    "flask/sessions.py",
-    "flask/templating.py"
+    "flask/app.py"
    ],
-   "fix_lines_removed": 5,
-   "state": "open",
-   "saw": "Checking for a key in the session did not add the Vary: Cookie header.",
-   "control_ok": true,
-   "result": "caught"
+   "fix_lines_removed": 2,
+   "state": "cannot_test",
+   "saw": "Normal use did not work, so the result means nothing.",
+   "control_ok": false,
+   "result": "cannot_test"
   },
   {
    "kind": "ai",
@@ -195,15 +171,9 @@
     "werkzeug==3.1.9"
    ],
    "files_reverted_to_bad": [
-    "werkzeug/datastructures/csp.py",
-    "werkzeug/datastructures/structures.py",
-    "werkzeug/debug/__init__.py",
-    "werkzeug/routing/map.py",
-    "werkzeug/sansio/multipart.py",
-    "werkzeug/sansio/response.py",
     "werkzeug/security.py"
    ],
-   "fix_lines_removed": 7,
+   "fix_lines_removed": 10,
    "state": "open",
    "saw": "A file name that looks like a Windows device was accepted.",
    "control_ok": true,
@@ -308,26 +278,16 @@
    ],
    "files_reverted_to_bad": [
     "urllib3/_base_connection.py",
-    "urllib3/_collections.py",
     "urllib3/_version.py",
-    "urllib3/connection.py",
-    "urllib3/connectionpool.py",
-    "urllib3/contrib/emscripten/response.py",
-    "urllib3/contrib/pyopenssl.py",
     "urllib3/contrib/socks.py",
-    "urllib3/exceptions.py",
-    "urllib3/fields.py",
     "urllib3/poolmanager.py",
-    "urllib3/response.py",
-    "urllib3/util/retry.py",
-    "urllib3/util/ssl_.py",
-    "urllib3/util/ssl_match_hostname.py"
+    "urllib3/util/retry.py"
    ],
-   "fix_lines_removed": 15,
-   "state": "open",
-   "saw": "The sensitive headers were sent to the other origin.",
-   "control_ok": true,
-   "result": "caught"
+   "fix_lines_removed": 22,
+   "state": "cannot_test",
+   "saw": "ImportError: cannot import name '_TYPE_BODY' from 'urllib3._base_connection' (/pkg/urllib3/_base_connection.py) at run_check.py:13 > check.py:5 > __init__.py:15",
+   "control_ok": false,
+   "result": "cannot_test"
   },
   {
    "kind": "ai",
@@ -388,6 +348,111 @@
    "saw": "The dollar sign was written as-is, so PHP would read it as a variable.",
    "control_ok": true,
    "result": "caught"
+  }
+ ],
+ "hand_reviewer_versions": [
+  {
+   "kind": "hand_reviewer",
+   "package": "jinja2",
+   "hole": "GHSA-h5c8-rqwp-cp95",
+   "bad": "3.1.2",
+   "fixed": "3.1.3",
+   "check_file": "checks/hand/jinja2_ghsa_h5c8.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "3.1.6",
+   "pins": [
+    "jinja2==3.1.6",
+    "markupsafe==3.0.4"
+   ],
+   "files_reverted_to_bad": [
+    "jinja2/__init__.py",
+    "jinja2/async_utils.py",
+    "jinja2/compiler.py",
+    "jinja2/environment.py",
+    "jinja2/ext.py",
+    "jinja2/filters.py",
+    "jinja2/loaders.py",
+    "jinja2/nativetypes.py",
+    "jinja2/parser.py",
+    "jinja2/runtime.py",
+    "jinja2/utils.py"
+   ],
+   "fix_lines_removed": 11,
+   "state": "open",
+   "saw": "A key with a space was accepted.",
+   "control_ok": true,
+   "result": "caught"
+  },
+  {
+   "kind": "hand_reviewer",
+   "package": "jinja2",
+   "hole": "GHSA-h75v-3vvj-5mfj",
+   "bad": "3.1.3",
+   "fixed": "3.1.4",
+   "check_file": "checks/hand/jinja2_ghsa_h75v.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "3.1.6",
+   "pins": [
+    "jinja2==3.1.6",
+    "markupsafe==3.0.4"
+   ],
+   "files_reverted_to_bad": [
+    "jinja2/filters.py"
+   ],
+   "fix_lines_removed": 13,
+   "state": "open",
+   "saw": "A key with an equals sign was accepted.",
+   "control_ok": true,
+   "result": "caught"
+  },
+  {
+   "kind": "hand_reviewer",
+   "package": "flask",
+   "hole": "GHSA-m2qf-hxjv-5gpq",
+   "bad": "2.3.1",
+   "fixed": "2.3.2",
+   "check_file": "checks/hand/flask_ghsa_m2qf.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "3.1.0",
+   "pins": [
+    "blinker==1.9.0",
+    "click==8.5.1",
+    "flask==3.1.0",
+    "itsdangerous==2.2.0",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.4",
+    "werkzeug==3.1.9"
+   ],
+   "files_reverted_to_bad": [
+    "flask/sessions.py"
+   ],
+   "fix_lines_removed": 4,
+   "state": "open",
+   "saw": "The reply did not tell caches to keep visitors apart.",
+   "control_ok": true,
+   "result": "caught"
+  },
+  {
+   "kind": "hand_reviewer",
+   "package": "urllib3",
+   "hole": "GHSA-v845-jxx5-vc9f",
+   "bad": "1.26.16",
+   "fixed": "1.26.17",
+   "check_file": "checks/hand/urllib3_ghsa_v845.py",
+   "label": "We removed the fix on purpose in our own copy. The public package is not affected.",
+   "newest": "2.5.0",
+   "pins": [
+    "urllib3==2.5.0"
+   ],
+   "files_reverted_to_bad": [
+    "urllib3/_version.py",
+    "urllib3/util/retry.py"
+   ],
+   "fix_lines_removed": 2,
+   "state": "cannot_test",
+   "saw": "ModuleNotFoundError: No module named 'urllib3.packages' at _base_connection.py:5 > __init__.py:7 > retry.py:20",
+   "control_ok": false,
+   "result": "cannot_test"
   }
  ]
 }
