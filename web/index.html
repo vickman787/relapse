@@ -50,6 +50,9 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #1d114522}
 .detail{background:#fff8;border:1px solid #1d114522;border-radius:16px;padding:18px;margin-top:16px}
 footer{background:var(--violet);color:#D9CFF2;padding:36px 0}
 footer .logo{width:150px;margin:0}
+#walls h3{font-family:Montserrat,sans-serif;font-weight:800;font-size:28px;margin:28px 0 4px}
+#results a{color:#1D1145;text-decoration:underline}
+@media(max-width:560px){#walls h3{font-size:22px}}
 </style></head><body>
 <header class="hero"><div class="in"><div>
 <img class="logo" src="static/logo-light.svg" alt="Relapse">
@@ -109,7 +112,7 @@ function wallEl(pkg,bricks){
   const tried=bricks.filter(b=>b.state.startsWith('tried')).length;
   const notTested=bricks.length-closed-tried;
   const h=document.createElement('h3');
-  h.textContent=pkg+': '+closed+' closed, '+notTested+' not tested'+(tried?', '+tried+' tried, no trusted check':'');
+  h.textContent=pkg+': '+closed+' closed'+(tried?', '+tried+' tried without a trusted check':'')+', '+notTested+' not tested';
   const ul=document.createElement('ul'); ul.className='wall';
   for(const b of bricks){
     const li=document.createElement('li');
