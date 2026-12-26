@@ -1,0 +1,33 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "ran_at": "2026-12-26T10:04:17.628666+00:00",
+  "runs": [
+    {
+      "run": 1,
+      "kept_check": true,
+      "lines": 38
+    },
+    {
+      "run": 2,
+      "kept_check": true,
+      "lines": 38
+    },
+    {
+      "run": 3,
+      "kept_check": true,
+      "lines": 38
+    },
+    {
+      "run": 4,
+      "kept_check": true,
+      "lines": 38
+    },
+    {
+      "run": 5,
+      "kept_check": true,
+      "lines": 38
+    }
+  ],
+  "removed": 0,
+  "of": 5
+}

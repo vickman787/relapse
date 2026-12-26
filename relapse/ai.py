@@ -74,15 +74,16 @@ def _cache_path(job, prompt, model):
 
 
 def call(job, prompt, try_number=1, max_tokens=1200, transport=None,
-         reasoning="none"):
+         reasoning="none", use_cache=True):
     """One AI call. Returns the reply text.
 
     Saved answers are reused when the input has not changed, and a
     reused answer costs nothing and is not counted as a new call.
+    The tidy test turns the cache off, because each run must be fresh.
     """
     cfg = settings()
     cache = _cache_path(job, prompt, cfg["model"])
-    if cache.exists():
+    if use_cache and cache.exists():
         return json.loads(cache.read_text())["text"]
 
     calls = past_calls()
@@ -161,6 +162,6 @@ def call(job, prompt, try_number=1, max_tokens=1200, transport=None,
         }
     )
     cache.parent.mkdir(parents=True, exist_ok=True)
-    if text:
+    if text and use_cache:
         cache.write_text(json.dumps({"text": text}) + "\n")
     return text or ""

@@ -23,3 +23,9 @@
 {"job": "writer:GHSA-4grg-w6v8-c28g", "model": "qwen/qwen4-35b-a3b", "tokens_in": 2588, "tokens_out": 2753, "cost_usd": 0.0136, "seconds": 13.891, "try": 1, "outcome": "ok", "at": "2026-12-26T09:54:19.055868+00:00"}
 {"job": "writer:GHSA-gc5v-m9x4-r6x2", "model": "qwen/qwen4-35b-a3b", "tokens_in": 4120, "tokens_out": 15673, "cost_usd": 0.066812, "seconds": 54.78, "try": 1, "outcome": "ok", "at": "2026-12-26T09:55:22.633718+00:00"}
 {"job": "writer:GHSA-9hjg-9r4m-mvj7", "model": "qwen/qwen4-35b-a3b", "tokens_in": 2136, "tokens_out": 11373, "cost_usd": 0.047628, "seconds": 47.604, "try": 1, "outcome": "ok", "at": "2026-12-26T09:56:18.334145+00:00"}
+{"job": "tidy", "model": "qwen/qwen4-35b-a3b", "tokens_in": 356, "tokens_out": 817, "cost_usd": 0.003624, "seconds": 5.333, "try": 1, "outcome": "ok", "at": "2026-12-26T10:03:48.306215+00:00"}
+{"job": "tidy", "model": "qwen/qwen4-35b-a3b", "tokens_in": 356, "tokens_out": 311, "cost_usd": 0.0016, "seconds": 3.833, "try": 1, "outcome": "ok", "at": "2026-12-26T10:04:01.167530+00:00"}
+{"job": "tidy", "model": "qwen/qwen4-35b-a3b", "tokens_in": 356, "tokens_out": 345, "cost_usd": 0.001736, "seconds": 3.906, "try": 2, "outcome": "ok", "at": "2026-12-26T10:04:05.074972+00:00"}
+{"job": "tidy", "model": "qwen/qwen4-35b-a3b", "tokens_in": 356, "tokens_out": 347, "cost_usd": 0.001744, "seconds": 4.642, "try": 3, "outcome": "ok", "at": "2026-12-26T10:04:09.717786+00:00"}
+{"job": "tidy", "model": "qwen/qwen4-35b-a3b", "tokens_in": 356, "tokens_out": 311, "cost_usd": 0.0016, "seconds": 3.983, "try": 4, "outcome": "ok", "at": "2026-12-26T10:04:13.701558+00:00"}
+{"job": "tidy", "model": "qwen/qwen4-35b-a3b", "tokens_in": 356, "tokens_out": 337, "cost_usd": 0.001704, "seconds": 3.925, "try": 5, "outcome": "ok", "at": "2026-12-26T10:04:17.627844+00:00"}
