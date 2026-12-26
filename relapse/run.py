@@ -67,7 +67,8 @@ def run_in_container(check_path, package_dir, timeout_s=30):
         "-e", "PYTHONDONTWRITEBYTECODE=1", "-e", "PYTHONPATH=/pkg",
         "-v", f"{package_dir}:/pkg:ro",
         "-v", f"{check_path}:/check.py:ro",
-        IMAGE, "python", "/run_check.py", "/check.py",
+        # The image entrypoint is already: python /run_check.py
+        IMAGE, "/check.py",
     ]
     try:
         done = subprocess.run(
