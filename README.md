@@ -33,6 +33,14 @@ Most tools compare version numbers. A new version looks safe, even if the fix is
 
 Relapse runs the code and checks.
 
+## Who this is built for
+
+Python maintainers and teams shipping with AI coding agents. Their issue:
+a tidy-up, refactor or agent edit can quietly remove a one-line security
+fix, normal tests still pass, and nobody notices until the old hole is
+exploited again. Relapse proves whether each already-fixed hole is still
+closed, and blocks the change on GitHub if one has reopened.
+
 ## What it does
 
 1. **Finds** the security holes a Python project has already fixed, from OSV.
